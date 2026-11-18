@@ -242,9 +242,9 @@ void FC runFazDataFree()
 	AhresB.free(); 	// Air handler results
 	HpB.free(); 	// HeatPlants
 	BlrB.free();	// Boilers
-	CpiB.free();	// COOLPLANTs run info
-	ChiB.free();	// CHILLERs run info
-	TpiB.free();	// TOWERPLANTs run info
+	CpB.free(); 	// COOLPLANTs run info
+	ChB.free(); 	// CHILLERs run info
+	TpB.free(); 	// TOWERPLANTs run info
 	XsB.free(); 	// runtime XSURFs
 	WshadR.free();	// windows overhang/fin info
 	MsR.free(); 	// Masses
