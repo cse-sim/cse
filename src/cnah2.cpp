@@ -1145,6 +1145,20 @@ BOO AH::incrFanF()			// increase fanF some (increase flow)
 		// increase method (using dfdc) more effective than decrease, so taper more & sooner on increase.
 	}
 	lastFanFCh = 1;					// say inreased
+
+	// Determine whether supply temp setpoint depends on fanF.
+	// For ZN/ZN2/WZ/CZ (not fcc), setTsSp1 targets a fraction of the control terminal(s) max flow,
+	//   which ahVshNLims scales by fanF.  So increasing fanF can increase flow via a changed ts
+	//   even when it does not increase flow at the current ts.  In that case, don't
+	//   abandon fan limiting just because flow at the current ts is unchanged -- doing so
+	//   can produce a fanLimited on/off limit cycle that never converges (R1250). 11-2026.
+	BOO tsDependsOnFanF =
+		   ISNCHOICE( ahTsSp)
+		&& !fcc
+		&& (ahMode & (ahHEATBIT|ahCOOLBIT))
+		&& ( CHN( ahTsSp)==C_TSCMNC_ZN || CHN( ahTsSp)==C_TSCMNC_ZN2
+		  || CHN( ahTsSp)==C_TSCMNC_WZ || CHN( ahTsSp)==C_TSCMNC_CZ);
+
 #ifdef OUTER
 x    while (cr1Nx <= sfan.cMx * Top.loTol)
 x	{
@@ -1161,7 +1175,10 @@ x       if (cr1Nx==0.)  break;       			// insurance
 			DBL fanFWas = fanF, cIncrWas = cIncr;
 #endif
 			if (dcdf==0.f)       				// if ahVshNLims below got NO cr1Nx change,
-				fanF = fanFMax;				// just remove all limit
+			{	if (tsDependsOnFanF && n > 0)	// if ts setpoint responds to fanF (and a step has been taken)
+					break;						// keep (damped) increase already made; let ts respond
+				fanF = fanFMax;				// else just remove all limit
+			}
 			else
 			{
 				fanF += fanFChmult 			// temper changes per global oscillation-damper
@@ -1191,6 +1208,9 @@ x       if (cr1Nx==0.)  break;       			// insurance
 		antRatTs();  	  				// determine flow for active tu's, thence cr1Nx/tr2Nx, for new limits.
 		if (cr1Nx != cr1Was)
 			didReduce++;					// say flow changed
+		else if (tsDependsOnFanF && fanF < fanFMax)	// no flow change at current ts, but ts setpoint depends on fanF
+			didReduce++;					// keep damped fanF and fanLimited; next iteration's setTsSp1
+											//   responds to the new fanF.  Return TRUE so caller sets ffc.
 		else  						// if NO (more) change: all dampers already unpegged
 			if (fanF < fanFMax)   				// can this happen here?
 			{

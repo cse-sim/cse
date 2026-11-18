@@ -1379,7 +1379,17 @@ x  { MH_T0003, "\nReport file name: %s" },
 	{ MH_R1350, "R1350: heatPlant %s overload failure: q (%g) > stgCap[stgMxQ] (%g)" },
 	{ MH_R1351, "R1351: heatPlant %s: bad stage number %d: not in range 0..%d" },
 
-// cncp, cntp.cpp can go here...
+// cncp.cpp runtime errors 6-95
+	{ MH_R1360, "R1360: COOLPLANT '%s': cpTsSp (%g F) is below freezing" },
+	{ MH_R1361, "R1361: COOLPLANT '%s': \n    return water temperature (%g F) from coils is below freezing" },
+	{ MH_R1362, "R1362: COOLPLANT '%s' stage %d chiller capacity (%g)\n    is less than pump heat (%g) (ts=%g, tCnd=%g)" },
+	{ MH_R1363, "R1363: CHILLER '%s' of COOLPLANT '%s': \n    delivered water temp (%g F) is below freezing" },
+	{ MH_R1364, "R1364: COOLPLANT %s: bad stage number %d: not in range 1..%d" },
+			   //1365-1369 avail
+// cntp.cpp runtime errors 6-95
+	{ MH_R1370, "R1370: Frozen towerPlant '%s': supply temp tpTs = %gF" },
+	{ MH_R1371, "R1371: Boiling towerPlant '%s': supply temp tpTs = %gF" },
+	{ MH_R1372, "R1372: TowerPlant '%s': varSpeedF() convergence failure, %d iterations \n    qWant=%g  q=%g  f=%g" },
 
 // impf.cpp: import files (runtime) errors, 6-95
 	{ MH_R1901, "R1901: Cannot open import file %s. No run." },

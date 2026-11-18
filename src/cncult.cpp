@@ -2471,7 +2471,7 @@ static CULT ahT[] =
 	CULT( "ahTsRaMx",         DAT,  AH_AHTSRAMX,           0,       0, VHRLY,  TYFL,   0,    N,             0.f,     N,   N),
 	CULT( "ahTsDsH",          DAT,  AH_AHTSDSH,            0,       0, VHRLY,  TYFL,   0,    N,             0.f,     N,   N), //dfl in runtime hrly code to ahTsMx. 6-95.
 	CULT( "ahTsDsC",          DAT,  AH_AHTSDSC,            0,       0, VHRLY,  TYFL,   0,    N,             0.f,     N,   N), //dfl in runtime hrly code to ahTsMn. 6-95.
-	CULT( "ahCtu",            DAT,  AH_AHCTU,              0,       0, VEOI,   TYREF, &TuB,  N,             0.f,     N,   N),
+	CULT( "ahCtu",            DAT,  AH_AHCTU,              0,       0, VEOI,   TYREF, &TuiB,  N,             0.f,     N,   N),
 #if 0 //in use til 9-92
 	x "ahWzCzns",         DAT,  AH_AHWZCZNS,           ARRAY,   0, VEOI,   TYREF, &ZiB, v TI_ALL,       0.f,   v 16,  N),
 	x "ahCzCzns",         DAT,  AH_AHCZCZNS,           ARRAY,   0, VEOI,   TYREF, &ZiB, v TI_ALL,       0.f,   v 16,  N),

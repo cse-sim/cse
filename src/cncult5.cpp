@@ -52,8 +52,6 @@ x 			// undefined: old code (input was complete here, never used elsewhere)
 x 			// later code tuQDsLh totally out of program if no objections to this change
 #endif
 
-#define NORMALIZE	// define to normalize coeffs & continue when poly is not 1.0 as should be. 7-14-92.
-
 /*-------------------------------- DEFINES --------------------------------*/
 
 /*---------------------------- LOCAL VARIABLES ----------------------------*/

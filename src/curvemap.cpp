@@ -40,7 +40,6 @@
 		{
 			for (SI i = 0; i < 2; i++)
 				k[i] /= v;					// normalize coefficients
-#if 1							// omit if normalize warning not desired
 			if (fabs(v - 1.) > .001)				// if much wrong, tell user, at least for now 7-14-92
 				return r->oWarn( 				// returns RCOK.  MH_S0687 text used 4 places!
 							  MH_S0687,		/* "Inconsistent '%s' coefficients: value is %g, not 1.0,\n"
@@ -48,7 +47,6 @@
 							   "    Coefficients will be normalized and execution will continue." */
 							  r->mbrIdTx( fn),	 	// get id text for record/field. slow: do not do til error detected.
 							  v, descrip, x );
-#endif
 		}
 		else					// zero value is error: cannot normalize (would /0)
 #else
@@ -78,7 +76,6 @@ RC PYCUBIC::normalize( 			// if cubic poly coefficients are inconsistent, normal
 		{
 			for (SI i = 0; i < 4; i++)  		// 4 coefficients, k0 thru k3, for x^0 thru x^3
 				k[i] /= v;				// normalize coefficients
-#if 1						// omit if normalize warning not desired
 			if (fabs(v - 1.) > .001)			// if much wrong, tell user, at least for now 7-14-92
 				return r->oWarn( 							// returns RCOK 7-92
 							  MH_S0687,	/* "Inconsistent '%s' coefficients: value is %g, not 1.0,\n"
@@ -86,7 +83,6 @@ RC PYCUBIC::normalize( 			// if cubic poly coefficients are inconsistent, normal
 						   "    Coefficients will be normalized and execution will continue." */
 							  r->mbrIdTx( fn),	 // get id text for record/field. slow: do not do til error detected.
 							  v, descrip, x );
-#endif
 		}
 		else					// zero value is error: cannot normalize (would /0)
 #else
@@ -116,7 +112,6 @@ RC PYCUBIC2::normalize( 		// if cubic-with-x0 poly coefficients are inconsistent
 	{
 		for (SI i = 0; i < 5; i++)    		// 5 *FIVE* values: k0 thru k3, coeff for x^0 thru x^3, and x0: x floor.
 			k[i] /= v;				// normalize coefficients
-#if 1						// omit if normalize warning not desired
 		if (fabs(v - 1.) > .001)			// if much wrong, tell user, at least for now 7-14-92
 			return r->oWarn( 			// returns RCOK 7-92
 						  MH_S0687,	/* "Inconsistent '%s' coefficients: value is %g, not 1.0,\n"
@@ -124,7 +119,6 @@ RC PYCUBIC2::normalize( 		// if cubic-with-x0 poly coefficients are inconsistent
                     			   "    Coefficients will be normalized and execution will continue." */
 						  r->mbrIdTx( fn),	 // get id text for record/field. slow: do not do til error detected.
 						  v, descrip, x );
-#endif
 	}
 	else					// zero value is error: cannot normalize (would /0)
 #else
@@ -164,7 +158,6 @@ RC PYBIQUAD::normalize( 		// if biquadratic poly coefficients are inconsistent, 
 	{
 		for (SI i = 0; i < 6; i++)  		// six coefficients
 			k[i] /= v;				// normalize coefficients
-#if 1						// omit if normalize warning not desired
 		if ( !noWarn				// if warning not suppressed
 				&&  fabs(v - 1.) > .02 )   		// if much wrong, tell user, at least for now 7-14-92
 			return r->oInfo( 			// returns RCOK 7-92
@@ -173,7 +166,6 @@ RC PYBIQUAD::normalize( 		// if biquadratic poly coefficients are inconsistent, 
 					   "    Coefficients will be normalized and execution will continue." */
 						  r->mbrIdTx( fn),	// get id text for record/field. slow: do not do til error detected.
 						  v, descX, x, descY, y );
-#endif
 	}
 	else					// zero value is error: cannot normalize (would /0)
 #else

@@ -242,9 +242,9 @@ void FC runFazDataFree()
 	AhresB.free(); 	// Air handler results
 	HpB.free(); 	// HeatPlants
 	BlrB.free();	// Boilers
-	CpiB.free();	// COOLPLANTs run info
-	ChiB.free();	// CHILLERs run info
-	TpiB.free();	// TOWERPLANTs run info
+	CpB.free(); 	// COOLPLANTs run info
+	ChB.free(); 	// CHILLERs run info
+	TpB.free(); 	// TOWERPLANTs run info
 	XsB.free(); 	// runtime XSURFs
 	WshadR.free();	// windows overhang/fin info
 	MsR.free(); 	// Masses
@@ -1557,7 +1557,7 @@ LOCAL void FC doIvlAccum()
 		{	float qlAbsSum = VAbsSum<float, double>(&pZR->curr.S.ZRw1, ZRnW);
 			if (qlAbsSum > 1.f)
 			{	float qlErrF = pZR->curr.S.qlBal / qlAbsSum;
-				if (fabs( qlErrF) > 0.0001f)
+				if (fabs( qlErrF) > 0.001f)		// .0001 -> .001 11-18-2026
 				{	ZNR* zp = pZR->zr_GetZone();
 					zp->orWarn("latent unbal = %.2f Btu (%.5f)",
 							pZR->curr.S.qlBal, qlErrF);
