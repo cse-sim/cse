@@ -554,7 +554,13 @@ ZONE   "Zone1-zn"
 
 TERMINAL Terminal1
    tuAh = AirHandler1
-   tuTH = 68
+
+   tuTLH = 68
+   tuhcType = HW
+   tuQMxLH = 200000
+   tuhcCaptRat = 200000
+   tuhcHeatPlant = HeatPlant1
+
    tuTC = 78
 #if defined( NOAUSZ)
    tuVfMxC = 500
@@ -562,7 +568,6 @@ TERMINAL Terminal1
    tuVfMn = 0
 #else
    AUTOSIZE tuVfMxC
-   AUTOSIZE tuVfMxH
    tuVfMn = 0
    // tuVfMxHC = DIFFERENT
 #endif
@@ -902,21 +907,7 @@ ZONE   "Zone2-zn"
    infELA = 0                           // Zone effective leakage area (ELA), in2
    infShld = 4                          // Zone local shielding class, used in ELA model
 
-TERMINAL Terminal2
-   tuAh = AirHandler1
-   tuTH = 68
-   tuTC = 78
-#if defined( NOAUSZ)
-   tuVfMxC = 500
-   tuVfMxH = 500
-   tuVfMn = 0
-#else
-   AUTOSIZE tuVfMxC
-   AUTOSIZE tuVfMxH
-   tuVfMn = 0
-   // tuVfMxHC = DIFFERENT
-#endif
-   tuSRLeak = .1
+TERMINAL Terminal2 Like Terminal1
 
    GAIN   "Zone2-znLtg"  
       gnMeter = "MtrElec"               // Meter that tracks internal gain
@@ -1619,21 +1610,7 @@ ZONE   "Lobby-zn"
       sfExCnd = "AdjZn"                 // Exterior condition description
       sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
 
-   TERMINAL   "Lobby-tu"  
-      tuAh = "AirHandler1"        // AirHandler serving this Terminal (and parent Zone)
-      tuTH = 68
-      tuTC = 78
-#if defined( NOAUSZ)
-      tuVfMxC = 500
-      tuVfMxH = 500
-      tuVfMn = 0
-#else
-      AUTOSIZE tuVfMxC
-      AUTOSIZE tuVfMxH
-      tuVfMn = 0
-      // tuVfMxHC = SAME
-#endif
-      tuSRLeak = .1                      // Leakage of supply air to return
+   TERMINAL   "Lobby-tu" like Terminal1
 
 AIRHANDLER   "AirHandler1"  
    ahSched = ON                         // Air handler schedule; OFF or ON, hourly schedulable by expression
@@ -1642,11 +1619,10 @@ AIRHANDLER   "AirHandler1"
     rfanVfDs=1000
     ahhcCapTRat=100000
 #else
-   AUTOSIZE ahhcCapTRat
    AUTOSIZE sfanVfDs
    AUTOSIZE rfanVfDs
 #endif
-   ahTsSp = ZN2                         // Supply temperature setpoint numeric value OR* choice of control method
+   ahTsSp = WZ                         // Supply temperature setpoint numeric value OR* choice of control method
    ahfanCycles = NO                     // Whether AH fan cycles with the zone thermostat
    ahTsMn = 58                          // Minimum supply temperature, °F
    ahTsMx = 150                         // Maximum supply temperature, °F
@@ -1657,15 +1633,20 @@ AIRHANDLER   "AirHandler1"
    rfanVfMxF = 1                        // Return fan overrun factor: maximum factor by which fan will exceed rated flow (default 1.3), mult
    rfanMtr = "MtrElec"                  // Name of METER to accumulate energy use by this return fan
 
+   ahhcType=NONE
+
+#if 0
    ahCtu = "Lobby-tu"
 
    ahhcType = "HW"                      // Heating coil type
    ahhcHeatPlant = Heatplant1
+#endif
 
    ahccType = "CHW"                      // Cooling coil type
    ahccCoolPlant = Coolplant1
    ahccGpmDs = 10
    ahccVfR = 500
+   ahccCapsRat = 200000
 
    oaMnCtrl = "Volume"                  // Minimum outside air flow control method
    oaVfDsMn = 0                       // Design minimum outside air flow, cfm
@@ -1696,7 +1677,43 @@ REPORT TUL1 rpType = TULOAD rpTU = "Terminal1"
 REPORT AHX rpType = AHSIZE rpAH = Airhandler1
 REPORT AHL rpType = AHLOAD rpAH = Airhandler1
 
+#define ZNCOLS( zn, X, Scale) \
+    Reportcol colVal=$hour  colHead="Hr" colWid=2 colDec=0  \
+    Reportcol colVal=$tDbO colHead="Tout" colWid=4 colDec=1    \
+    Reportcol colVal=$tWbO colHead="WBo" colWid=4 colDec=1  \
+    Reportcol colVal=$wO colHead="Wo" colWid=5 colDec=4  \
+    Reportcol colVal=@znRes[zn].X.tAir colHead="Tin" colWid=4 colDec=2 \
+    Reportcol colVal=@znRes[zn].X.tRad colHead="Trad" colWid=4 colDec=2 \
+    Reportcol colVal=@zone[zn].wz colHead="Win" colWid=5 colDec=4 \
+    Reportcol colVal=@zone[zn].relHum*100 colHead="RHin" colWid=3 colDec=0 \
+    Reportcol colVal=@zone[zn].twb  colHead="WBin" colWid=4 colDec=2 \
+    Reportcol colVal=@znRes[zn].X.qSlr*Scale colHead="Slr" colDec=2 colWid=6 \
+    Reportcol colVal=@znRes[zn].X.qCond*Scale colHead="Cond" colDec=2 colWid=5 \
+    Reportcol colVal=@znRes[zn].X.qMass*Scale colHead="Surf" colDec=2 colWid=5 \
+    Reportcol colVal=(@znRes[zn].X.qsIg)*Scale colHead="ItgS" colDec=2 colWid=5 \
+    Reportcol colVal=(@znRes[zn].X.qlIg)*Scale colHead="ItgL" colDec=2 colWid=5 \
+    Reportcol colVal=(@znRes[zn].X.qlAir)*Scale colHead="AirL" colDec=2 colWid=5  \
+    Reportcol colVal=@znRes[zn].X.qsIz*Scale colHead="sInfVnt" colDec=2 colWid=5 \
+    Reportcol colVal=@znRes[zn].X.ivAirX colHead="ACH" colWid=4 colDec=2 \
+    Reportcol colVal=@znRes[zn].X.qsMech*Scale colHead="Htgs" colDec=1 colWid=5 \
+    Reportcol colVal=@znRes[zn].X.qlMech*Scale colHead="Htgl"  colDec=1 colWid=5   \
+    Reportcol colVal=@znRes[zn].X.qhMech*Scale colHead="Htgt"  colDec=1 colWid=5
+
+
 REPORT AHM rpType = AH rpAH = Airhandler1 rpFreq=Month
+
+REPORT AHH rpType = AH rpAH = Airhandler1 rpFreq=Hour rpDayBeg=jul 1
+
+
+REPORT Z1H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 1"
+ZNCOLS( "Zone1-zn", H, .001)
+
+REPORT Z2H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 2"
+ZNCOLS( "Zone2-zn", H, .001)
+
+REPORT ZLH rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Lobby-zn"
+ZNCOLS( "Lobby-zn", H,.001)
+
 
  RUN
  $EOF

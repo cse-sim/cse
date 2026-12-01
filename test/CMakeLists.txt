@@ -89,6 +89,7 @@ make_cse_test(import)
 make_cse_test(submeter)
 make_cse_test(shadetest)
 make_cse_test(CRTerminalAH)
+make_cse_test(airhandler)
 make_cse_test(MF8X)
 make_cse_test(ExportFileOutput -DEXPORT_FILE_ABSOLUTE_PATH="${CMAKE_SOURCE_DIR}/test/ExportFileAbsolutePath.csv")
 

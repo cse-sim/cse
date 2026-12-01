@@ -1525,17 +1525,22 @@ RC ZNR::ztuEndSubhr()	// end-subhour (after iterations) hvac checks/computations
 bool ZNR::zn_TrackUnmetLoads() const	// unmet load statistics
 {
 
-// subhour results: unmet load
-// Values tracked
-//  - unMetHrs = count of hours when tz error > 0
-//  - unMetHrsTol = count of hours when tz error > tp_unMetTzTol
-//  - unMetShDH = deg-hr excursion accumulated each subhour
-//  - unMetHrDH = deg-hr excursion evaluated at end of hour
-//  - unMetMaxTD = largest excursion, F
+	// subhour results: unmet load
+	// Values tracked
+	//  - unMetHrs = count of hours when tz error > 0
+	//  - unMetHrsTol = count of hours when tz error > tp_unMetTzTol
+	//  - unMetShDH = deg-hr excursion accumulated each subhour
+	//  - unMetHrDH = deg-hr excursion evaluated at end of hour
+	//  - unMetMaxTD = largest excursion, F
 
-	if (zn_hcMode != RSYS::rsmHEAT
-	 && (zn_hcMode != RSYS::rsmCOOL))
-		return false;
+#if defined(_DEBUG)
+	if (zn_tzsp == 0.f && zn_qsHvac != 0.)
+		printf("\nTrouble");
+#endif
+
+	if (zn_tzsp == 0.f
+	 || (zn_hcMode != RSYS::rsmHEAT && zn_hcMode != RSYS::rsmCOOL))
+		return false;	// set point not known or system not heating/cooling
 
 	static_assert(RSYS::rsmHEAT == 1);
 	static_assert(RSYS::rsmCOOL == 2);

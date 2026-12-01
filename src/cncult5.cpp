@@ -771,7 +771,7 @@ x 		    	 :  0.;					// else 0 (eg if setup calls rearranged or autoSize)
 		if (rc)  return rc;					// do not proceed e.g. with missing ahccCoolplant.
 
 			// units conversions
-#define LBperGAL 8.337 			// @ 62 F, CRC handbook. Note cons.cpp shows 8.3454 -- for 39F?. also in cncult6.cpp.
+#define LBperGAL 8.337 			// @ 62 F, CRC handbook. also in cncult6.cpp.
 		mwDs = gpmDs * LBperGAL * 60.;		// convert gallons-per-minute into pounds per hour for design water flow
 
 		// coolplant & chaining
