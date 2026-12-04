@@ -4086,12 +4086,12 @@
 </tbody>
 </table>
 <h3 id="gtpyshgc">gtPySHGC<a class="headerlink" href="#gtpyshgc" title="Permanent link">¶</a></h3>
-<p>Type: <em>float</em></p>
-<p>Four float values separated by commas. Coefficients for incidence angle SHGC multiplier polynomial applied to <a class="autorefs autorefs-internal" href="#gtshgc">gtSHGC</a> to determine beam transmissivity at angles of incidence other than 90 degrees. The values are coefficients for first through fourth powers of the cosine of the incidence angle; there is no constant part. An error message will be issued if the coefficients do not add to one. They are used in the following computation:</p>
-<p>angle = incidence angle of beam radiation, measured from normal to glass.</p>
-<p>cosI = cos(angle)</p>
-<p>angMult = a*cosI + b*cosI<sup>2</sup> + c*cosI<sup>3</sup> + d*cosI<sup>4</sup></p>
-<p>beamXmisvty = gtSHGCO * angMult (shades open)</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Three or four float values separated by commas. Coefficients for incidence angle SHGC multiplier polynomial applied to <em><a class="autorefs autorefs-internal" href="#gtshgc">gtSHGC</a></em> to determine beam transmissivity at angles of incidence other than 90 degrees. The values are coefficients for first through fourth powers of the cosine of the incidence angle; there is no constant part. An error message will be issued if the coefficients do not add to one. They are used as follows:</p>
+<div class="arithmatex">\[
+\text{gtPySHGC}(\theta) = a \cdot \cos\theta + b \cdot \cos^2\theta + c \cdot \cos^3\theta + d \cdot \cos^4\theta
+\]</div>
+<p>where <span class="arithmatex">\(\theta\)</span> is the incidence angle of beam radiation, measured from normal to glass. The beam transmissivity is <em><a class="autorefs autorefs-internal" href="#gtshgc">gtSHGC</a></em> times <span class="arithmatex">\(\text{gtPySHGC}(\theta)\)</span>, further multiplied by the shades-open and shades-closed SHGC multipliers (<em><a class="autorefs autorefs-internal" href="#gtsmso">gtSMSO</a></em> and <em><a class="autorefs autorefs-internal" href="#gtsmsc">gtSMSC</a></em>, or the window's <em><a class="autorefs autorefs-internal" href="../window/#wnsmso">wnSMSO</a></em> and <em><a class="autorefs autorefs-internal" href="../window/#wnsmsc">wnSMSC</a></em>), with the zone's shade closure (<em><a class="autorefs autorefs-internal" href="../zone/#znsc">znSC</a></em>) determining how much of each applies.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4105,10 +4105,10 @@
 </thead>
 <tbody>
 <tr>
-<td>float</td>
-<td><em>any</em></td>
+<td></td>
+<td><span class="arithmatex">\(a + b + c + d = 1.0\)</span></td>
 <td><em>none</em></td>
-<td>Yes</td>
+<td>If <em><a class="autorefs autorefs-internal" href="#gtmodel">gtModel</a></em> is SHGC</td>
 <td>constant</td>
 </tr>
 </tbody>
@@ -4132,14 +4132,14 @@
 <td>fraction</td>
 <td><em>0</em> ≤ <em>x</em> ≤ <em>1</em></td>
 <td><em>none</em></td>
-<td>Yes</td>
+<td>If <em><a class="autorefs autorefs-internal" href="#gtmodel">gtModel</a></em> is SHGC</td>
 <td>constant</td>
 </tr>
 </tbody>
 </table>
 <h3 id="gtdmrbsol">gtDMRBSol<a class="headerlink" href="#gtdmrbsol" title="Permanent link">¶</a></h3>
 <p>Type: float</p>
-<p>SHGC diffuse multiplier, applied to qtSHGC to determine transmissivity for diffuse radiation reflected back out the window. Misnamed as a reflectance. Assume equal to DMSHGC if no other data available.</p>
+<p>SHGC diffuse multiplier, applied to <a class="autorefs autorefs-internal" href="#gtshgc">gtSHGC</a> to determine transmissivity for diffuse radiation reflected back out the window. Misnamed as a reflectance. Assume equal to DMSHGC if no other data available.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4156,7 +4156,7 @@
 <td>fraction</td>
 <td><em>0</em> ≤ <em>x</em> ≤ <em>1</em></td>
 <td><em>none</em></td>
-<td>Yes</td>
+<td>If <em><a class="autorefs autorefs-internal" href="#gtmodel">gtModel</a></em> is SHGC</td>
 <td>constant</td>
 </tr>
 </tbody>

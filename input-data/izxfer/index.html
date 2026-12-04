@@ -5236,19 +5236,18 @@ value other than 1 indicates unbalanced flow that effects the zone pressure.</p>
 </tbody>
 </table>
 <h3 id="izfancurvepy">izfanCurvePy<a class="headerlink" href="#izfancurvepy" title="Permanent link">¶</a></h3>
-<p>Type: <span class="arithmatex">\(k_0\)</span>, <span class="arithmatex">\(k_1\)</span>, <span class="arithmatex">\(k_2\)</span>, <span class="arithmatex">\(k_3\)</span>, <span class="arithmatex">\(x_0\)</span></p>
-<p><span class="arithmatex">\(k_0\)</span> through <span class="arithmatex">\(k_3\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. Up to five <em>floats</em> may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:</p>
+<p>Type: Up to 5 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(x_0\)</span>)</p>
+<p><span class="arithmatex">\(a\)</span> through <span class="arithmatex">\(d\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. Up to five <em>floats</em> may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:</p>
 <div class="arithmatex">\[
-z = k_0 + k_1 \cdot (x - x_0)|  +  k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
+\text{izfanCurvePy}(\Delta x) = a + b \cdot \Delta x + c \cdot \Delta x^2 + d \cdot \Delta x^3
 \]</div>
 <p>where:</p>
 <ul>
 <li><span class="arithmatex">\(x\)</span> is the relative fan air flow (as fraction of izfan<em>VfDs</em>; 0 ≤ <span class="arithmatex">\(x\)</span> ≤ 1);</li>
 <li><span class="arithmatex">\(x_0\)</span> is the minimum relative air flow (default 0);</li>
-<li><span class="arithmatex">\((x - x_0)|\)</span> is the "positive difference", i.e. <span class="arithmatex">\((x - x_0)\)</span> if <span class="arithmatex">\(x &gt; x_0\)</span>; else 0;</li>
-<li><span class="arithmatex">\(z\)</span> is the relative energy consumption.</li>
+<li><span class="arithmatex">\(\Delta x = \max(x - x_0,\ 0)\)</span> is the relative air flow above the minimum (0 when <span class="arithmatex">\(x \le x_0\)</span>);</li>
 </ul>
-<p>If <span class="arithmatex">\(z\)</span> is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by the polynomial's value for <span class="arithmatex">\(x\)</span> = 1.0.</p>
+<p>If the polynomial's value is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by that value.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>

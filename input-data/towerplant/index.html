@@ -4403,15 +4403,15 @@
 </tr>
 </tbody>
 </table>
-<p>The next four items specify the coefficients of polynomial curves relating fan power consumption to average speed (cfm) for the various fan types. For the non-variable speed cases CSE uses linear polynomials of the form</p>
-<div class="arithmatex">\[
-p = a + b \cdot \text{spd}
-\]</div>
-<p>where <em>p</em> is the power consumption as a fraction of full speed power consumption, and <em>spd</em> is the average speed as a fraction of full speed. The linear relationship reflects the fact that the fans cycle to match partial loads. A non-0 value may be given for the constant part <em>a</em> to reflect start-stop losses. For the two speed fan, separate polynomials are used for low and high speed operation; the default coefficients assume power input varies with the cube of speed, that is, at low speed (<em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>) the relative power input is <em>ctLoSpd3</em>. For the variable speed case a cubic polynomial is used.</p>
-<p>For each linear polynomial, two <em>float</em> expressions are given, separated by a comma. The first expression is the constant, <em>a</em>. The second expression is the coefficient of the average speed, <em>b</em>. Except for <em><a class="autorefs autorefs-internal" href="#ctfclo">ctFcLo</a></em>, <em>a</em> and <em>b</em> should add up to 1, to make the relative power consumption 1 when <em>spd</em> is 1; otherwise, CSE will issue a warning message and normalize them.</p>
+<p>The next four items specify the coefficients of polynomial curves relating fan power consumption to average speed (cfm) for the various fan types. Each curve's value is the power consumption as a fraction of full speed power consumption, and its variable <span class="arithmatex">\(x\)</span> is the average speed as a fraction of full speed. For the non-variable speed cases CSE uses linear polynomials. The linear relationship reflects the fact that the fans cycle to match partial loads. A non-0 value may be given for the constant part <span class="arithmatex">\(a\)</span> to reflect start-stop losses. For the two speed fan, separate polynomials are used for low and high speed operation; the default coefficients assume power input varies with the cube of speed, that is, at low speed (<em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>) the relative power input is <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em><sup>3</sup>. For the variable speed case a cubic polynomial is used.</p>
+<p>For each linear polynomial, two <em>float</em> expressions are given, separated by a comma. The first expression is the constant, <span class="arithmatex">\(a\)</span>. The second expression is the coefficient of the average speed, <span class="arithmatex">\(b\)</span>. Except for <em><a class="autorefs autorefs-internal" href="#ctfclo">ctFcLo</a></em>, <span class="arithmatex">\(a\)</span> and <span class="arithmatex">\(b\)</span> should add up to 1, to make the relative power consumption 1 when <span class="arithmatex">\(x\)</span> is 1; otherwise, CSE will issue a warning message and normalize them.</p>
 <h3 id="ctfcone">ctFcOne<a class="headerlink" href="#ctfcone" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b</em></p>
-<p>Coefficients of linear fan power consumption polynomial <span class="arithmatex">\(p = a + b \cdot \text{spd}\)</span> for ONESPEED fan. For the one-speed case, the relative average speed <em>spd</em> is the fraction of the time the fan is on.</p>
+<p>Type: Up to 2 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>)</p>
+<p>Coefficients of linear fan power consumption polynomial for ONESPEED fan:</p>
+<div class="arithmatex">\[
+\text{ctFcOne}(x) = a + b \cdot x
+\]</div>
+<p>For the one-speed case, the relative average speed <span class="arithmatex">\(x\)</span> is the fraction of the time the fan is on.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4426,7 +4426,7 @@ p = a + b \cdot \text{spd}
 <tbody>
 <tr>
 <td></td>
-<td><em>a + b = 1.0</em></td>
+<td><span class="arithmatex">\(a + b = 1.0\)</span></td>
 <td>0, 1</td>
 <td>No</td>
 <td>constant</td>
@@ -4434,8 +4434,12 @@ p = a + b \cdot \text{spd}
 </tbody>
 </table>
 <h3 id="ctfclo">ctFcLo<a class="headerlink" href="#ctfclo" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b</em></p>
-<p>Coefficients of linear fan power consumption polynomial <span class="arithmatex">\(p = a + b \cdot \text{spd}\)</span> for low speed of TWOSPEED fan, when <em>spd</em> ≤ <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>.</p>
+<p>Type: Up to 2 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>)</p>
+<p>Coefficients of linear fan power consumption polynomial for low speed of TWOSPEED fan, when <span class="arithmatex">\(x\)</span> ≤ <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>:</p>
+<div class="arithmatex">\[
+\text{ctFcLo}(x) = a + b \cdot x
+\]</div>
+<p>Because the low speed curve is not used at full speed, it is not normalized; instead, its value at <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em> must equal that of <em><a class="autorefs autorefs-internal" href="#ctfchi">ctFcHi</a></em>, or CSE reports an error.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4450,7 +4454,7 @@ p = a + b \cdot \text{spd}
 <tbody>
 <tr>
 <td></td>
-<td><em>a + b = 1.0</em></td>
+<td><em>ctFcLo</em>(<em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>) = <em><a class="autorefs autorefs-internal" href="#ctfchi">ctFcHi</a></em>(<em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>)</td>
 <td>0, <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a><sup>2</sup></em></td>
 <td>No</td>
 <td>constant</td>
@@ -4458,8 +4462,11 @@ p = a + b \cdot \text{spd}
 </tbody>
 </table>
 <h3 id="ctfchi">ctFcHi<a class="headerlink" href="#ctfchi" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b</em></p>
-<p>Coefficients of linear fan power consumption polynomial <span class="arithmatex">\(p = a + b \cdot \text{spd}\)</span> for high speed of TWOSPEED fan, when <em>spd</em> &gt; <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>.</p>
+<p>Type: Up to 2 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>)</p>
+<p>Coefficients of linear fan power consumption polynomial for high speed of TWOSPEED fan, when <span class="arithmatex">\(x\)</span> &gt; <em><a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a></em>:</p>
+<div class="arithmatex">\[
+\text{ctFcHi}(x) = a + b \cdot x
+\]</div>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4474,7 +4481,7 @@ p = a + b \cdot \text{spd}
 <tbody>
 <tr>
 <td></td>
-<td><em>a + b = 1.0</em></td>
+<td><span class="arithmatex">\(a + b = 1.0\)</span></td>
 <td><em>-<a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a><sup>2</sup> - <a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a>, <a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a><sup>2</sup> + <a class="autorefs autorefs-internal" href="#ctlospd">ctLoSpd</a> + 1</em></td>
 <td>No</td>
 <td>constant</td>
@@ -4482,8 +4489,11 @@ p = a + b \cdot \text{spd}
 </tbody>
 </table>
 <h3 id="ctfcvar">ctFcVar<a class="headerlink" href="#ctfcvar" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d</em></p>
-<p>For VARIABLE speed fan, four <em>float</em> values for coefficients of cubic fan power consumption polynomial of the form <span class="arithmatex">\(p = a + b \cdot \text{spd} + c \cdot \text{spd}^2 + d \cdot \text{spd}^3\)</span>.</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>For VARIABLE speed fan, four <em>float</em> values for coefficients of cubic fan power consumption polynomial:</p>
+<div class="arithmatex">\[
+\text{ctFcVar}(x) = a + b \cdot x + c \cdot x^2 + d \cdot x^3
+\]</div>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4498,7 +4508,7 @@ p = a + b \cdot \text{spd}
 <tbody>
 <tr>
 <td></td>
-<td><em>a + b + c + d = 1.0</em></td>
+<td><span class="arithmatex">\(a + b + c + d = 1.0\)</span></td>
 <td>0, 0, 0, 1</td>
 <td>No</td>
 <td>constant</td>

@@ -5433,7 +5433,7 @@
 </table>
 <h3 id="rshspf">rsHSPF<a class="headerlink" href="#rshspf" title="Permanent link">¶</a></h3>
 <p>Type: float</p>
-<p>For <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHP or <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHPPM, Heating Seasonal Performance Factor (HSPF).</p>
+<p>For <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHP, Heating Seasonal Performance Factor (HSPF). Ignored for <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHPPM, whose heating performance is given by <a class="autorefs autorefs-internal" href="#rsperfmaphtg">rsPerfMapHtg</a>.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -5450,7 +5450,7 @@
 <td>Btu/Wh</td>
 <td><em>x</em> &gt; 0</td>
 <td><em>none</em></td>
-<td>Yes if <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHP or <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHPPM</td>
+<td>Yes if <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHP</td>
 <td>constant</td>
 </tr>
 </tbody>
@@ -6037,7 +6037,7 @@
 </table>
 <h3 id="rsseer">rsSEER<a class="headerlink" href="#rsseer" title="Permanent link">¶</a></h3>
 <p>Type: float</p>
-<p>Cooling rated Seasonal Energy Efficiency Ratio (SEER).</p>
+<p>Cooling rated Seasonal Energy Efficiency Ratio (SEER). Ignored for <a class="autorefs autorefs-internal" href="#rstype">rsType</a>=ASHPPM, ACPM, ACPMFURNACE, ACPMRESISTANCE, or ACPMCOMBINEDHEATDHW, whose cooling performance is given by <a class="autorefs autorefs-internal" href="#rsperfmapclg">rsPerfMapClg</a>.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -6054,7 +6054,7 @@
 <td>Btu/Wh</td>
 <td><em>x</em> &gt; 0</td>
 <td><em>none</em></td>
-<td>Yes</td>
+<td>Yes, except for performance map types</td>
 <td>constant</td>
 </tr>
 </tbody>

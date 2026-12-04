@@ -4059,8 +4059,12 @@
 </tbody>
 </table>
 <h3 id="blrpyei">blrPyEi<a class="headerlink" href="#blrpyei" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d</em></p>
-<p>Coefficients of cubic polynomial function of part load ratio (load/capacity) to adjust full-load energy input for part load operation. Up to four floats may be given, separated by commas, lowest order (i.e. constant term) coefficient first. If the given coefficients result in a polynomial whose value is not 1.0 when the input variable, part load ratio, is 1.0, a warning message will be printed and the coefficients will be normalized to produce value 1.0 at input 1.0.</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Coefficients of cubic polynomial function of part load ratio (<span class="arithmatex">\(PLR\)</span>, load/capacity) to adjust full-load energy input for part load operation. This polynomial is of the form</p>
+<div class="arithmatex">\[
+\text{blrPyEi}(PLR) = a + b \cdot PLR + c \cdot PLR^2 + d \cdot PLR^3
+\]</div>
+<p>Up to four floats may be given, separated by commas, lowest order (i.e. constant term) coefficient first. If the given coefficients result in a polynomial whose value is not 1.0 when the input variable, part load ratio, is 1.0, a warning message will be printed and the coefficients will be normalized to produce value 1.0 at input 1.0.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4076,7 +4080,7 @@
 <tr>
 <td></td>
 <td></td>
-<td>.082597, .996764, 0.79361, 0.</td>
+<td>.082597, .996764, -0.079361, 0.</td>
 <td>No</td>
 <td>constant</td>
 </tr>

@@ -6660,7 +6660,9 @@
 </table>
 <h3 id="windf">windF<a class="headerlink" href="#windf" title="Permanent link">¶</a></h3>
 <p>Type: float</p>
-<p>Wind Factor: multiplier for wind speeds read from weather file. windF is applied <em>after</em> <a class="autorefs autorefs-internal" href="#windspeedmin">windSpeedMin</a>. Note that windF does <em>not</em> effect infiltration rates calculated by the Sherman-Grimsrud model (see e.g. <a class="autorefs autorefs-internal" href="../zone/#zone">ZONE</a>.<a class="autorefs autorefs-internal" href="../zone/#infela">infELA</a>). However, windF does modify AirNet flows (see <a class="autorefs autorefs-internal" href="../izxfer/#izxfer">IZXFER</a>).</p>
+<p>Wind Factor: multiplier for wind speeds read from weather file. windF is applied <em>after</em> <a class="autorefs autorefs-internal" href="#windspeedmin">windSpeedMin</a>.</p>
+<p>The adjusted wind speed is used in all calculations that have an air speed dependency <em>except</em> the Sherman-Grimsrud infiltration model (see e.g. <a class="autorefs autorefs-internal" href="../zone/#zone">ZONE</a>.<a class="autorefs autorefs-internal" href="../zone/#infela">infELA</a>) (since that model includes its own wind speed adjustment methods).</p>
+<p>That is, windF-modified wind speed is used in calculation of AirNet wind-driven air flows (see <a class="autorefs autorefs-internal" href="../izxfer/#izxfer">IZXFER</a>) and exterior surface convection coefficients.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -6676,7 +6678,7 @@
 <tr>
 <td></td>
 <td><em>x</em> ≥ 0</td>
-<td>0.25</td>
+<td>1</td>
 <td>No</td>
 <td>constant</td>
 </tr>
@@ -6684,7 +6686,7 @@
 </table>
 <h3 id="terrainclass">terrainClass<a class="headerlink" href="#terrainclass" title="Permanent link">¶</a></h3>
 <p>Type: int</p>
-<p>Specifies characteristics of ground terrain in the project region.</p>
+<p>Specifies characteristics of ground terrain in the project region.  terrainClass is used, along with <a class="autorefs autorefs-internal" href="../zone/#zone">ZONE</a>.<a class="autorefs autorefs-internal" href="../zone/#infshld">infShld</a>, in derivation of local wind speed for ELA infiltration model, wind-driven AirNet leakage, and exterior surface coefficients.</p>
 <div class="no-header-table"></div>
 <table>
 <thead>

@@ -6921,19 +6921,18 @@ extra para to permit page break after frame
 </tbody>
 </table>
 <h3 id="sfancurvepy">sfanCurvePy<a class="headerlink" href="#sfancurvepy" title="Permanent link">¶</a></h3>
-<p>Type: <span class="arithmatex">\(k_0\)</span>, <span class="arithmatex">\(k_1\)</span>, <span class="arithmatex">\(k_2\)</span>, <span class="arithmatex">\(k_3\)</span>, <span class="arithmatex">\(x_0\)</span></p>
-<p><span class="arithmatex">\(k_0\)</span> through <span class="arithmatex">\(k_3\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. Up to five <em>floats</em> may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:</p>
+<p>Type: Up to 5 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(x_0\)</span>)</p>
+<p><span class="arithmatex">\(a\)</span> through <span class="arithmatex">\(d\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. 0 is used for any omitted trailing values. The values are used as follows:</p>
 <div class="arithmatex">\[
-z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
+\text{sfanCurvePy}(\Delta x) = a + b \cdot \Delta x + c \cdot \Delta x^2 + d \cdot \Delta x^3
 \]</div>
 <p>where:</p>
 <ul>
-<li><span class="arithmatex">\(x\)</span> is the relative fan air flow (as fraction of <em>sfanVfDs</em>; 0 ≤ x ≤ 1);</li>
+<li><span class="arithmatex">\(x\)</span> is the relative fan air flow (as fraction of <em>sfanVfDs</em>; 0 ≤ <span class="arithmatex">\(x\)</span> ≤ 1);</li>
 <li><span class="arithmatex">\(x_0\)</span> is the minimum relative air flow (default 0);</li>
-<li><span class="arithmatex">\((x - x_0)|\)</span> is the "positive difference", i.e. <span class="arithmatex">\((x - x_0)\)</span> if <span class="arithmatex">\(x &gt; x_0\)</span>; else 0;</li>
-<li><span class="arithmatex">\(z\)</span> is the relative energy consumption.</li>
+<li><span class="arithmatex">\(\Delta x = \max(x - x_0,\ 0)\)</span> is the relative air flow above the minimum (0 when <span class="arithmatex">\(x \le x_0\)</span>);</li>
 </ul>
-<p>If <span class="arithmatex">\(z\)</span> is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by the polynomial's value for <span class="arithmatex">\(x\)</span> = 1.0.</p>
+<p>If the polynomial's value is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by that value.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -7224,19 +7223,18 @@ z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
 </tbody>
 </table>
 <h3 id="rfancurvepy">rfanCurvePy<a class="headerlink" href="#rfancurvepy" title="Permanent link">¶</a></h3>
-<p>Type: <span class="arithmatex">\(k_0\)</span>, <span class="arithmatex">\(k_1\)</span>, <span class="arithmatex">\(k_2\)</span>, <span class="arithmatex">\(k_3\)</span>, <span class="arithmatex">\(x_0\)</span></p>
-<p><span class="arithmatex">\(k_0\)</span> through <span class="arithmatex">\(k_3\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. Up to five <em>floats</em> may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:</p>
+<p>Type: Up to 5 <em>floats</em>, separated by comma (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(x_0\)</span>)</p>
+<p><span class="arithmatex">\(a\)</span> through <span class="arithmatex">\(d\)</span> are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow <span class="arithmatex">\(x_0\)</span>. 0 is used for any omitted trailing values. The values are used as follows:</p>
 <div class="arithmatex">\[
-z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
+\text{rfanCurvePy}(\Delta x) = a + b \cdot \Delta x + c \cdot \Delta x^2 + d \cdot \Delta x^3
 \]</div>
 <p>where:</p>
 <ul>
-<li><span class="arithmatex">\(x\)</span> is the relative fan air flow (as fraction of <em>rfanVfDs</em>; 0 ≤ x ≤ 1);</li>
+<li><span class="arithmatex">\(x\)</span> is the relative fan air flow (as fraction of <em>rfanVfDs</em>; 0 ≤ <span class="arithmatex">\(x\)</span> ≤ 1);</li>
 <li><span class="arithmatex">\(x_0\)</span> is the minimum relative air flow (default 0);</li>
-<li><span class="arithmatex">\((x - x_0)|\)</span> is the "positive difference", i.e. <span class="arithmatex">\((x - x_0)\)</span> if <span class="arithmatex">\(x &gt; x_0\)</span>; else 0;</li>
-<li><span class="arithmatex">\(z\)</span> is the relative energy consumption.</li>
+<li><span class="arithmatex">\(\Delta x = \max(x - x_0,\ 0)\)</span> is the relative air flow above the minimum (0 when <span class="arithmatex">\(x \le x_0\)</span>);</li>
 </ul>
-<p>If <span class="arithmatex">\(z\)</span> is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by the polynomial's value for <span class="arithmatex">\(x\)</span> = 1.0.</p>
+<p>If the polynomial's value is not 1.0 for <span class="arithmatex">\(x\)</span> = 1.0, a warning message is displayed and the coefficients are normalized by dividing by that value.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -7595,14 +7593,18 @@ z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
 </tbody>
 </table>
 <h3 id="ahhcpyei">ahhcPyEi<a class="headerlink" href="#ahhcpyei" title="Permanent link">¶</a></h3>
-<p>Type: <span class="arithmatex">\(k_0\)</span>, <span class="arithmatex">\(k_1\)</span>, <span class="arithmatex">\(k_2\)</span>, <span class="arithmatex">\(k_3\)</span></p>
-<p>Coefficients of cubic polynomial function of (subhour average) part-load-ratio (plrAv) to adjust the full-load furnace energy input for part load operation. Enter, separated by commas, in order, the constant part, the coefficient of plrAv, the coefficient of plrAv squared, and the coefficient of plrAv cubed. CSE will normalize the coefficients if necessary to make the polynomial value be 1.0 when the part load ratio is 1.0.</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Coefficients of cubic polynomial function of (subhour average) part-load-ratio (<span class="arithmatex">\(PLR_{Av}\)</span>) to adjust the full-load furnace energy input for part load operation. This polynomial is of the form</p>
+<div class="arithmatex">\[
+\text{ahhcPyEi}(PLR_{Av}) = a + b \cdot PLR_{Av} + c \cdot PLR_{Av}^2 + d \cdot PLR_{Av}^3
+\]</div>
+<p>Enter, separated by commas, in order, the constant part, the coefficient of <span class="arithmatex">\(PLR_{Av}\)</span>, the coefficient of <span class="arithmatex">\(PLR_{Av}\)</span> squared, and the coefficient of <span class="arithmatex">\(PLR_{Av}\)</span> cubed. CSE will normalize the coefficients if necessary to make the polynomial value be 1.0 when the part load ratio is 1.0.</p>
 <p>The default, from DOE2, is equivalent to:</p>
 <div class="language-text highlight"><pre><span></span><code>    ahhcPyEi = .01861, 1.094209, -.112819, 0.;
 </code></pre></div>
 <p>which corresponds to the quadratic polynomial:</p>
 <div class="arithmatex">\[
-\text{pyEi}(\text{plrAv}) = 0.01861 + 1.094209 \cdot \textbf{plrAv} - 0.112819 \cdot \textbf{plrAv}^2
+\text{ahhcPyEi}(PLR_{Av}) = 0.01861 + 1.094209 \cdot PLR_{Av} - 0.112819 \cdot PLR_{Av}^2
 \]</div>
 <p>Note that the value of this polynomial adjusts the energy input, not the energy input ratio, for part load operation.</p>
 <div class="member-table-sibling"></div>
@@ -7620,7 +7622,7 @@ z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
 <tr>
 <td></td>
 <td></td>
-<td>0.01861, 1.094209, -0.112819, 0.0.</td>
+<td>0.01861, 1.094209, -0.112819, 0.0</td>
 <td>No</td>
 <td>constant</td>
 </tr>
@@ -8550,7 +8552,7 @@ z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
 </tr>
 </tbody>
 </table>
-<p>The following four inputs specify polynomials to approximate functions giving DX coil capacity and power (energy) input as functions of entering temperatures, relative (to <a class="autorefs autorefs-internal" href="#ahccvfr">ahccVfR</a>) flow, and relative load (plr). In each case several <em>float</em> values may be given, for use as coefficients of the polynomial. The values are ordered from constant to coefficient of highest power. If fewer than the maximum number of values are given, zeroes are used for the trailing (high order) coefficients.</p>
+<p>The following four inputs specify polynomials to approximate functions giving DX coil capacity and power (energy) input as functions of entering air wetbulb and outdoor drybulb temperatures, relative (to <a class="autorefs autorefs-internal" href="#ahccvfr">ahccVfR</a>) flow, and relative load (<span class="arithmatex">\(PLR\)</span>). In each case several <em>float</em> values may be given, for use as coefficients of the polynomial. The values are ordered from constant to coefficient of highest power. If fewer than the maximum number of values are given, zeroes are used for the trailing (high order) coefficients.</p>
 <p>Examples:</p>
 <div class="language-text highlight"><pre><span></span><code>    pydxCaptT = 2.686, -0.01667, 0, 0.006, 0, 0;
 
@@ -8558,21 +8560,15 @@ z = k_0 + k_1 \cdot (x - x_0)| + k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
 
     pydxEirUl = .9, 1.11, .023, -.00345;
 </code></pre></div>
-<p>If the polynomial does not evaluate to 1.0 when its inputs are equal to the rating conditions (1.0 for relative flows and plr), CSE will normalize your coefficients by dividing them by the non-1.0 value.</p>
-<p>Some of the polynomials are biquadratic polynomials whose variables are the entering air wetbulb and drybulb temperatures. These are of the form</p>
-<div class="arithmatex">\[
-z = a + bx + cx^2 + dy + ey^2 + fxy
-\]</div>
-<p>where a through f are user-inputtable coefficients, x is the entering wetbulb temperature, y is the entering drybulb temperature, and the polynomial value, z, is a factor by which the coil's capacity, power input, etc. at rated conditions is multiplied to adjust it for the actual entering air temperatures.</p>
-<p>Other polynomials are cubic polynomials whose variable is the air flow or load as a fraction of full flow or load.. These are of the form</p>
-<div class="arithmatex">\[
-z = a + bx + cx^2+ dx^3
-\]</div>
-<p>where a, b, c, and d are user-inputtable coefficients, <span class="arithmatex">\(x\)</span> is the variable, and the value <span class="arithmatex">\(z\)</span> is a factor by which the coil's capacity, power input, etc. at rated conditions is multiplied to adjust it for the actual flow or load.</p>
+<p>If the polynomial does not evaluate to 1.0 when its inputs are equal to the rating conditions (1.0 for relative flows and <span class="arithmatex">\(PLR\)</span>), CSE will normalize your coefficients by dividing them by the non-1.0 value.</p>
 <p>The default values for the polynomial coefficients are the DOE2 PTAC values.</p>
 <h3 id="pydxcaptt">pydxCaptT<a class="headerlink" href="#pydxcaptt" title="Permanent link">¶</a></h3>
-<p>Type: a, b, c, d, e, f</p>
-<p>Coefficients of biquadratic polynomial function of entering air wetbulb and condenser temperatures whose value is used to adjust <em>ahccCaptRat</em> for the actual entering air temperatures. The condenser temperature is the outdoor drybulb, but not less than 70. See discussion in preceding paragraphs.</p>
+<p>Type: Up to 6 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(e\)</span>, <span class="arithmatex">\(f\)</span>)</p>
+<p>Coefficients of biquadratic polynomial function of entering air wetbulb (<span class="arithmatex">\(T_{ewb}\)</span>) and outdoor drybulb (<span class="arithmatex">\(T_{odb}\)</span>) temperatures whose value is used to adjust <em>ahccCaptRat</em> for the actual temperatures:</p>
+<div class="arithmatex">\[
+\text{pydxCaptT}(T_{ewb}, T_{odb}) = a + b \cdot T_{ewb} + c \cdot T_{ewb}^2 + d \cdot T_{odb} + e \cdot T_{odb}^2 + f \cdot T_{ewb} \cdot T_{odb}
+\]</div>
+<p>If <span class="arithmatex">\(T_{odb}\)</span> is less than 70, 70 is used. See discussion in preceding paragraphs.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -8595,8 +8591,12 @@ z = a + bx + cx^2+ dx^3
 </tbody>
 </table>
 <h3 id="pydxcaptf">pydxCaptF<a class="headerlink" href="#pydxcaptf" title="Permanent link">¶</a></h3>
-<p>Type: a=a, b, c, d</p>
-<p>Coefficients of cubic polynomial function of relative flow (entering air cfm/<em>ahccVfR</em>) whose value is used to adjust <em>ahccCaptRat</em> for the actual flow. See discussion in preceding paragraphs.</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Coefficients of cubic polynomial function of relative flow (<span class="arithmatex">\(x\)</span>, entering air cfm/<em>ahccVfR</em>) whose value is used to adjust <em>ahccCaptRat</em> for the actual flow:</p>
+<div class="arithmatex">\[
+\text{pydxCaptF}(x) = a + b \cdot x + c \cdot x^2 + d \cdot x^3
+\]</div>
+<p>See discussion in preceding paragraphs.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -8643,8 +8643,12 @@ z = a + bx + cx^2+ dx^3
 </tbody>
 </table>
 <h3 id="pydxeirt">pydxEirT<a class="headerlink" href="#pydxeirt" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d, e, f</em></p>
-<p>Coefficients of biquadratic polynomial function of entering air wetbulb and condenser temperatures whose value is used to adjust <em>ahccEirR</em> for the actual entering air temperatures. The condenser temperature is the outdoor air drybulb, but not less than 70. If the entering air wetbulb is less than 60, 60 is used, in this function only. See discussion in preceding paragraphs.</p>
+<p>Type: Up to 6 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(e\)</span>, <span class="arithmatex">\(f\)</span>)</p>
+<p>Coefficients of biquadratic polynomial function of entering air wetbulb (<span class="arithmatex">\(T_{ewb}\)</span>) and outdoor drybulb (<span class="arithmatex">\(T_{odb}\)</span>) temperatures whose value is used to adjust <em>ahccEirR</em> for the actual temperatures:</p>
+<div class="arithmatex">\[
+\text{pydxEirT}(T_{ewb}, T_{odb}) = a + b \cdot T_{ewb} + c \cdot T_{ewb}^2 + d \cdot T_{odb} + e \cdot T_{odb}^2 + f \cdot T_{ewb} \cdot T_{odb}
+\]</div>
+<p>If <span class="arithmatex">\(T_{odb}\)</span> is less than 70, 70 is used. If <span class="arithmatex">\(T_{ewb}\)</span> is less than 60, 60 is used, in this function only. See discussion in preceding paragraphs.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -8667,8 +8671,12 @@ z = a + bx + cx^2+ dx^3
 </tbody>
 </table>
 <h3 id="pydxeirul">pydxEirUl<a class="headerlink" href="#pydxeirul" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d</em></p>
-<p>Coefficients of cubic polynomial function of part load ratio used to adjust energy input to part load conditions, in the compressor unloading part load region (1 ≥ plr ≥ <em>ahccMinUnldPlr</em>) as described above. See discussion of polynomials in preceding paragraphs.</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Coefficients of cubic polynomial function of part load ratio (<span class="arithmatex">\(PLR\)</span>) used to adjust energy input to part load conditions, in the compressor unloading part load region (1 ≥ <span class="arithmatex">\(PLR\)</span> ≥ <em>ahccMinUnldPlr</em>) as described above:</p>
+<div class="arithmatex">\[
+\text{pydxEirUl}(PLR) = a + b \cdot PLR + c \cdot PLR^2 + d \cdot PLR^3
+\]</div>
+<p>See discussion of polynomials in preceding paragraphs.</p>
 <p>This polynomial adjusts the full load energy input to part load, not the ratio of input to output, despite the "Eir" in its name.</p>
 <div class="member-table-sibling"></div>
 <table>

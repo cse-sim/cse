@@ -4169,7 +4169,7 @@
 <p>The next four inputs allow specification of the CHILLER's capacity (amount of heat it can remove from the primary loop water) and how this capacity varies with the supply (leaving) temperature of the primary loop water and the entering temperature of the condenser (secondary loop) water. The chiller capacity at any supply and condenser temperatures is <em><a class="autorefs autorefs-internal" href="#chcapds">chCapDs</a></em> times the value of <em><a class="autorefs autorefs-internal" href="#chpycapt">chPyCapT</a></em> at those temperatures.</p>
 <h3 id="chcapds">chCapDs<a class="headerlink" href="#chcapds" title="Permanent link">¶</a></h3>
 <p>Type: float</p>
-<p>Chiller design capacity, that is, the capacity at <em><a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a></em> and <em><a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a></em> (next).</p>
+<p>Chiller design capacity, that is, the capacity at <em><a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a></em> and <em><a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a></em> (next). Either a positive or a negative value may be entered.  Internally, capacity is always &lt;0 (positive input is negated), so the value accessed via a probe will be negative. However, capacity is reported as a positive value in some error messages.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4184,7 +4184,7 @@
 <tbody>
 <tr>
 <td>Btuh</td>
-<td><em>x</em> ≠ 0</td>
+<td><em>x</em> ≠ 0 (&lt;0 internally)</td>
 <td><em>none</em></td>
 <td>Yes</td>
 <td>constant</td>
@@ -4240,12 +4240,12 @@
 </tbody>
 </table>
 <h3 id="chpycapt">chPyCapT<a class="headerlink" href="#chpycapt" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d, e, f</em></p>
-<p>Coefficients of bi-quadratic polynomial function of supply (ts) and condenser (tcnd) temperatures that specifies how capacity varies with these temperatures. This polynomial is of the form</p>
+<p>Type: Up to 6 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(e\)</span>, <span class="arithmatex">\(f\)</span>)</p>
+<p>Coefficients of bi-quadratic polynomial function of supply (<span class="arithmatex">\(T_s\)</span>) and condenser (<span class="arithmatex">\(T_{cnd}\)</span>) temperatures that specifies how capacity varies with these temperatures. This polynomial is of the form</p>
 <div class="arithmatex">\[
-a + b \cdot ts + c \cdot ts^2 + d \cdot tcnd + e \cdot tcnd^2 + f \cdot ts \cdot tcnd
+\text{chPyCapT}(T_s, T_{cnd}) = a + b \cdot T_s + c \cdot T_s^2 + d \cdot T_{cnd} + e \cdot T_{cnd}^2 + f \cdot T_s \cdot T_{cnd}
 \]</div>
-<p>Up to six <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when ts is <a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a> and tcnd is <a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a>, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
+<p>Up to six <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when <span class="arithmatex">\(T_s\)</span> is <em><a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a></em> and <span class="arithmatex">\(T_{cnd}\)</span> is <em><a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a></em>, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4317,12 +4317,12 @@ a + b \cdot ts + c \cdot ts^2 + d \cdot tcnd + e \cdot tcnd^2 + f \cdot ts \cdot
 </tbody>
 </table>
 <h3 id="chpyeirt">chPyEirT<a class="headerlink" href="#chpyeirt" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d, e, f</em></p>
-<p>Coefficients of bi-quadratic polynomial function of supply (ts) and condenser (tcnd) temperatures that specifies how energy input varies with these temperatures. This polynomial is of the form</p>
+<p>Type: Up to 6 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>, <span class="arithmatex">\(e\)</span>, <span class="arithmatex">\(f\)</span>)</p>
+<p>Coefficients of bi-quadratic polynomial function of supply (<span class="arithmatex">\(T_s\)</span>) and condenser (<span class="arithmatex">\(T_{cnd}\)</span>) temperatures that specifies how energy input varies with these temperatures. This polynomial is of the form</p>
 <div class="arithmatex">\[
-a + b \cdot ts + c \cdot ts^2 + d \cdot tcnd + e \cdot tcnd^2 + f \cdot ts \cdot tcnd
+\text{chPyEirT}(T_s, T_{cnd}) = a + b \cdot T_s + c \cdot T_s^2 + d \cdot T_{cnd} + e \cdot T_{cnd}^2 + f \cdot T_s \cdot T_{cnd}
 \]</div>
-<p>Up to six <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when ts is <a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a> and tcnd is <a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a>, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
+<p>Up to six <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when <span class="arithmatex">\(T_s\)</span> is <em><a class="autorefs autorefs-internal" href="#chtsds">chTsDs</a></em> and <span class="arithmatex">\(T_{cnd}\)</span> is <em><a class="autorefs autorefs-internal" href="#chtcndds">chTcndDs</a></em>, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
@@ -4390,12 +4390,12 @@ a + b \cdot ts + c \cdot ts^2 + d \cdot tcnd + e \cdot tcnd^2 + f \cdot ts \cdot
 </table>
 <p>These plr regions are similar to those for a DX coil &amp; compressor in an <a class="autorefs autorefs-internal" href="../airhandler/#airhandler">AIRHANDLER</a>, Section 0.</p>
 <h3 id="chpyeirul">chPyEirUl<a class="headerlink" href="#chpyeirul" title="Permanent link">¶</a></h3>
-<p>Type: <em>a, b, c, d</em></p>
-<p>Coefficients of cubic polynomial function of part load ratio (plr) that specifies how energy input varies with plr in the compressor unloading region (see above). This polynomial is of the form</p>
+<p>Type: Up to 4 <em>floats</em> separated by commas (<span class="arithmatex">\(a\)</span>, <span class="arithmatex">\(b\)</span>, <span class="arithmatex">\(c\)</span>, <span class="arithmatex">\(d\)</span>)</p>
+<p>Coefficients of cubic polynomial function of part load ratio (<span class="arithmatex">\(PLR\)</span>) that specifies how energy input varies with <span class="arithmatex">\(PLR\)</span> in the compressor unloading region (see above). This polynomial is of the form</p>
 <div class="arithmatex">\[
-a + b \cdot plr + c \cdot plr^2 + d \cdot plr^3
+\text{chPyEirUl}(PLR) = a + b \cdot PLR + c \cdot PLR^2 + d \cdot PLR^3
 \]</div>
-<p>Up to four <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when plr is 1.0, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
+<p>Up to four <em>float</em> values may be entered, separated by commas; CSE will use zero for omitted trailing values. If the polynomial does not evaluate to 1.0 when <span class="arithmatex">\(PLR\)</span> is 1.0, a warning message will be issued and the coefficients will be adjusted (normalized) to make the value 1.0.</p>
 <div class="member-table-sibling"></div>
 <table>
 <thead>
