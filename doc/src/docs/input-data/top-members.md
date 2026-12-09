@@ -869,13 +869,17 @@ Minimum value for wind speed
 
 Type: float
 
-Wind Factor: multiplier for wind speeds read from weather file. windF is applied *after* windSpeedMin. Note that windF does *not* effect infiltration rates calculated by the Sherman-Grimsrud model (see e.g. ZONE.infELA). However, windF does modify AirNet flows (see IZXFER).
+Wind Factor: multiplier for wind speeds read from weather file. windF is applied *after* windSpeedMin.
+
+The adjusted wind speed is used in all calculations that have an air speed dependency *except* the Sherman-Grimsrud infiltration model (see e.g. ZONE.infELA) (since that model includes its own wind speed adjustment methods).
+
+That is, windF-modified wind speed is used in calculation of AirNet wind-driven air flows (see IZXFER) and exterior surface convection coefficients.
 
 {{
   member_table({
     "units": "",
     "legal_range": "*x* ≥ 0", 
-    "default": "0.25",
+    "default": "1",
     "required": "No",
     "variability": "constant" 
   })
@@ -885,7 +889,7 @@ Wind Factor: multiplier for wind speeds read from weather file. windF is applied
 
 Type: int
 
-Specifies characteristics of ground terrain in the project region.
+Specifies characteristics of ground terrain in the project region.  terrainClass is used, along with ZONE.infShld, in derivation of local wind speed for ELA infiltration model, wind-driven AirNet leakage, and exterior surface coefficients.
 
 {{
   csv_table("1,            ocean or other body of water with at least 5 km unrestricted expanse
