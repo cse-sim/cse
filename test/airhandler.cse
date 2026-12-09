@@ -1646,7 +1646,7 @@ AIRHANDLER   "AirHandler1"
    ahccCoolPlant = Coolplant1
    ahccGpmDs = 10
    ahccVfR = 500
-   ahccCapsRat = 200000
+   // ahccCapsRat = 200000
 
    oaMnCtrl = "Volume"                  // Minimum outside air flow control method
    oaVfDsMn = 0                       // Design minimum outside air flow, cfm

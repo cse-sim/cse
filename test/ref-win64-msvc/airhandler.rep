@@ -3,61 +3,56 @@
 Error Messages for Run 001: MF8 Restructure Prototype  /  Proposed  /  MF8Unit
 
 ---------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Thu 27-Aug hour 13 subHour 3: -.0006 kBtu (0.001164)
+airhandler.cse(555): Warning: 
+  terminal 'Terminal1' of zone 'Zone1-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
 ---------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Thu 27-Aug hour 13 subHour 4: -.0008 kBtu (0.001437)
+airhandler.cse(910): Warning: 
+  terminal 'Terminal2' of zone 'Zone2-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
 ---------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Mon 14-Sep hour 13 subHour 3: -.0005 kBtu (0.001098)
+airhandler.cse(1613): Warning: 
+  terminal 'Lobby-tu' of zone 'Lobby-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
 ---------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Tue 29-Sep hour 12 subHour 8: .00145 kBtu (0.001152)
----------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Tue 29-Sep hour 12: .00122 kBtu (0.001092)
----------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Tue 29-Sep hour 12 subHour 9: .00122 kBtu (0.001092)
----------------
-Warning: 
-  R0140: zone 'Zone2-zn' latent energy balance error for Wed 07-Oct hour 13 subHour 3: .00052 kBtu (0.001037)
----------------
-Warning: Total 'Zone2-zn' short-interval energy balance error count = 7
----------------
-Warning: Zone 'Zone1-zn': Condensation occurred in 10031 subhours of run.
-    Total condensation heat = 2744.46 kBtu.
+Warning: Zone 'Zone1-zn': Condensation occurred in 26867 subhours of run.
+    Total condensation heat = 7461.47 kBtu.
 ---------------
 Info: Zone 'Zone1-zn': Temp control outcomes
             Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
     Heating         0.0               0.00              0.00               0.0
-    Cooling      8760.0              74.36             93.11            8760.0
+    Cooling       629.1               0.18              0.76               0.0
 ---------------
-Warning: 
-  Zone 'Zone1-zn': Air temp more than 1.0 F above cooling setpoint during 8760.0 hours of run
----------------
-Warning: Zone 'Zone2-zn': Condensation occurred in 9824 subhours of run.
-    Total condensation heat = 2719.48 kBtu.
+Warning: Zone 'Zone2-zn': Condensation occurred in 18496 subhours of run.
+    Total condensation heat = 5163.84 kBtu.
 ---------------
 Info: Zone 'Zone2-zn': Temp control outcomes
             Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
     Heating         0.0               0.00              0.00               0.0
-    Cooling      8759.5              75.83             94.85            8759.4
----------------
-Warning: 
-  Zone 'Zone2-zn': Air temp more than 1.0 F above cooling setpoint during 8759.4 hours of run
+    Cooling       794.8               0.24              1.15               4.1
 ---------------
 Warning: Zone 'Attic-atc': Condensation occurred in 19 subhours of run.
-    Total condensation heat = 6.2492 kBtu.
+    Total condensation heat = 6.20632 kBtu.
+---------------
+Warning: Zone 'Lobby-zn': Condensation occurred in 1256 subhours of run.
+    Total condensation heat = 461.471 kBtu.
 ---------------
 Info: Zone 'Lobby-zn': Temp control outcomes
             Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
     Heating         0.0               0.00              0.00               0.0
-    Cooling      7017.0              76.13             95.10            7016.9
----------------
-Warning: 
-  Zone 'Lobby-zn': Air temp more than 1.0 F above cooling setpoint during 7016.9 hours of run
+    Cooling       696.4               0.55             10.55              46.5
 ---------------
 
 
@@ -66,20 +61,20 @@ Monthly Energy Use, meter "MtrElec"
 
 Mon    Tot    Clg    Htg   HPBU    Dhw  DhwBU DhwMFL   FanC   FanH   FanV    Fan    Aux   Proc    Lit    Rcp    Ext   Refr   Dish    Dry   Wash   Cook  User1  User2     BT     PV
 --- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------
-Jan 47.539 17.798      0      0      0      0      0      0      0      0 22.238      0      0  1.377  4.369      0  1.118      0      0      0  0.640      0      0      0      0
-Feb 42.813 16.257      0      0      0      0      0      0      0      0 20.086      0      0  1.200  3.674      0  1.034      0      0      0  0.563      0      0      0      0
-Mar 126.21 24.749      0      0      0      0      0      0      0      0 93.992      0      0  1.273  3.917      0  1.647      0      0      0  0.629      0      0      0      0
-Apr 186.15 29.867      0      0      0      0      0      0      0      0 148.49      0      0  1.179  3.724      0  2.395      0      0      0  0.504      0      0      0      0
-May 192.79 31.391      0      0      0      0      0      0      0      0 153.43      0      0  1.164  3.638      0  2.637      0      0      0  0.521      0      0      0      0
-Jun 186.57 30.346      0      0      0      0      0      0      0      0 148.48      0      0  1.103  3.399      0  2.705      0      0      0  0.530      0      0      0      0
-Jul 192.65 30.910      0      0      0      0      0      0      0      0 153.43      0      0  1.152  3.640      0  2.937      0      0      0  0.581      0      0      0      0
-Aug 192.39 30.467      0      0      0      0      0      0      0      0 153.43      0      0  1.188  3.758      0  3.012      0      0      0  0.538      0      0      0      0
-Sep 185.82 28.805      0      0      0      0      0      0      0      0 148.47      0      0  1.209  3.810      0  2.998      0      0      0  0.523      0      0      0      0
-Oct 192.02 29.596      0      0      0      0      0      0      0      0 153.43      0      0  1.304  4.152      0  3.006      0      0      0  0.538      0      0      0      0
-Nov 186.64 29.189      0      0      0      0      0      0      0      0 148.69      0      0  1.315  4.173      0  2.633      0      0      0  0.639      0      0      0      0
-Dec 192.58 30.141      0      0      0      0      0      0      0      0 153.43      0      0  1.383  4.406      0  2.536      0      0      0  0.684      0      0      0      0
+Jan 15.024  5.388      0      0      0      0      0      0      0      0  2.124      0      0  1.377  4.369      0  1.126      0      0      0  0.640      0      0      0      0
+Feb 14.199  6.127      0      0      0      0      0      0      0      0  1.600      0      0  1.200  3.674      0  1.035      0      0      0  0.563      0      0      0      0
+Mar 17.194  8.094      0      0      0      0      0      0      0      0  2.112      0      0  1.273  3.917      0  1.168      0      0      0  0.629      0      0      0      0
+Apr 17.077  8.293      0      0      0      0      0      0      0      0  2.235      0      0  1.179  3.724      0  1.142      0      0      0  0.504      0      0      0      0
+May 20.927 11.114      0      0      0      0      0      0      0      0  3.284      0      0  1.164  3.638      0  1.205      0      0      0  0.521      0      0      0      0
+Jun 23.583 13.148      0      0      0      0      0      0      0      0  4.228      0      0  1.103  3.399      0  1.175      0      0      0  0.530      0      0      0      0
+Jul 27.175 15.375      0      0      0      0      0      0      0      0  5.210      0      0  1.152  3.640      0  1.217      0      0      0  0.581      0      0      0      0
+Aug 27.119 15.256      0      0      0      0      0      0      0      0  5.160      0      0  1.188  3.758      0  1.218      0      0      0  0.538      0      0      0      0
+Sep 26.286 14.680      0      0      0      0      0      0      0      0  4.886      0      0  1.209  3.810      0  1.178      0      0      0  0.523      0      0      0      0
+Oct 22.932 12.089      0      0      0      0      0      0      0      0  3.635      0      0  1.304  4.152      0  1.214      0      0      0  0.538      0      0      0      0
+Nov 17.597  8.191      0      0      0      0      0      0      0      0  2.116      0      0  1.315  4.173      0  1.163      0      0      0  0.639      0      0      0      0
+Dec 15.887  6.509      0      0      0      0      0      0      0      0  1.762      0      0  1.383  4.406      0  1.143      0      0      0  0.684      0      0      0      0
 
-Yr  1924.2 329.51      0      0      0      0      0      0      0      0 1497.6 .00001      0 14.848 46.660      0 28.659      0      0      0  6.890      0      0      0      0
+Yr  245.00 124.26      0      0      0      0      0      0      0      0 38.352      0      0 14.848 46.660      0 13.984      0      0      0  6.890      0      0      0      0
 
 
 
@@ -87,7 +82,7 @@ Terminal Sizing, terminal "Lobby-tu" of zone "Lobby-zn"
 
 PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
 ----- ------ ----- ----- ------ ----- ----- ------
-    0     0      0     0     0a     0 11772 11772a
+    0 0.200i     0     0     0  .0096  1089  1089a
 
 
 
@@ -95,7 +90,7 @@ Terminal Load, terminal "Lobby-tu" of zone "Lobby-zn"
 
 PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
 ----- ------ ----- ----- ------ ----- ----- ------
-    0     0      0     0     0a .0336 12950 12949a
+    0 0.200i     0     0     0  .0169  1197  1197a
 
 
 
@@ -103,7 +98,7 @@ Terminal Sizing, terminal "Terminal1" of zone "Zone1-zn"
 
 PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
 ----- ------ ----- ----- ------ ----- ----- ------
-    0     0      0     0   962a     0 22955 22955a
+.0061 0.200i     0     0     0  .0051   914   914a
 
 
 
@@ -111,7 +106,7 @@ Terminal Load, terminal "Terminal1" of zone "Zone1-zn"
 
 PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
 ----- ------ ----- ----- ------ ----- ----- ------
-    0     0      0     0  1058a     0 25250 25250a
+    0 0.200i     0     0     0  .0071  1006  1006a
 
 
 
@@ -119,7 +114,7 @@ Air Handler Sizing, air handler "AirHandler1"
 
  PkVf  VfDs   PkQH hCapt  PkMo Hr Tout WBou  Ten WBen  Tex WBex -PkQs -PkQl -PkQC CPlr CCapt  CCaps 
 ----- ------ ----- ------ ---- -- ---- ---- ---- ---- ---- ---- ----- ----- ----- ---- ------ ------
-72868 73232a     0     0a    7  1 66.3 59.4  117  111  115  111 0.122 .0068 0.129 1.00     0i     0i
+ 3778  3797a     0     0     7 18 87.8 65.3 77.9 70.8 69.8 67.1 .0283 .0141 .0424 1.00     0i     0i
 
 
 
@@ -127,7 +122,7 @@ Air Handler Load, air handler "AirHandler1"
 
  PkVf  VfDs   PkQH hCapt  PkMo Dy Hr Tout WBou  Ten WBen  Tex WBex -PkQs -PkQl -PkQC CPlr CCapt  CCaps 
 ----- ------ ----- ------ ---- -- -- ---- ---- ---- ---- ---- ---- ----- ----- ----- ---- ------ ------
-80155 80555a     0     0a    3 14 17 71.9 58.7 79.4 77.0 78.4 76.7 .0562 .0190 .0752 1.00     0i     0i
+ 4156  4176a     0     0     1  2 18 47.8 45.4 78.8 78.1 67.9 67.9 .0141 .0326 .0467 1.00     0i     0i
 
 
 
@@ -135,26 +130,152 @@ Monthly Air Handler Report, air handler "AirHandler1"
 
 Mon  Toa WBoa  Tra WBra Foa  Thx WBhx Fhx  Tmx WBmx  Tsa WBsa HrsOn FOn    VF Qheat -Qsen -Qlat -Qcoo  Qout Qfan Qloss  Qload Qbal
 --- ---- ---- ---- ---- --- ---- ---- --- ---- ---- ---- ---- ----- --- ----- ----- ----- ----- ----- ----- ---- ----- ------ ----
-Jan 46.9 45.0 78.0 74.3   0 46.9 45.0   0 78.5 74.5 77.9 74.2 744.0 1.0 11654     0 23.35 3.451 26.80     0 22.2     0  4.635 .069
-Feb 50.3 45.8 78.0 74.3   0 50.3 45.8   0 78.5 74.4 77.8 74.1 672.0 1.0 11654     0 21.41 3.115 24.52     0 20.1 .0001  4.498 .062
-Mar 55.5 49.2  101  101   0 55.5 49.2   0  102  102  102  102 743.0 1.0 49343     0 62.50 3.231 65.73     0 94.0 .0004 -28.01 .251
-Apr 56.0 49.6  140  134   0 56.0 49.6   0  140  134  141  134 720.0 1.0 80443     0 94.92 4.157 99.07     0  148     0 -48.51 .902
-May 65.3 57.0  148  142   0 65.3 57.0   0  148  142  149  142 744.0 1.0 80443     0 97.54 3.830 101.4     0  153     0 -50.98 1.09
-Jun 71.7 60.3  155  150   0 71.7 60.3   0  156  150  156  150 720.0 1.0 80443     0 92.76 2.847 95.60     0  148 -.000 -51.83 1.06
-Jul 74.8 62.4  162  157   0 74.8 62.4   0  163  157  164  157 744.0 1.0 80443     0 91.63 2.422 94.05     0  153 -.000 -58.20 1.17
-Aug 73.4 61.5  166  161   0 73.4 61.5   0  167  161  167  161 744.0 1.0 80443     0 88.99 2.329 91.32     0  153 -.000 -60.81 1.29
-Sep 72.2 59.0  170  166   0 72.2 59.0   0  171  166  172  166 720.0 1.0 80443     0 82.73 2.281 85.01     0  148 .0001 -61.97 1.50
-Oct 62.9 54.0  166  161   0 62.9 54.0   0  166  161  167  161 744.0 1.0 80443     0 87.16 2.941 90.10     0  153 -.000 -61.71 1.62
-Nov 51.3 47.5  152  147   0 51.3 47.5   0  152  147  153  147 721.0 1.0 80443     0 90.92 4.395 95.32     0  149     0 -51.93 1.45
-Dec 46.5 44.4  143  137   0 46.5 44.4   0  143  137  144  137 744.0 1.0 80443     0 95.40 5.067 100.5     0  153     0 -51.74 1.22
+Jan 46.9 45.0 79.8 77.3   0 46.9 45.0   0 80.3 77.4 78.5 76.1 744.0 1.0  1112     0 3.266 3.140 6.406     0 2.12     0  4.348 .066
+Feb 50.3 45.8 77.8 75.5   0 50.3 45.8   0 78.3 75.7 75.9 73.9 672.0 1.0   928     0 3.140 3.090 6.230     0 1.60     0  4.695 .066
+Mar 55.5 49.2 77.7 75.0   0 55.5 49.2   0 78.2 75.2 75.3 73.2 743.0 1.0  1107     0 4.540 4.133 8.673     0 2.11     0  6.646 .085
+Apr 56.0 49.6 77.7 74.6   0 56.0 49.6   0 78.2 74.7 74.9 72.7 720.0 1.0  1209     0 5.076 3.814 8.890     0 2.23     0  6.731 .075
+May 65.3 57.0 77.6 73.1   0 65.3 57.0   0 78.1 73.3 73.8 71.1 744.0 1.0  1719     0 8.758 4.700 13.46     0 3.28 -.000 10.257 .083
+Jun 71.7 60.3 77.5 71.8   0 71.7 60.3   0 78.0 72.0 73.1 69.7 720.0 1.0  2286     0 12.22 5.039 17.26     0 4.23     0 13.112 .080
+Jul 74.8 62.4 77.5 71.1   0 74.8 62.4   0 78.0 71.3 72.7 69.0 744.0 1.0  2727     0 15.73 5.225 20.96     0 5.21 -.000 15.826 .078
+Aug 73.4 61.5 77.5 71.2   0 73.4 61.5   0 78.0 71.3 72.7 69.0 744.0 1.0  2700     0 15.57 5.278 20.85     0 5.16 -.000 15.771 .079
+Sep 72.2 59.0 77.5 71.2   0 72.2 59.0   0 78.0 71.3 72.6 68.9 720.0 1.0  2642     0 15.01 5.251 20.26     0 4.89 -.000 15.451 .078
+Oct 62.9 54.0 77.5 72.6   0 62.9 54.0   0 78.0 72.8 73.3 70.4 744.0 1.0  1902     0 10.17 5.344 15.51     0 3.63 .0002 11.965 .090
+Nov 51.3 47.5 77.7 74.6   0 51.3 47.5   0 78.2 74.7 74.8 72.6 721.0 1.0  1143     0 4.724 3.788 8.512     0 2.12     0  6.471 .076
+Dec 46.5 44.4 78.4 76.2   0 46.5 44.4   0 78.9 76.3 76.6 74.7 744.0 1.0   923     0 3.390 3.288 6.678     0 1.76     0  4.986 .070
 
-Yr  60.6 53.4  139  139   0 60.6 53.4   0  139  139  139  139  8760 1.0 66686     0 929.3 40.07 969.4     0 1498 .0003 -516.5 11.7
+Yr  60.6 53.4 77.9 73.7   0 60.6 53.4   0 78.3 73.8 74.5 71.9  8760 1.0  1705     0 101.6 52.09 153.7     0 38.4 -.000 116.26 .926
+
+
+
+Hourly Air Handler Report, air handler "AirHandler1", Wed 01-Jul
+
+Hr   Toa WBoa  Tra WBra Foa  Thx WBhx Fhx  Tmx WBmx  Tsa WBsa HrsOn FOn    VF Qheat -Qsen -Qlat -Qcoo  Qout Qfan Qloss  Qload Qbal
+--- ---- ---- ---- ---- --- ---- ---- --- ---- ---- ---- ---- ----- --- ----- ----- ----- ----- ----- ----- ---- ----- ------ ----
+  1 74.9 64.0 77.6 70.3   0 74.9 64.0   0 78.1 70.4 71.9 67.6  1.00 1.0  3447     0 .0302 .0117 .0419     0 .009     0 0.0332    0
+  2 71.0 62.7 77.3 70.1   0 71.0 62.7   0 77.8 70.3 70.8 66.8  1.00 1.0  2750     0 .0263 .0121 .0384     0 .007     0 0.0315    0
+  3 68.1 61.9 77.3 70.3   0 68.1 61.9   0 77.8 70.4 71.2 67.6  1.00 1.0  2040     0 .0188 .0062 .0250     0 .005     0 0.0198    0
+  4 66.7 60.7 77.4 70.6   0 66.7 60.7   0 77.9 70.8 71.7 68.3  1.00 1.0  1864     0 .0161 .0044 .0205     0 .005     0 0.0158    0
+  5 65.1 59.5 77.4 71.0   0 65.1 59.5   0 77.9 71.2 72.0 68.8  1.00 1.0  1709     0 .0143 .0041 .0183     0 .004     0 0.0140    0
+  6 63.3 59.1 77.4 71.2   0 63.3 59.1   0 77.8 71.4 71.5 68.4  1.00 1.0  1636     0 .0145 .0063 .0207     0 .004     0 0.0166    0
+  7 62.1 59.1 77.4 71.1   0 62.1 59.1   0 77.9 71.2 72.0 68.6  1.00 1.0  1934     0 .0162 .0057 .0219     0 .005     0 0.0170    0
+  8 64.5 60.8 77.6 71.0   0 64.5 60.8   0 78.1 71.2 73.7 69.9  1.00 1.0  2598     0 .0174     0 .0174     0 .007     0 0.0107    0
+  9 71.2 63.6 77.6 71.1   0 71.2 63.6   0 78.1 71.3 73.9 70.0  1.00 1.0  2706     0 .0176     0 .0176     0 .007     0 0.0106    0
+ 10 77.9 65.6 77.6 71.1   0 77.9 65.6   0 78.1 71.2 74.2 70.1  1.00 1.0  2789     0 .0174     0 .0174     0 .007     0 0.0102    0
+ 11 83.2 67.3 77.6 71.0   0 83.2 67.3   0 78.0 71.2 73.5 69.7  1.00 1.0  2688     0 .0186 .0013 .0199     0 .007     0 0.0130    0
+ 12 87.1 68.9 77.5 70.9   0 87.1 68.9   0 78.0 71.0 72.8 69.0  1.00 1.0  2774     0 .0212 .0055 .0267     0 .007     0 0.0196    0
+ 13 90.6 70.3 77.4 70.7   0 90.6 70.3   0 77.9 70.8 72.0 68.2  1.00 1.0  2856     0 .0239 .0092 .0331     0 .007     0 0.0259    0
+ 14 94.0 70.6 77.3 70.4   0 94.0 70.6   0 77.8 70.5 71.4 67.4  1.00 1.0  2902     0 .0262 .0119 .0380     0 .007     0 0.0307    0
+ 15 96.9 70.6 77.3 70.1   0 96.9 70.6   0 77.8 70.3 71.4 67.3  1.00 1.0  3198     0 .0287 .0120 .0406     0 .008     0 0.0326    0
+ 16 99.3 70.7 77.4 70.0   0 99.3 70.7   0 77.9 70.2 71.8 67.4  1.00 1.0  3537     0 .0306 .0108 .0414     0 .009     0 0.0324    0
+ 17  101 69.5 77.5 70.0   0  101 69.5   0 78.0 70.1 72.1 67.6  1.00 1.0  3816     0 .0321 .0100 .0421     0 .010     0 0.0325    0
+ 18  101 68.6 77.6 70.0   0  101 68.6   0 78.1 70.1 72.2 67.7  1.00 1.0  3872     0 .0326 .0097 .0422     0 .010     0 0.0324    0
+ 19  101 68.7 77.7 70.1   0  101 68.7   0 78.2 70.2 72.5 67.9  1.00 1.0  4169     0 .0341 .0091 .0432     0 .011     0 0.0326    0
+ 20 99.9 69.1 77.9 70.1   0 99.9 69.1   0 78.4 70.3 72.6 68.0  1.00 1.0  4171     0 .0344 .0091 .0435     0 .011     0 0.0329    0
+ 21 97.1 69.5 78.0 70.2   0 97.1 69.5   0 78.5 70.4 72.7 68.0  1.00 1.0  4171     0 .0345 .0092 .0437     0 .011     0 0.0332    0
+ 22 91.4 69.7 78.0 70.3   0 91.4 69.7   0 78.5 70.4 72.7 68.1  1.00 1.0  4170     0 .0345 .0094 .0439     0 .011     0 0.0333    0
+ 23 85.1 68.5 78.0 70.3   0 85.1 68.5   0 78.5 70.4 72.7 68.1  1.00 1.0  4170     0 .0344 .0096 .0440     0 .011     0 0.0334    0
+ 24 79.7 66.3 77.9 70.3   0 79.7 66.3   0 78.4 70.4 72.7 68.1  1.00 1.0  4170     0 .0341 .0098 .0440     0 .011     0 0.0334    0
+
+Day 83.0 66.2 77.6 70.5   0 83.0 66.2   0 78.1 70.7 72.3 68.3 24.00 1.0  3089     0 0.608 0.177 0.785     0 .190     0  0.598 .002
+
+
+
+Zone 1 for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.0 78.0 .0144  70 70.5      0 -0.83 -1.38  3.88  0.84  0.13     0    0  -1.7  -1.0     0
+  2 69.6 62.3 .0104 78.0 77.9 .0144  70 70.5      0 -1.26 -1.63  3.64  0.83 -0.33     0    0  -0.7  -0.5     0
+  3 66.9 61.6 .0106 78.0 77.8 .0144  70 70.6      0 -1.45 -1.90  3.52  0.83 -0.75     0    0  -0.2 -0.09     0
+  4 66.6 60.0 .0096 78.0 77.7 .0145  70 70.6      0 -1.59 -1.92  3.51  0.83 -0.83     0    0     0     0     0
+  5 63.9 59.1 .0096 77.9 77.7 .0145  70 70.6      0 -1.77 -1.70  3.47  0.83 -0.83     0    0     0     0     0
+  6 62.8 59.2 .0100 77.9 77.6 .0146  71 70.7      0 -1.92 -2.53  4.45  1.43 -1.43     0    0     0     0     0
+  7 61.5 59.0 .0101 77.9 77.7 .0147  71 70.9   1.81 -2.04 -5.28  5.51  1.98 -1.98     0    0     0     0     0
+  8 66.9 62.4 .0110 78.0 77.7 .0147  71 70.9   2.94 -1.84 -5.58  4.90  1.41 -1.49     0    0  -0.4  0.08     0
+  9 74.7 64.5 .0107 78.0 77.8 .0148  71 71.0   3.07 -1.21 -5.27  3.90  0.78 -0.90     0    0  -0.5   0.1     0
+ 10 80.6 66.4 .0107 78.0 77.8 .0148  71 71.0   3.34 -0.57 -5.31  3.35  0.46 -0.60     0    0  -0.8   0.1     0
+ 11 85.3 68.0 .0108 78.0 77.9 .0148  72 71.1   3.87 -.038 -5.50  3.32  0.46 -0.42     0    0  -1.7 -0.04     0
+ 12 88.5 69.5 .0112 78.0 77.9 .0148  71 71.0   4.18  0.39 -5.23  3.33  0.50  0.44     0    0  -2.7  -0.9     0
+ 13 92.3 70.9 .0113 78.0 78.0 .0147  71 70.9   4.42  0.78 -4.81  3.34  0.54  1.66     0    0  -3.7  -2.2     0
+ 14 95.4 70.3 .0102 78.0 78.0 .0146  71 70.8   4.41  1.13 -4.29  3.36  0.52  2.83     0    0  -4.6  -3.4     0
+ 15 98.2 70.7 .0099 78.0 78.1 .0144  70 70.6   4.15  1.44 -3.77  3.56  0.65  3.25     0    0  -5.4  -3.9     0
+ 16  100 70.6 .0093 78.0 78.1 .0143  69 70.4   4.04  1.71 -3.64  3.96  0.93  2.95     0    0  -6.1  -3.9     0
+ 17  101 68.7 .0077 78.1 78.1 .0142  69 70.4   3.50  1.85 -4.39  4.87  1.60  1.58     0    0  -5.8  -3.2     0
+ 18  101 68.5 .0075 78.2 78.2 .0142  68 70.4   3.32  1.72 -5.20  5.99  2.37  0.60     0    0  -5.8  -3.0     0
+ 19  100 68.9 .0080 78.3 78.3 .0142  68 70.4   3.41  1.70 -6.44  6.94  2.59 -.071     0    0  -5.6  -2.5     0
+ 20 99.5 69.2 .0084 78.4 78.4 .0142  68 70.4   2.78  1.64 -6.32  7.52  2.44 -.020     0    0  -5.6  -2.4     0
+ 21 95.2 69.7 .0098 78.4 78.4 .0142  68 70.4   0.25  1.44 -3.56  7.44  2.12  0.16     0    0  -5.6  -2.3     0
+ 22 88.3 69.8 .0114 78.4 78.4 .0142  68 70.4      0  0.91 -2.28  6.85  1.73  0.40     0    0  -5.5  -2.1     0
+ 23 82.4 67.5 .0110 78.2 78.3 .0142  68 70.3      0  0.23 -0.55  5.68  1.30  0.65     0    0  -5.4  -1.9     0
+ 24 77.5 65.4 .0106 78.1 78.2 .0141  68 70.2      0 -0.30  1.03  4.52  0.88  0.90     0    0  -5.3  -1.8     0
+
+
+
+Zone 2 for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.2 78.5 .0139  67 69.9      0 -0.91  9.11  3.89  0.84  2.25     0    0 -12.1  -3.1     0
+  2 69.6 62.3 .0104 78.0 78.3 .0138  67 69.7      0 -1.36  7.86  3.64  0.83  2.50     0    0 -10.1  -3.3     0
+  3 66.9 61.6 .0106 78.0 78.2 .0138  67 69.8      0 -1.56  4.25  3.52  0.83 -0.56     0    0  -6.2  -0.3     0
+  4 66.6 60.0 .0096 78.0 78.2 .0139  67 69.9      0 -1.72  3.00  3.51  0.83 -1.78     0    0  -4.8   1.0     0
+  5 63.9 59.1 .0096 78.0 78.1 .0140  68 70.0      0 -1.90  2.09  3.47  0.83 -2.16     0    0  -3.7   1.3     0
+  6 62.8 59.2 .0100 78.0 78.1 .0141  68 70.1      0 -2.05  1.09  4.45  1.43 -2.01     0    0  -3.5   0.6     0
+  7 61.5 59.0 .0101 78.0 78.1 .0142  69 70.2   1.86 -2.19 -0.21  5.51  1.98 -2.71     0    0  -5.0   0.7     0
+  8 66.9 62.4 .0110 78.0 78.1 .0144  70 70.5   3.03 -1.98 -0.12  4.90  1.41 -4.99     0    0  -5.8   3.6     0
+  9 74.7 64.5 .0107 78.0 78.1 .0146  70 70.8   3.16 -1.32  0.18  3.90  0.78 -3.88     0    0  -5.9   3.1     0
+ 10 80.6 66.4 .0107 78.0 78.1 .0147  71 70.9   3.42 -0.62  0.34  3.35  0.46 -2.69     0    0  -6.5   2.2     0
+ 11 85.3 68.0 .0108 78.0 78.2 .0147  71 71.0   3.96 -.037  0.44  3.32  0.46 -0.94     0    0  -7.7   0.5     0
+ 12 88.5 69.5 .0112 78.0 78.2 .0147  71 70.9   4.25  0.42  0.97  3.33  0.50  1.91     0    0  -9.0  -2.4     0
+ 13 92.3 70.9 .0113 78.0 78.2 .0145  70 70.6   4.48  0.83  1.62  3.34  0.54  4.10     0    0 -10.3  -4.6     0
+ 14 95.4 70.3 .0102 78.0 78.3 .0142  69 70.3   4.46  1.18  2.41  3.36  0.52  5.51     0    0 -11.4  -6.0     0
+ 15 98.2 70.7 .0099 78.0 78.3 .0140  68 70.0   4.19  1.51  3.10  3.56  0.65  4.98     0    0 -12.4  -5.6     0
+ 16  100 70.6 .0093 78.1 78.4 .0139  67 69.9   4.07  1.77  2.22  3.96  0.93  2.97     0    0 -12.0  -3.9     0
+ 17  101 68.7 .0077 78.2 78.5 .0138  66 69.9   3.51  1.92  1.35  4.87  1.60  1.03     0    0 -11.6  -2.6     0
+ 18  101 68.5 .0075 78.3 78.6 .0138  66 69.9   3.34  1.77  0.65  5.99  2.37 0.037     0    0 -11.7  -2.4     0
+ 19  100 68.9 .0080 78.5 78.8 .0139  66 70.0   3.43  1.74 -0.69  6.94  2.59 -0.81     0    0 -11.4  -1.8     0
+ 20 99.5 69.2 .0084 78.7 78.9 .0139  66 70.1   2.80  1.67 -0.44  7.53  2.44 -0.61     0    0 -11.6  -1.8     0
+ 21 95.2 69.7 .0098 78.8 79.0 .0139  66 70.1   0.25  1.48  2.38  7.44  2.12 -0.36     0    0 -11.6  -1.8     0
+ 22 88.3 69.8 .0114 78.8 79.0 .0139  66 70.1      0  0.92  3.70  6.85  1.73 -.068     0    0 -11.5  -1.7     0
+ 23 82.4 67.5 .0110 78.7 79.0 .0139  66 70.1      0  0.21  5.46  5.68  1.30  0.17     0    0 -11.3  -1.5     0
+ 24 77.5 65.4 .0106 78.6 78.8 .0139  66 70.0      0 -0.34  7.03  4.53  0.88  0.44     0    0 -11.2  -1.3     0
+
+
+
+Lobby-zn for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.4 79.0 .0151  72 71.5      0 -0.15 -.007  7.75  7.35  0.61     0    0  -7.6  -8.0     0
+  2 69.6 62.3 .0104 78.1 78.8 .0149  72 71.2      0 -0.21  0.76  7.75  7.35  1.24     0    0  -8.3  -8.6     0
+  3 66.9 61.6 .0106 78.0 78.6 .0151  73 71.5      0 -0.25 -0.37  7.75  7.35 -1.53     0    0  -7.1  -5.8     0
+  4 66.6 60.0 .0096 78.0 78.6 .0154  75 71.9      0 -0.27 -0.92  7.75  7.35 -2.10     0    0  -6.6  -5.2     0
+  5 63.9 59.1 .0096 78.0 78.6 .0157  76 72.2      0 -0.30 -1.22  7.75  7.35 -2.06     0    0  -6.2  -5.3     0
+  6 62.8 59.2 .0100 78.0 78.6 .0158  76 72.3      0 -0.33 -1.47  8.55  7.35 -0.44     0    0  -6.7  -6.9     0
+  7 61.5 59.0 .0101 78.0 78.5 .0157  76 72.2   0.35 -0.34 -1.26  7.52  5.72  0.82     0    0  -6.3  -6.5     0
+  8 66.9 62.4 .0110 78.0 78.3 .0157  75 72.1   0.39 -0.30 -0.72  5.07  3.27  0.28     0    0  -4.4  -3.5     0
+  9 74.7 64.5 .0107 78.0 78.3 .0157  76 72.1   0.28 -0.20 -0.91  5.07  3.27 -0.16     0    0  -4.2  -3.1     0
+ 10 80.6 66.4 .0107 78.0 78.2 .0156  75 72.0   0.28 -.095 -0.70  3.44  1.63  0.68     0    0  -2.9  -2.3     0
+ 11 85.3 68.0 .0108 78.0 78.2 .0156  75 72.0   0.34 -.010 -0.84  2.84  1.63  0.12     0    0  -2.3  -1.8     0
+ 12 88.5 69.5 .0112 78.0 78.2 .0155  75 71.9   0.39 0.054 -0.86  2.84  1.63  0.64     0    0  -2.4  -2.3     0
+ 13 92.3 70.9 .0113 78.0 78.2 .0153  74 71.7   0.45  0.11 -0.83  2.84  1.63  1.05     0    0  -2.6  -2.7     0
+ 14 95.4 70.3 .0102 78.0 78.2 .0151  73 71.4   0.44  0.16 -0.76  2.84  1.63  1.28     0    0  -2.7  -2.9     0
+ 15 98.2 70.7 .0099 78.0 78.2 .0149  72 71.2   0.37  0.21 -0.69  2.84  1.63  1.24     0    0  -2.7  -2.9     0
+ 16  100 70.6 .0093 78.0 78.3 .0148  71 71.0   0.35  0.25 -0.83  3.65  2.45  0.90     0    0  -3.4  -3.4     0
+ 17  101 68.7 .0077 78.0 78.4 .0147  71 71.0   0.29  0.27 -1.02  5.29  4.08  0.35     0    0  -4.8  -4.4     0
+ 18  101 68.5 .0075 78.0 78.4 .0147  71 70.9   0.30  0.26 -0.77  5.29  4.08  0.40     0    0  -5.1  -4.5     0
+ 19  100 68.9 .0080 78.0 78.4 .0146  70 70.7   0.45  0.27 -0.84  6.49  4.08  0.91     0    0  -6.4  -5.0     0
+ 20 99.5 69.2 .0084 78.3 78.7 .0147  70 71.0   0.50  0.26 -3.12  8.93  5.72 -0.86     0    0  -6.6  -4.9     0
+ 21 95.2 69.7 .0098 78.5 78.9 .0148  70 71.1  0.056  0.22 -2.86  9.33  5.72 -0.50     0    0  -6.7  -5.2     0
+ 22 88.3 69.8 .0114 78.7 79.1 .0149  70 71.4      0  0.14 -3.01  9.74  6.53 -0.90     0    0  -6.9  -5.6     0
+ 23 82.4 67.5 .0110 78.8 79.3 .0150  71 71.6      0 0.027 -2.81  9.76  7.35 -1.08     0    0  -7.0  -6.3     0
+ 24 77.5 65.4 .0106 78.7 79.2 .0151  71 71.6      0 -.059 -1.53  8.55  7.35 -0.51     0    0  -7.0  -6.8     0
 
 
 
 ! Log for Run 001: MF8 Restructure Prototype  /  Proposed  /  MF8Unit_2Story_E
 
-! CSE 1.0.0+airhandler-test-and-fix.e415cebb.37 for Windows 64-bit (MSVC)
+! CSE 1.0.1+airhandler-test-and-fix.cdb8b164.5.dirty for Windows 64-bit (MSVC)
 
 
 
@@ -716,7 +837,13 @@ Input for Run 001:
         
         TERMINAL Terminal1
            tuAh = AirHandler1
-           tuTH = 68
+        
+           tuTLH = 68
+           tuhcType = HW
+           tuQMxLH = 200000
+           tuhcCaptRat = 200000
+           tuhcHeatPlant = HeatPlant1
+        
            tuTC = 78
 #       #if defined( NOAUSZ)
 0          tuVfMxC = 500
@@ -724,7 +851,6 @@ Input for Run 001:
 0          tuVfMn = 0
 #       #else
            AUTOSIZE tuVfMxC
-           AUTOSIZE tuVfMxH
            tuVfMn = 0
            // tuVfMxHC = DIFFERENT
 #       #endif
@@ -1064,21 +1190,7 @@ Input for Run 001:
            infELA = 0                           // Zone effective leakage area (ELA), in2
            infShld = 4                          // Zone local shielding class, used in ELA model
         
-        TERMINAL Terminal2
-           tuAh = AirHandler1
-           tuTH = 68
-           tuTC = 78
-#       #if defined( NOAUSZ)
-0          tuVfMxC = 500
-0          tuVfMxH = 500
-0          tuVfMn = 0
-#       #else
-           AUTOSIZE tuVfMxC
-           AUTOSIZE tuVfMxH
-           tuVfMn = 0
-           // tuVfMxHC = DIFFERENT
-#       #endif
-           tuSRLeak = .1
+        TERMINAL Terminal2 Like Terminal1
         
            GAIN   "Zone2-znLtg"  
               gnMeter = "MtrElec"               // Meter that tracks internal gain
@@ -1781,21 +1893,7 @@ Input for Run 001:
               sfExCnd = "AdjZn"                 // Exterior condition description
               sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
         
-           TERMINAL   "Lobby-tu"  
-              tuAh = "AirHandler1"        // AirHandler serving this Terminal (and parent Zone)
-              tuTH = 68
-              tuTC = 78
-#       #if defined( NOAUSZ)
-0             tuVfMxC = 500
-0             tuVfMxH = 500
-0             tuVfMn = 0
-#       #else
-              AUTOSIZE tuVfMxC
-              AUTOSIZE tuVfMxH
-              tuVfMn = 0
-              // tuVfMxHC = SAME
-#       #endif
-              tuSRLeak = .1                      // Leakage of supply air to return
+           TERMINAL   "Lobby-tu" like Terminal1
         
         AIRHANDLER   "AirHandler1"  
            ahSched = ON                         // Air handler schedule; OFF or ON, hourly schedulable by expression
@@ -1804,11 +1902,10 @@ Input for Run 001:
 0           rfanVfDs=1000
 0           ahhcCapTRat=100000
 #       #else
-           AUTOSIZE ahhcCapTRat
            AUTOSIZE sfanVfDs
            AUTOSIZE rfanVfDs
 #       #endif
-           ahTsSp = ZN2                         // Supply temperature setpoint numeric value OR* choice of control method
+           ahTsSp = WZ                         // Supply temperature setpoint numeric value OR* choice of control method
            ahfanCycles = NO                     // Whether AH fan cycles with the zone thermostat
            ahTsMn = 58                          // Minimum supply temperature, °F
            ahTsMx = 150                         // Maximum supply temperature, °F
@@ -1819,15 +1916,20 @@ Input for Run 001:
            rfanVfMxF = 1                        // Return fan overrun factor: maximum factor by which fan will exceed rated flow (default 1.3), mult
            rfanMtr = "MtrElec"                  // Name of METER to accumulate energy use by this return fan
         
-           ahCtu = "Lobby-tu"
+           ahhcType=NONE
         
-           ahhcType = "HW"                      // Heating coil type
-           ahhcHeatPlant = Heatplant1
+#       #if 0
+0          ahCtu = "Lobby-tu"
+0       
+0          ahhcType = "HW"                      // Heating coil type
+0          ahhcHeatPlant = Heatplant1
+#       #endif
         
            ahccType = "CHW"                      // Cooling coil type
            ahccCoolPlant = Coolplant1
            ahccGpmDs = 10
            ahccVfR = 500
+           // ahccCapsRat = 200000
         
            oaMnCtrl = "Volume"                  // Minimum outside air flow control method
            oaVfDsMn = 0                       // Design minimum outside air flow, cfm
@@ -1858,25 +1960,61 @@ Input for Run 001:
         REPORT AHX rpType = AHSIZE rpAH = Airhandler1
         REPORT AHL rpType = AHLOAD rpAH = Airhandler1
         
+#       #define ZNCOLS( zn, X, Scale) \
+#           Reportcol colVal=$hour  colHead="Hr" colWid=2 colDec=0  \
+#           Reportcol colVal=$tDbO colHead="Tout" colWid=4 colDec=1    \
+#           Reportcol colVal=$tWbO colHead="WBo" colWid=4 colDec=1  \
+#           Reportcol colVal=$wO colHead="Wo" colWid=5 colDec=4  \
+#           Reportcol colVal=@znRes[zn].X.tAir colHead="Tin" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.tRad colHead="Trad" colWid=4 colDec=2 \
+#           Reportcol colVal=@zone[zn].wz colHead="Win" colWid=5 colDec=4 \
+#           Reportcol colVal=@zone[zn].relHum*100 colHead="RHin" colWid=3 colDec=0 \
+#           Reportcol colVal=@zone[zn].twb  colHead="WBin" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.qSlr*Scale colHead="Slr" colDec=2 colWid=6 \
+#           Reportcol colVal=@znRes[zn].X.qCond*Scale colHead="Cond" colDec=2 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.qMass*Scale colHead="Surf" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qsIg)*Scale colHead="ItgS" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qlIg)*Scale colHead="ItgL" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qlAir)*Scale colHead="AirL" colDec=2 colWid=5  \
+#           Reportcol colVal=@znRes[zn].X.qsIz*Scale colHead="sInfVnt" colDec=2 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.ivAirX colHead="ACH" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.qsMech*Scale colHead="Htgs" colDec=1 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.qlMech*Scale colHead="Htgl"  colDec=1 colWid=5   \
+#           Reportcol colVal=@znRes[zn].X.qhMech*Scale colHead="Htgt"  colDec=1 colWid=5
+        
+        
         REPORT AHM rpType = AH rpAH = Airhandler1 rpFreq=Month
+        
+        REPORT AHH rpType = AH rpAH = Airhandler1 rpFreq=Hour rpDayBeg=jul 1
+        
+        
+        REPORT Z1H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 1"
+        ZNCOLS( "Zone1-zn", H, .001)
+        
+        REPORT Z2H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 2"
+        ZNCOLS( "Zone2-zn", H, .001)
+        
+        REPORT ZLH rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Lobby-zn"
+        ZNCOLS( "Lobby-zn", H,.001)
+        
         
          RUN
          $EOF
 
 
 
-! CSE 1.0.0+airhandler-test-and-fix.e415cebb.37 for Windows 64-bit (MSVC) run(s) done: Thu 19-Nov-26   3:25:44 pm
+! CSE 1.0.1+airhandler-test-and-fix.cdb8b164.5.dirty for Windows 64-bit (MSVC) run(s) done: Wed 09-Dec-26   2:22:46 pm
 
 ! Executable:   d:\cse\builds\cse-msvc-64.exe
-!               19-Nov-26   3:22 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
-! Command line: -x!  -t1 airhandler
+!               09-Dec-26   2:21 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
+! Command line: -x!  -b -t1 airhandler
 ! Input file:   D:\cse\test\airhandler.cse
 ! Report file:  D:\cse\test\airhandler.rep
 
 ! Timing info --
 
-!                Input:  Time = 0.07     Calls = 2         T/C = 0.0330
+!                Input:  Time = 0.04     Calls = 2         T/C = 0.0205
 !           AutoSizing:  Time = 0.60     Calls = 1         T/C = 0.6010
-!           Simulation:  Time = 3.64     Calls = 1         T/C = 3.6360
-!              Reports:  Time = 0.01     Calls = 1         T/C = 0.0050
-!                Total:  Time = 4.31     Calls = 1         T/C = 4.3100
+!           Simulation:  Time = 3.97     Calls = 1         T/C = 3.9670
+!              Reports:  Time = 0.00     Calls = 1         T/C = 0.0040
+!                Total:  Time = 4.61     Calls = 1         T/C = 4.6130

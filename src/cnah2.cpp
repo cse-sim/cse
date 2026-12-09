@@ -3347,7 +3347,8 @@ spaghetti: 	// for #ifdef LOGRO, rob 6-97
 					aCv, 				// desired heat cap flow, MAY BE ALTERED (ref arg).
 					tuCooling, 			// 0 if heating
 					aTs * tu->bO - tu->aqO,		// runaway flow limiting expr. see derivation with TU::resizeIf.
-					FALSE ) )
+					FALSE,
+					aTs ) )				// supply temp at which aCv computed
 		{
 			// resizeIf has changed tuVfMxH and/or C and cMxH and/or C. cMx now wrong.
 			Top.ztuKf++;

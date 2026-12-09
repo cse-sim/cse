@@ -1026,6 +1026,10 @@ RC TU::tu_endAutosize()			// terminal stuff at end successful autosize  6-95
 			const char* sub{ "" };
 			if (ah->ahcc.coilTy==C_COILTYCH_NONE)				// if no cool coil
 				sub = "Perhaps this is because airHandler %s has no cooling coil.";			// NUMS's
+			else if (ah->ahcc.coilTy==C_COILTYCH_CHW)			// if CHW coil (not autoSizable, captRat not used)
+				sub = "Probably airHandler %s's CHW cooling coil (which cannot be autoSized)\n"
+					  "    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,\n"
+					  "    or check that the COOLPLANT can supply sufficient chilled water.";
 			else if (!(ah->sstat[AH_AHCC+COOLCOIL_CAPTRAT] & FsAS))	// if cool coil not autoSized
 				sub = "Probably airHandler %s's non-autoSized cooling coil\n"
 					  "    is too small. Try increasing ahccCaptRat and ahccCapsRat.";
@@ -1126,8 +1130,10 @@ BOO TU::resizeIf( 			// conditionally resize terminal to use given flow
 			   compute as "tSup * b - a"; negated here for cooling; must be consistent amoung callers.
 			   If limits flow, cv altered and dtLoH/CSh set to invoke tu_endAutosize message.
 			   Not used if 0 or wrong sign (as when tSup already on wrong side of tz). */
-	BOO decrOnly )	/* TRUE to downsize only.  In particular, to not increase to max + tolerance
+	BOO decrOnly,	/* TRUE to downsize only.  In particular, to not increase to max + tolerance
 			   --> creeping size increase, ah/tu non-convergence, fp error. 8-28-95. */
+	DBL tSupCv /*=0.*/)	/* supply temp at which caller computed cv; used (if !decrOnly) to limit cooling
+			   flow increase when CHW coil is at capacity (see below). 0: use ah->ah_tSup. */
 
 // terminal may be resised (changing cMxH/C and tuVfMxH/c) to larger flows,
 //   or to smaller flows not less than start-subhour values.
@@ -1194,6 +1200,37 @@ BOO TU::resizeIf( 			// conditionally resize terminal to use given flow
 			return FALSE;								// tell caller to limit flow to cMx at this time
 
 #endif
+		/* Limit cooling flow increase when the ah's CHW coil (not autoSizable) is at full capacity.
+		   With the coil saturated, added flow adds fan heat but little or no coil capacity,
+		   so net cooling delivered to zones does not increase: flow can run away
+		   (e.g. to 10x reasonable values) with zone temps far above setpoint.
+		   During autoSizing, WZ/CZ supply temp setpoint is limited to <= ahTsDsC, so coilLimited
+		   here means the coil cannot produce the design supply temp: coil, not flow, is inadequate.
+		   Don't increase flow beyond that which would meet the load if supply temp were ahTsDsC:
+		     cv is proportional to 1/(sp - tSup), so cvDs = cv * (sp - tSup)/(sp - ahTsDsC).
+		   This sizes each terminal for its own load (not per the order in which terminals grew)
+		   while preventing runaway. Set flag to invoke tu_endAutosize warning. */
+		if ( isCooling
+		  && !decrOnly							// not for downsize-only calls: must not alter caller's cv
+		  && ah->coilLimited					// coil at full output without reaching desired temp
+		  && ah->ahcc.coilTy == C_COILTYCH_CHW )	// CHW coils are never autoSized (see COOLCOIL::reSetup)
+		{	double sp = ZhxB.p[ xiArC].sp;		// zone cooling setpoint
+			double tSup = tSupCv != 0. ? tSupCv : ah->ah_tSup;	// supply temp at which _cv was computed
+			double dtDs = sp - ah->ahTsDsC;		// design supply temp delta-T (normally > 0)
+			double cvDs = dtDs > 0.			// flow needed at design supply temp
+							? _cv * (sp - tSup) / dtDs	//  (<= 0 if tSup >= sp)
+							: 0.;					//  no meaningful design dT: no increase
+			if (_cv > cvDs)						// if requested flow exceeds limit
+			{	dtLoCSh = TRUE;					// -->dtLoC-->dtLoCAs-->tu_endAutosize() msg. Cleared in TU::tu_BegSubhr.
+				if (cvDs <= cMx)				// if limit allows no increase
+					return FALSE;				// tell caller to use cMx (avoids creep via tolerance margin)
+				_cv = cvDs;						// use limit. UPDATES CALLER's CV via reference arg.
+				vf = _cv/ah->airxTs;			// recompute cfm for reduced heat cap flow
+				if (!asKVol)
+					vf *= Top.auszHiTol2;		// add a margin, as above
+			}
+		}
+
 		/* Prevent runaway flow (and floating point crash) when coil is underpowered:
 		   don't increase flow beyond that which would be used if supply temp was 1 degree from zone setpoint.
 		   Caller supplies value of "tSup * b - a", as derived in comments above, or 0 to disable. */
@@ -2468,7 +2505,8 @@ minCF:
 					if ( tuSizing			// if sizing this function now (redundant)
 							&&  tu->resizeIf( cv, TRUE, 	// cond'ly resize tuVfMxC and cMxC / if done
 											  tSup * bZn - a,	//  runaway flow limiter, see derivation with TU::resizeIf
-											  FALSE ) )
+											  FALSE,
+											  tSup ) )			//  supply temp at which cv computed
 						;					// CAUTION cv may be changed, must compute cz and t after here.
 					else					// not resized: not resizing, not a new max (unexpected), etc
 maxCF:
