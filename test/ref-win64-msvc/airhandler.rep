@@ -1,0 +1,2020 @@
+
+
+Error Messages for Run 001: MF8 Restructure Prototype  /  Proposed  /  MF8Unit
+
+---------------
+airhandler.cse(555): Warning: 
+  terminal 'Terminal1' of zone 'Zone1-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
+---------------
+airhandler.cse(910): Warning: 
+  terminal 'Terminal2' of zone 'Zone2-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
+---------------
+airhandler.cse(1613): Warning: 
+  terminal 'Lobby-tu' of zone 'Lobby-zn': 
+    Couldn't autoSize tuVfMxC correctly:
+    there was not enough supply coldness from airHandler to meet demand.
+    Probably airHandler AirHandler1's CHW cooling coil (which cannot be autoSized)
+    is too small. Try increasing ahccGpmDs, ahccNtuoDs, and/or ahccNtuiDs,
+    or check that the COOLPLANT can supply sufficient chilled water.
+---------------
+Warning: Zone 'Zone1-zn': Condensation occurred in 26867 subhours of run.
+    Total condensation heat = 7461.47 kBtu.
+---------------
+Info: Zone 'Zone1-zn': Temp control outcomes
+            Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
+    Heating         0.0               0.00              0.00               0.0
+    Cooling       629.1               0.18              0.76               0.0
+---------------
+Warning: Zone 'Zone2-zn': Condensation occurred in 18496 subhours of run.
+    Total condensation heat = 5163.84 kBtu.
+---------------
+Info: Zone 'Zone2-zn': Temp control outcomes
+            Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
+    Heating         0.0               0.00              0.00               0.0
+    Cooling       794.8               0.24              1.15               4.1
+---------------
+Warning: Zone 'Attic-atc': Condensation occurred in 19 subhours of run.
+    Total condensation heat = 6.20632 kBtu.
+---------------
+Warning: Zone 'Lobby-zn': Condensation occurred in 1256 subhours of run.
+    Total condensation heat = 461.471 kBtu.
+---------------
+Info: Zone 'Lobby-zn': Temp control outcomes
+            Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
+    Heating         0.0               0.00              0.00               0.0
+    Cooling       696.4               0.55             10.55              46.5
+---------------
+
+
+
+Monthly Energy Use, meter "MtrElec"
+
+Mon    Tot    Clg    Htg   HPBU    Dhw  DhwBU DhwMFL   FanC   FanH   FanV    Fan    Aux   Proc    Lit    Rcp    Ext   Refr   Dish    Dry   Wash   Cook  User1  User2     BT     PV
+--- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------
+Jan 15.024  5.388      0      0      0      0      0      0      0      0  2.124      0      0  1.377  4.369      0  1.126      0      0      0  0.640      0      0      0      0
+Feb 14.199  6.127      0      0      0      0      0      0      0      0  1.600      0      0  1.200  3.674      0  1.035      0      0      0  0.563      0      0      0      0
+Mar 17.194  8.094      0      0      0      0      0      0      0      0  2.112      0      0  1.273  3.917      0  1.168      0      0      0  0.629      0      0      0      0
+Apr 17.077  8.293      0      0      0      0      0      0      0      0  2.235      0      0  1.179  3.724      0  1.142      0      0      0  0.504      0      0      0      0
+May 20.927 11.114      0      0      0      0      0      0      0      0  3.284      0      0  1.164  3.638      0  1.205      0      0      0  0.521      0      0      0      0
+Jun 23.583 13.148      0      0      0      0      0      0      0      0  4.228      0      0  1.103  3.399      0  1.175      0      0      0  0.530      0      0      0      0
+Jul 27.175 15.375      0      0      0      0      0      0      0      0  5.210      0      0  1.152  3.640      0  1.217      0      0      0  0.581      0      0      0      0
+Aug 27.119 15.256      0      0      0      0      0      0      0      0  5.160      0      0  1.188  3.758      0  1.218      0      0      0  0.538      0      0      0      0
+Sep 26.286 14.680      0      0      0      0      0      0      0      0  4.886      0      0  1.209  3.810      0  1.178      0      0      0  0.523      0      0      0      0
+Oct 22.932 12.089      0      0      0      0      0      0      0      0  3.635      0      0  1.304  4.152      0  1.214      0      0      0  0.538      0      0      0      0
+Nov 17.597  8.191      0      0      0      0      0      0      0      0  2.116      0      0  1.315  4.173      0  1.163      0      0      0  0.639      0      0      0      0
+Dec 15.887  6.509      0      0      0      0      0      0      0      0  1.762      0      0  1.383  4.406      0  1.143      0      0      0  0.684      0      0      0      0
+
+Yr  245.00 124.26      0      0      0      0      0      0      0      0 38.352      0      0 14.848 46.660      0 13.984      0      0      0  6.890      0      0      0      0
+
+
+
+Terminal Sizing, terminal "Lobby-tu" of zone "Lobby-zn"
+
+PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
+----- ------ ----- ----- ------ ----- ----- ------
+    0 0.200i     0     0     0  .0096  1089  1089a
+
+
+
+Terminal Load, terminal "Lobby-tu" of zone "Lobby-zn"
+
+PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
+----- ------ ----- ----- ------ ----- ----- ------
+    0 0.200i     0     0     0  .0169  1197  1197a
+
+
+
+Terminal Sizing, terminal "Terminal1" of zone "Zone1-zn"
+
+PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
+----- ------ ----- ----- ------ ----- ----- ------
+.0061 0.200i     0     0     0  .0051   914   914a
+
+
+
+Terminal Load, terminal "Terminal1" of zone "Zone1-zn"
+
+PkQLh hcCap   PkQH PkVfH VfMxH  -PkQC PkVfC VfMxC 
+----- ------ ----- ----- ------ ----- ----- ------
+    0 0.200i     0     0     0  .0071  1006  1006a
+
+
+
+Air Handler Sizing, air handler "AirHandler1"
+
+ PkVf  VfDs   PkQH hCapt  PkMo Hr Tout WBou  Ten WBen  Tex WBex -PkQs -PkQl -PkQC CPlr CCapt  CCaps 
+----- ------ ----- ------ ---- -- ---- ---- ---- ---- ---- ---- ----- ----- ----- ---- ------ ------
+ 3778  3797a     0     0     7 18 87.8 65.3 77.9 70.8 69.8 67.1 .0283 .0141 .0424 1.00     0i     0i
+
+
+
+Air Handler Load, air handler "AirHandler1"
+
+ PkVf  VfDs   PkQH hCapt  PkMo Dy Hr Tout WBou  Ten WBen  Tex WBex -PkQs -PkQl -PkQC CPlr CCapt  CCaps 
+----- ------ ----- ------ ---- -- -- ---- ---- ---- ---- ---- ---- ----- ----- ----- ---- ------ ------
+ 4156  4176a     0     0     1  2 18 47.8 45.4 78.8 78.1 67.9 67.9 .0141 .0326 .0467 1.00     0i     0i
+
+
+
+Monthly Air Handler Report, air handler "AirHandler1"
+
+Mon  Toa WBoa  Tra WBra Foa  Thx WBhx Fhx  Tmx WBmx  Tsa WBsa HrsOn FOn    VF Qheat -Qsen -Qlat -Qcoo  Qout Qfan Qloss  Qload Qbal
+--- ---- ---- ---- ---- --- ---- ---- --- ---- ---- ---- ---- ----- --- ----- ----- ----- ----- ----- ----- ---- ----- ------ ----
+Jan 46.9 45.0 79.8 77.3   0 46.9 45.0   0 80.3 77.4 78.5 76.1 744.0 1.0  1112     0 3.266 3.140 6.406     0 2.12     0  4.348 .066
+Feb 50.3 45.8 77.8 75.5   0 50.3 45.8   0 78.3 75.7 75.9 73.9 672.0 1.0   928     0 3.140 3.090 6.230     0 1.60     0  4.695 .066
+Mar 55.5 49.2 77.7 75.0   0 55.5 49.2   0 78.2 75.2 75.3 73.2 743.0 1.0  1107     0 4.540 4.133 8.673     0 2.11     0  6.646 .085
+Apr 56.0 49.6 77.7 74.6   0 56.0 49.6   0 78.2 74.7 74.9 72.7 720.0 1.0  1209     0 5.076 3.814 8.890     0 2.23     0  6.731 .075
+May 65.3 57.0 77.6 73.1   0 65.3 57.0   0 78.1 73.3 73.8 71.1 744.0 1.0  1719     0 8.758 4.700 13.46     0 3.28 -.000 10.257 .083
+Jun 71.7 60.3 77.5 71.8   0 71.7 60.3   0 78.0 72.0 73.1 69.7 720.0 1.0  2286     0 12.22 5.039 17.26     0 4.23     0 13.112 .080
+Jul 74.8 62.4 77.5 71.1   0 74.8 62.4   0 78.0 71.3 72.7 69.0 744.0 1.0  2727     0 15.73 5.225 20.96     0 5.21 -.000 15.826 .078
+Aug 73.4 61.5 77.5 71.2   0 73.4 61.5   0 78.0 71.3 72.7 69.0 744.0 1.0  2700     0 15.57 5.278 20.85     0 5.16 -.000 15.771 .079
+Sep 72.2 59.0 77.5 71.2   0 72.2 59.0   0 78.0 71.3 72.6 68.9 720.0 1.0  2642     0 15.01 5.251 20.26     0 4.89 -.000 15.451 .078
+Oct 62.9 54.0 77.5 72.6   0 62.9 54.0   0 78.0 72.8 73.3 70.4 744.0 1.0  1902     0 10.17 5.344 15.51     0 3.63 .0002 11.965 .090
+Nov 51.3 47.5 77.7 74.6   0 51.3 47.5   0 78.2 74.7 74.8 72.6 721.0 1.0  1143     0 4.724 3.788 8.512     0 2.12     0  6.471 .076
+Dec 46.5 44.4 78.4 76.2   0 46.5 44.4   0 78.9 76.3 76.6 74.7 744.0 1.0   923     0 3.390 3.288 6.678     0 1.76     0  4.986 .070
+
+Yr  60.6 53.4 77.9 73.7   0 60.6 53.4   0 78.3 73.8 74.5 71.9  8760 1.0  1705     0 101.6 52.09 153.7     0 38.4 -.000 116.26 .926
+
+
+
+Hourly Air Handler Report, air handler "AirHandler1", Wed 01-Jul
+
+Hr   Toa WBoa  Tra WBra Foa  Thx WBhx Fhx  Tmx WBmx  Tsa WBsa HrsOn FOn    VF Qheat -Qsen -Qlat -Qcoo  Qout Qfan Qloss  Qload Qbal
+--- ---- ---- ---- ---- --- ---- ---- --- ---- ---- ---- ---- ----- --- ----- ----- ----- ----- ----- ----- ---- ----- ------ ----
+  1 74.9 64.0 77.6 70.3   0 74.9 64.0   0 78.1 70.4 71.9 67.6  1.00 1.0  3447     0 .0302 .0117 .0419     0 .009     0 0.0332    0
+  2 71.0 62.7 77.3 70.1   0 71.0 62.7   0 77.8 70.3 70.8 66.8  1.00 1.0  2750     0 .0263 .0121 .0384     0 .007     0 0.0315    0
+  3 68.1 61.9 77.3 70.3   0 68.1 61.9   0 77.8 70.4 71.2 67.6  1.00 1.0  2040     0 .0188 .0062 .0250     0 .005     0 0.0198    0
+  4 66.7 60.7 77.4 70.6   0 66.7 60.7   0 77.9 70.8 71.7 68.3  1.00 1.0  1864     0 .0161 .0044 .0205     0 .005     0 0.0158    0
+  5 65.1 59.5 77.4 71.0   0 65.1 59.5   0 77.9 71.2 72.0 68.8  1.00 1.0  1709     0 .0143 .0041 .0183     0 .004     0 0.0140    0
+  6 63.3 59.1 77.4 71.2   0 63.3 59.1   0 77.8 71.4 71.5 68.4  1.00 1.0  1636     0 .0145 .0063 .0207     0 .004     0 0.0166    0
+  7 62.1 59.1 77.4 71.1   0 62.1 59.1   0 77.9 71.2 72.0 68.6  1.00 1.0  1934     0 .0162 .0057 .0219     0 .005     0 0.0170    0
+  8 64.5 60.8 77.6 71.0   0 64.5 60.8   0 78.1 71.2 73.7 69.9  1.00 1.0  2598     0 .0174     0 .0174     0 .007     0 0.0107    0
+  9 71.2 63.6 77.6 71.1   0 71.2 63.6   0 78.1 71.3 73.9 70.0  1.00 1.0  2706     0 .0176     0 .0176     0 .007     0 0.0106    0
+ 10 77.9 65.6 77.6 71.1   0 77.9 65.6   0 78.1 71.2 74.2 70.1  1.00 1.0  2789     0 .0174     0 .0174     0 .007     0 0.0102    0
+ 11 83.2 67.3 77.6 71.0   0 83.2 67.3   0 78.0 71.2 73.5 69.7  1.00 1.0  2688     0 .0186 .0013 .0199     0 .007     0 0.0130    0
+ 12 87.1 68.9 77.5 70.9   0 87.1 68.9   0 78.0 71.0 72.8 69.0  1.00 1.0  2774     0 .0212 .0055 .0267     0 .007     0 0.0196    0
+ 13 90.6 70.3 77.4 70.7   0 90.6 70.3   0 77.9 70.8 72.0 68.2  1.00 1.0  2856     0 .0239 .0092 .0331     0 .007     0 0.0259    0
+ 14 94.0 70.6 77.3 70.4   0 94.0 70.6   0 77.8 70.5 71.4 67.4  1.00 1.0  2902     0 .0262 .0119 .0380     0 .007     0 0.0307    0
+ 15 96.9 70.6 77.3 70.1   0 96.9 70.6   0 77.8 70.3 71.4 67.3  1.00 1.0  3198     0 .0287 .0120 .0406     0 .008     0 0.0326    0
+ 16 99.3 70.7 77.4 70.0   0 99.3 70.7   0 77.9 70.2 71.8 67.4  1.00 1.0  3537     0 .0306 .0108 .0414     0 .009     0 0.0324    0
+ 17  101 69.5 77.5 70.0   0  101 69.5   0 78.0 70.1 72.1 67.6  1.00 1.0  3816     0 .0321 .0100 .0421     0 .010     0 0.0325    0
+ 18  101 68.6 77.6 70.0   0  101 68.6   0 78.1 70.1 72.2 67.7  1.00 1.0  3872     0 .0326 .0097 .0422     0 .010     0 0.0324    0
+ 19  101 68.7 77.7 70.1   0  101 68.7   0 78.2 70.2 72.5 67.9  1.00 1.0  4169     0 .0341 .0091 .0432     0 .011     0 0.0326    0
+ 20 99.9 69.1 77.9 70.1   0 99.9 69.1   0 78.4 70.3 72.6 68.0  1.00 1.0  4171     0 .0344 .0091 .0435     0 .011     0 0.0329    0
+ 21 97.1 69.5 78.0 70.2   0 97.1 69.5   0 78.5 70.4 72.7 68.0  1.00 1.0  4171     0 .0345 .0092 .0437     0 .011     0 0.0332    0
+ 22 91.4 69.7 78.0 70.3   0 91.4 69.7   0 78.5 70.4 72.7 68.1  1.00 1.0  4170     0 .0345 .0094 .0439     0 .011     0 0.0333    0
+ 23 85.1 68.5 78.0 70.3   0 85.1 68.5   0 78.5 70.4 72.7 68.1  1.00 1.0  4170     0 .0344 .0096 .0440     0 .011     0 0.0334    0
+ 24 79.7 66.3 77.9 70.3   0 79.7 66.3   0 78.4 70.4 72.7 68.1  1.00 1.0  4170     0 .0341 .0098 .0440     0 .011     0 0.0334    0
+
+Day 83.0 66.2 77.6 70.5   0 83.0 66.2   0 78.1 70.7 72.3 68.3 24.00 1.0  3089     0 0.608 0.177 0.785     0 .190     0  0.598 .002
+
+
+
+Zone 1 for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.0 78.0 .0144  70 70.5      0 -0.83 -1.38  3.88  0.84  0.13     0    0  -1.7  -1.0     0
+  2 69.6 62.3 .0104 78.0 77.9 .0144  70 70.5      0 -1.26 -1.63  3.64  0.83 -0.33     0    0  -0.7  -0.5     0
+  3 66.9 61.6 .0106 78.0 77.8 .0144  70 70.6      0 -1.45 -1.90  3.52  0.83 -0.75     0    0  -0.2 -0.09     0
+  4 66.6 60.0 .0096 78.0 77.7 .0145  70 70.6      0 -1.59 -1.92  3.51  0.83 -0.83     0    0     0     0     0
+  5 63.9 59.1 .0096 77.9 77.7 .0145  70 70.6      0 -1.77 -1.70  3.47  0.83 -0.83     0    0     0     0     0
+  6 62.8 59.2 .0100 77.9 77.6 .0146  71 70.7      0 -1.92 -2.53  4.45  1.43 -1.43     0    0     0     0     0
+  7 61.5 59.0 .0101 77.9 77.7 .0147  71 70.9   1.81 -2.04 -5.28  5.51  1.98 -1.98     0    0     0     0     0
+  8 66.9 62.4 .0110 78.0 77.7 .0147  71 70.9   2.94 -1.84 -5.58  4.90  1.41 -1.49     0    0  -0.4  0.08     0
+  9 74.7 64.5 .0107 78.0 77.8 .0148  71 71.0   3.07 -1.21 -5.27  3.90  0.78 -0.90     0    0  -0.5   0.1     0
+ 10 80.6 66.4 .0107 78.0 77.8 .0148  71 71.0   3.34 -0.57 -5.31  3.35  0.46 -0.60     0    0  -0.8   0.1     0
+ 11 85.3 68.0 .0108 78.0 77.9 .0148  72 71.1   3.87 -.038 -5.50  3.32  0.46 -0.42     0    0  -1.7 -0.04     0
+ 12 88.5 69.5 .0112 78.0 77.9 .0148  71 71.0   4.18  0.39 -5.23  3.33  0.50  0.44     0    0  -2.7  -0.9     0
+ 13 92.3 70.9 .0113 78.0 78.0 .0147  71 70.9   4.42  0.78 -4.81  3.34  0.54  1.66     0    0  -3.7  -2.2     0
+ 14 95.4 70.3 .0102 78.0 78.0 .0146  71 70.8   4.41  1.13 -4.29  3.36  0.52  2.83     0    0  -4.6  -3.4     0
+ 15 98.2 70.7 .0099 78.0 78.1 .0144  70 70.6   4.15  1.44 -3.77  3.56  0.65  3.25     0    0  -5.4  -3.9     0
+ 16  100 70.6 .0093 78.0 78.1 .0143  69 70.4   4.04  1.71 -3.64  3.96  0.93  2.95     0    0  -6.1  -3.9     0
+ 17  101 68.7 .0077 78.1 78.1 .0142  69 70.4   3.50  1.85 -4.39  4.87  1.60  1.58     0    0  -5.8  -3.2     0
+ 18  101 68.5 .0075 78.2 78.2 .0142  68 70.4   3.32  1.72 -5.20  5.99  2.37  0.60     0    0  -5.8  -3.0     0
+ 19  100 68.9 .0080 78.3 78.3 .0142  68 70.4   3.41  1.70 -6.44  6.94  2.59 -.071     0    0  -5.6  -2.5     0
+ 20 99.5 69.2 .0084 78.4 78.4 .0142  68 70.4   2.78  1.64 -6.32  7.52  2.44 -.020     0    0  -5.6  -2.4     0
+ 21 95.2 69.7 .0098 78.4 78.4 .0142  68 70.4   0.25  1.44 -3.56  7.44  2.12  0.16     0    0  -5.6  -2.3     0
+ 22 88.3 69.8 .0114 78.4 78.4 .0142  68 70.4      0  0.91 -2.28  6.85  1.73  0.40     0    0  -5.5  -2.1     0
+ 23 82.4 67.5 .0110 78.2 78.3 .0142  68 70.3      0  0.23 -0.55  5.68  1.30  0.65     0    0  -5.4  -1.9     0
+ 24 77.5 65.4 .0106 78.1 78.2 .0141  68 70.2      0 -0.30  1.03  4.52  0.88  0.90     0    0  -5.3  -1.8     0
+
+
+
+Zone 2 for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.2 78.5 .0139  67 69.9      0 -0.91  9.11  3.89  0.84  2.25     0    0 -12.1  -3.1     0
+  2 69.6 62.3 .0104 78.0 78.3 .0138  67 69.7      0 -1.36  7.86  3.64  0.83  2.50     0    0 -10.1  -3.3     0
+  3 66.9 61.6 .0106 78.0 78.2 .0138  67 69.8      0 -1.56  4.25  3.52  0.83 -0.56     0    0  -6.2  -0.3     0
+  4 66.6 60.0 .0096 78.0 78.2 .0139  67 69.9      0 -1.72  3.00  3.51  0.83 -1.78     0    0  -4.8   1.0     0
+  5 63.9 59.1 .0096 78.0 78.1 .0140  68 70.0      0 -1.90  2.09  3.47  0.83 -2.16     0    0  -3.7   1.3     0
+  6 62.8 59.2 .0100 78.0 78.1 .0141  68 70.1      0 -2.05  1.09  4.45  1.43 -2.01     0    0  -3.5   0.6     0
+  7 61.5 59.0 .0101 78.0 78.1 .0142  69 70.2   1.86 -2.19 -0.21  5.51  1.98 -2.71     0    0  -5.0   0.7     0
+  8 66.9 62.4 .0110 78.0 78.1 .0144  70 70.5   3.03 -1.98 -0.12  4.90  1.41 -4.99     0    0  -5.8   3.6     0
+  9 74.7 64.5 .0107 78.0 78.1 .0146  70 70.8   3.16 -1.32  0.18  3.90  0.78 -3.88     0    0  -5.9   3.1     0
+ 10 80.6 66.4 .0107 78.0 78.1 .0147  71 70.9   3.42 -0.62  0.34  3.35  0.46 -2.69     0    0  -6.5   2.2     0
+ 11 85.3 68.0 .0108 78.0 78.2 .0147  71 71.0   3.96 -.037  0.44  3.32  0.46 -0.94     0    0  -7.7   0.5     0
+ 12 88.5 69.5 .0112 78.0 78.2 .0147  71 70.9   4.25  0.42  0.97  3.33  0.50  1.91     0    0  -9.0  -2.4     0
+ 13 92.3 70.9 .0113 78.0 78.2 .0145  70 70.6   4.48  0.83  1.62  3.34  0.54  4.10     0    0 -10.3  -4.6     0
+ 14 95.4 70.3 .0102 78.0 78.3 .0142  69 70.3   4.46  1.18  2.41  3.36  0.52  5.51     0    0 -11.4  -6.0     0
+ 15 98.2 70.7 .0099 78.0 78.3 .0140  68 70.0   4.19  1.51  3.10  3.56  0.65  4.98     0    0 -12.4  -5.6     0
+ 16  100 70.6 .0093 78.1 78.4 .0139  67 69.9   4.07  1.77  2.22  3.96  0.93  2.97     0    0 -12.0  -3.9     0
+ 17  101 68.7 .0077 78.2 78.5 .0138  66 69.9   3.51  1.92  1.35  4.87  1.60  1.03     0    0 -11.6  -2.6     0
+ 18  101 68.5 .0075 78.3 78.6 .0138  66 69.9   3.34  1.77  0.65  5.99  2.37 0.037     0    0 -11.7  -2.4     0
+ 19  100 68.9 .0080 78.5 78.8 .0139  66 70.0   3.43  1.74 -0.69  6.94  2.59 -0.81     0    0 -11.4  -1.8     0
+ 20 99.5 69.2 .0084 78.7 78.9 .0139  66 70.1   2.80  1.67 -0.44  7.53  2.44 -0.61     0    0 -11.6  -1.8     0
+ 21 95.2 69.7 .0098 78.8 79.0 .0139  66 70.1   0.25  1.48  2.38  7.44  2.12 -0.36     0    0 -11.6  -1.8     0
+ 22 88.3 69.8 .0114 78.8 79.0 .0139  66 70.1      0  0.92  3.70  6.85  1.73 -.068     0    0 -11.5  -1.7     0
+ 23 82.4 67.5 .0110 78.7 79.0 .0139  66 70.1      0  0.21  5.46  5.68  1.30  0.17     0    0 -11.3  -1.5     0
+ 24 77.5 65.4 .0106 78.6 78.8 .0139  66 70.0      0 -0.34  7.03  4.53  0.88  0.44     0    0 -11.2  -1.3     0
+
+
+
+Lobby-zn for Wed 01-Jul
+
+ Hr Tout  WBo    Wo  Tin Trad   Win RHin WBin   Slr  Cond  Surf  ItgS  ItgL  AirL sInfVnt ACH Htgs  Htgl  Htgt
+ -- ---- ---- ----- ---- ---- ----- --- ---- ------ ----- ----- ----- ----- ----- ----- ---- ----- ----- -----
+  1 72.7 63.3 .0103 78.4 79.0 .0151  72 71.5      0 -0.15 -.007  7.75  7.35  0.61     0    0  -7.6  -8.0     0
+  2 69.6 62.3 .0104 78.1 78.8 .0149  72 71.2      0 -0.21  0.76  7.75  7.35  1.24     0    0  -8.3  -8.6     0
+  3 66.9 61.6 .0106 78.0 78.6 .0151  73 71.5      0 -0.25 -0.37  7.75  7.35 -1.53     0    0  -7.1  -5.8     0
+  4 66.6 60.0 .0096 78.0 78.6 .0154  75 71.9      0 -0.27 -0.92  7.75  7.35 -2.10     0    0  -6.6  -5.2     0
+  5 63.9 59.1 .0096 78.0 78.6 .0157  76 72.2      0 -0.30 -1.22  7.75  7.35 -2.06     0    0  -6.2  -5.3     0
+  6 62.8 59.2 .0100 78.0 78.6 .0158  76 72.3      0 -0.33 -1.47  8.55  7.35 -0.44     0    0  -6.7  -6.9     0
+  7 61.5 59.0 .0101 78.0 78.5 .0157  76 72.2   0.35 -0.34 -1.26  7.52  5.72  0.82     0    0  -6.3  -6.5     0
+  8 66.9 62.4 .0110 78.0 78.3 .0157  75 72.1   0.39 -0.30 -0.72  5.07  3.27  0.28     0    0  -4.4  -3.5     0
+  9 74.7 64.5 .0107 78.0 78.3 .0157  76 72.1   0.28 -0.20 -0.91  5.07  3.27 -0.16     0    0  -4.2  -3.1     0
+ 10 80.6 66.4 .0107 78.0 78.2 .0156  75 72.0   0.28 -.095 -0.70  3.44  1.63  0.68     0    0  -2.9  -2.3     0
+ 11 85.3 68.0 .0108 78.0 78.2 .0156  75 72.0   0.34 -.010 -0.84  2.84  1.63  0.12     0    0  -2.3  -1.8     0
+ 12 88.5 69.5 .0112 78.0 78.2 .0155  75 71.9   0.39 0.054 -0.86  2.84  1.63  0.64     0    0  -2.4  -2.3     0
+ 13 92.3 70.9 .0113 78.0 78.2 .0153  74 71.7   0.45  0.11 -0.83  2.84  1.63  1.05     0    0  -2.6  -2.7     0
+ 14 95.4 70.3 .0102 78.0 78.2 .0151  73 71.4   0.44  0.16 -0.76  2.84  1.63  1.28     0    0  -2.7  -2.9     0
+ 15 98.2 70.7 .0099 78.0 78.2 .0149  72 71.2   0.37  0.21 -0.69  2.84  1.63  1.24     0    0  -2.7  -2.9     0
+ 16  100 70.6 .0093 78.0 78.3 .0148  71 71.0   0.35  0.25 -0.83  3.65  2.45  0.90     0    0  -3.4  -3.4     0
+ 17  101 68.7 .0077 78.0 78.4 .0147  71 71.0   0.29  0.27 -1.02  5.29  4.08  0.35     0    0  -4.8  -4.4     0
+ 18  101 68.5 .0075 78.0 78.4 .0147  71 70.9   0.30  0.26 -0.77  5.29  4.08  0.40     0    0  -5.1  -4.5     0
+ 19  100 68.9 .0080 78.0 78.4 .0146  70 70.7   0.45  0.27 -0.84  6.49  4.08  0.91     0    0  -6.4  -5.0     0
+ 20 99.5 69.2 .0084 78.3 78.7 .0147  70 71.0   0.50  0.26 -3.12  8.93  5.72 -0.86     0    0  -6.6  -4.9     0
+ 21 95.2 69.7 .0098 78.5 78.9 .0148  70 71.1  0.056  0.22 -2.86  9.33  5.72 -0.50     0    0  -6.7  -5.2     0
+ 22 88.3 69.8 .0114 78.7 79.1 .0149  70 71.4      0  0.14 -3.01  9.74  6.53 -0.90     0    0  -6.9  -5.6     0
+ 23 82.4 67.5 .0110 78.8 79.3 .0150  71 71.6      0 0.027 -2.81  9.76  7.35 -1.08     0    0  -7.0  -6.3     0
+ 24 77.5 65.4 .0106 78.7 79.2 .0151  71 71.6      0 -.059 -1.53  8.55  7.35 -0.51     0    0  -7.0  -6.8     0
+
+
+
+! Log for Run 001: MF8 Restructure Prototype  /  Proposed  /  MF8Unit_2Story_E
+
+! CSE 1.0.1+airhandler-test-and-fix.cdb8b164.5.dirty for Windows 64-bit (MSVC)
+
+
+
+Input for Run 001:
+
+#        #define  RunDateFmt  13:09, Tue, May 10, 2022
+#        #define  RunID                7   // Proposed
+#        #define  AnalysisType        13   // Proposed and Standard
+#        #define  CompCodeBase      2022   // CA2022
+#        #define  StdDesignBase     2022   // CA2022
+#        #define  StandardsVersion  2023   // Compliance2022
+#        #define  DesignRatingBase     0   // n/a
+#        #define  ClimateZone         12   // ClimateZone12
+#        #define  DD1  Jul 02
+#        #define  CD1  Jun 29
+#        #define  HD1  Dec 25
+#        #define  SEASONCHANGESETPT  60
+#        #define  FANVENTLOCKOUTTEMP  68
+#        #define  ISSEASONCOOLING  (@weather.taDbAvg07 > SEASONCHANGESETPT)
+#        #define  FANVENTAVAIL  (@weather.taDbAvg07 > FANVENTLOCKOUTTEMP)
+#        #define  WINDOWVENTAVAIL  (!@Top.autoSizing && ($hour < 24 && ($hour > 12 || $radDiff+$radbeam > .01)))
+#        #define  HWUSEF_WD  hourval( 0.014, 0.008, 0.009, 0.011, 0.020, 0.044, 0.089, 0.107, 0.089, 0.066, 0.052, 0.038, 0.036, 0.033, 0.032, 0.026, 0.042, 0.048, 0.052, 0.047, 0.042, 0.039, 0.036, 0.022 )
+#        #define  HWUSEF_WE  hourval( 0.018, 0.010, 0.009, 0.008, 0.015, 0.023, 0.026, 0.047, 0.077, 0.083, 0.074, 0.061, 0.051, 0.043, 0.039, 0.039, 0.052, 0.058, 0.056, 0.052, 0.047, 0.044, 0.040, 0.028 )
+#        #define  ShwrFLOWF  1
+#        #define  ShwrDRAINHREFF  0
+#        #define  CwshHOTF  0.22
+#        #define  CwshUSEF  2.03
+#        #define  FaucHOTF  0.5
+#        #define  FaucFlowF  1
+#        #define  BathFLOWF  1
+#        #define  BathDRAINHREFF  0
+#        #define  DwshFLOWF  1
+#        #define  Cook_WD       hourval( .005,.004,.004,.004,.004,.014,.019,.025,.026,.022,.021,.029,.035,.032,.034,.052,.115,.193,.180,.098,.042,.020,.012,.010)
+#        #define  Cook_WEH      hourval( .005,.004,.003,.003,.003,.005,.010,.027,.048,.048,.046,.055,.063,.059,.062,.068,.091,.139,.129,.072,.032,.014,.009,.005)
+#        #define  TV_WD         hourval( .035,.026,.023,.022,.021,.021,.025,.032,.038,.040,.038,.038,.041,.042,.042,.041,.044,.049,.056,.064,.070,.074,.067,.051)
+#        #define  TV_WEH        hourval( .035,.027,.022,.021,.020,.020,.022,.029,.037,.043,.042,.039,.040,.042,.045,.048,.051,.052,.056,.061,.065,.069,.064,.050)
+#        #define  STB_WD        hourval( .040,.040,.040,.040,.040,.040,.040,.041,.040,.040,.040,.040,.040,.040,.041,.041,.042,.043,.044,.045,.046,.047,.045,.045)
+#        #define  STB_WEH       hourval( .041,.041,.040,.041,.040,.040,.040,.040,.041,.042,.042,.041,.041,.041,.041,.042,.042,.043,.044,.044,.045,.045,.044,.039)
+#        #define  Comp_WD       hourval( .036,.033,.032,.032,.031,.032,.034,.036,.039,.043,.045,.045,.046,.046,.046,.047,.048,.049,.049,.049,.049,.048,.044,.041)
+#        #define  Comp_WEH      hourval( .036,.034,.033,.033,.032,.033,.033,.035,.038,.042,.044,.045,.046,.047,.047,.048,.049,.049,.048,.048,.048,.047,.044,.041)
+#        #define  RMEL_WD       hourval( .037,.035,.034,.034,.032,.036,.042,.044,.037,.032,.033,.033,.032,.033,.035,.037,.044,.053,.058,.060,.062,.060,.052,.045)
+#        #define  RMEL_WEH      hourval( .037,.035,.034,.034,.032,.036,.042,.044,.037,.032,.033,.033,.032,.033,.035,.037,.044,.053,.058,.060,.062,.060,.052,.045)
+#        #define  IntLight_WD   hourval( .023,.019,.015,.017,.021,.031,.042,.041,.034,.029,.027,.025,.021,.021,.021,.026,.031,.044,.084,.117,.113,.096,.063,.039)
+#        #define  IntLight_WEH  hourval( .023,.019,.015,.017,.021,.031,.042,.041,.034,.029,.027,.025,.021,.021,.021,.026,.031,.044,.084,.117,.113,.096,.063,.039)
+#        #define  ExtLight_WD   hourval( .046,.046,.046,.046,.046,.037,.035,.034,.033,.028,.022,.015,.012,.011,.011,.012,.019,.037,.049,.065,.091,.105,.091,.063)
+#        #define  ExtLight_WEH  hourval( .046,.046,.045,.045,.046,.045,.044,.041,.036,.030,.024,.016,.012,.011,.011,.012,.019,.038,.048,.060,.083,.098,.085,.059)
+#        #define  Cook_SM    choose1( $month, 1.094,1.065,1.074,0.889,0.891,0.935,0.993,0.92,0.923,0.92,1.128,1.168)
+#        #define  TV_SM      choose1( $month, 1.032,.991,.986,.99,.971,.971,1.002,1.013,1.008,1.008,1.02,1.008)
+#        #define  STB_SM     choose1( $month, 1.02,.84,.92,.98,.91,.94,1.05,1.06,1.06,1.14,1.03,1.050)
+#        #define  Comp_SM    choose1( $month, 0.98,0.87,0.89,1.11,1.14,0.99,1.05,1.01,0.96,0.97,0.99,1.04)
+#        #define  Other_SM   choose1( $month,  1.19,1.11,1.02,.93,.84,.8,.82,.88,.98,1.07,1.16,1.2)
+#        #define  RefrConst_WD   hourval( -0.5436,-0.3646,-0.4044,-0.3871,-0.5341,-0.7521,-0.3747,0.0041,-0.1293,-0.4644,-0.4800,-0.4351,-0.2195,-0.3301,-0.0919,-0.1686,-0.4819,-0.4731,-0.2223,0.0604,-0.1466,-0.3214,-0.4113,-0.7701)
+#        #define  RefrConst_WEH  hourval( -0.3467,-0.2779,-0.2844,-0.2954,-0.4680,-0.5127,-0.7110,-0.5662,0.0463,-0.2995,-0.2388,-0.2646,-0.2905,-0.2730,-0.3306,-0.0031,-0.4356,-0.2580,0.2384,0.1176,-0.0458,-0.0596,-0.5300,0.0197 )
+#        #define  RefrTemp_WD    hourval( 0.0195,0.0167,0.0169,0.0165,0.0183,0.0218,0.0178,0.0136,0.0151,0.0189,0.0188,0.0183,0.0156,0.0169,0.0137,0.0149,0.0197,0.0208,0.0184,0.0144,0.0166,0.0184,0.0188,0.0229)
+#        #define  RefrTemp_WEH   hourval( 0.0171,0.0156,0.0155,0.0154,0.0175,0.0181,0.0212,0.0201,0.0130,0.0176,0.0165,0.0171,0.0177,0.0176,0.0182,0.0139,0.0197,0.0180,0.0121,0.0135,0.0154,0.0150,0.0205,0.0129)
+#        #define  FVCHPC  0.95		// VCHP cooling input energy factor
+#        #define  FVCHPH  0.88		// VCHP heating input energy factor
+#        #define  RunFileName MF8X
+        
+           repHdrL = "MF8 Restructure Prototype"
+           runTitle = "MF8 Restructure Prototype  /  Proposed  /  MF8Unit_2Story_ELEC-CZ12_FurnACAirSys.cibd22"
+           wfName = "USA_CA_Sacramento.Exec.AP.724830_CTZ2010.epw"
+           // doMainSim = "NO"
+           ebTolHour = 0.001
+           ebTolDay = 0.001
+           ebTolMon = 0.001
+           ebTolSubHr = 0.001
+           jan1DOW = "THU"
+           skyModel = "anisotropic"
+           bldgAzm = 0
+           dt = "YES"
+           heatDsTDbO = 34                      // °F
+           coolDsDay = DD1                      // coolDsDay
+           ventAvail = zonal                    // ventAvail
+           nSubSteps = 10
+           wuDays = 30
+           awTrigSlr = 0.1
+           auszTol = 0.01
+           awTrigT = 3
+           awTrigH = 0.3
+        
+        CONSTRUCTION   "cc-Attic Roof Cons"  
+        
+           LAYER   "cl2-Attic Roof Cons"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl3-Attic Roof Cons"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "cl4-Attic Roof Cons"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-Attic Roof Cons"  
+        
+           LAYER   "fl1-Attic Roof Cons"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-Attic Roof Cons"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl3-Attic Roof Cons"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "fl4-Attic Roof Cons"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-IntWall Cons"  
+        
+           LAYER   "cl1-IntWall Cons"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-IntWall Cons"  
+              lrMat = "m-Ins-R21-D1.5-SH0.2-C0.02183"    // Layer material
+              lrThk = 0.458333                  // Thickness (feet), ft
+        
+           LAYER   "cl3-IntWall Cons"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-IntWall Cons"  
+        
+           LAYER   "fl1-IntWall Cons"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-IntWall Cons"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.458333                  // Thickness (feet), ft
+        
+           LAYER   "fl3-IntWall Cons"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-Interior Floor"  
+        
+           LAYER   "cl1-Interior Floor"  
+              lrMat = "m-Carpet"                // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-Interior Floor"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl4-Interior Floor"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-Interior Floor"  
+        
+           LAYER   "fl1-Interior Floor"  
+              lrMat = "m-Carpet"                // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-Interior Floor"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl3-Interior Floor"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.9375                    // Thickness (feet), ft
+        
+           LAYER   "fl4-Interior Floor"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-T24-2013 Ceiling 2x4 24oc R38"  
+        
+           LAYER   "cl1-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "cl3-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.926282                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-T24-2013 Ceiling 2x4 24oc R38"  
+        
+           LAYER   "fl1-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "fl3-T24-2013 Ceiling 2x4 24oc R38"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.926282                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-T24-2019 ExtWall 2x6 16oc R21 R4"  
+        
+           LAYER   "cl1-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Ins-R21-D1.5-SH0.2-C0.02183"    // Layer material
+              lrThk = 0.458333                  // Thickness (feet), ft
+        
+           LAYER   "cl3-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Insul-R4-D1.5-SH0.35-C0.02083"    // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+           LAYER   "cl4-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Synthetic Stucco"      // Layer material
+              lrThk = 0.03125                   // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-T24-2019 ExtWall 2x6 16oc R21 R4"  
+        
+           LAYER   "fl1-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.458333                  // Thickness (feet), ft
+        
+           LAYER   "fl3-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Insul-R4-D1.5-SH0.35-C0.02083"    // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+           LAYER   "fl4-T24-2019 ExtWall 2x6 16oc R21 R4"  
+              lrMat = "m-Synthetic Stucco"      // Layer material
+              lrThk = 0.03125                   // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-Zone2ToAtticCeiling-AtcEdgWA"  
+        
+           LAYER   "cl1-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.449653                  // Thickness (feet), ft
+        
+           LAYER   "cl3-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl4-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "cl5-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-Zone2ToAtticCeiling-AtcEdgWA"  
+        
+           LAYER   "fl1-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.449653                  // Thickness (feet), ft
+        
+           LAYER   "fl3-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl4-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "fl5-Zone2ToAtticCeiling-AtcEdgWA"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "cc-Zone2ToAtticCeiling-AtcEdgWB"  
+        
+           LAYER   "cl1-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "cl3-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.305155                  // Thickness (feet), ft
+        
+           LAYER   "cl4-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.607639                  // Thickness (feet), ft
+        
+           LAYER   "cl5-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl6-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "cl7-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "fc-Zone2ToAtticCeiling-AtcEdgWB"  
+        
+           LAYER   "fl1-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Gypsum Board"          // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl2-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "fl3-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Ins-R9.1-D1.5-SH0.2-C0.03205"    // Layer material
+              lrThk = 0.305155                  // Thickness (feet), ft
+        
+           LAYER   "fl4-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-SoftWood"              // Layer material
+              lrThk = 0.607639                  // Thickness (feet), ft
+        
+           LAYER   "fl5-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-Wood layer"            // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "fl6-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-TileGap"               // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+           LAYER   "fl7-Zone2ToAtticCeiling-AtcEdgWB"  
+              lrMat = "m-10 PSF Roof"           // Layer material
+              lrThk = 0.083333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "scn-SlabConsCarpet"  
+        
+           LAYER   "cl1-SNEICCCarpet"  
+              lrMat = "m-SNEICCarpet"           // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-SNEICCConcrete"  
+              lrMat = "m-SNEICConcrete"         // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "cl3-SNEICCEarth"  
+              lrMat = "m-SNEICEarth"            // Layer material
+              lrThk = 2                         // Thickness (feet), ft
+        
+        CONSTRUCTION   "scn-SlabConsExposed"  
+        
+           LAYER   "cl1-SNEIXCConcrete"  
+              lrMat = "m-SNEICConcrete"         // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-SNEIXCEarth"  
+              lrMat = "m-SNEICEarth"            // Layer material
+              lrThk = 2                         // Thickness (feet), ft
+        
+        CONSTRUCTION   "c-Zone1DoorFront-dr"  
+        
+           LAYER   "l-Zone1DoorFront-dr"  
+              lrMat = "m-Zone1DoorFront-dr"     // Layer material
+        
+        CONSTRUCTION   "c-LobbyDoorFront-dr"  
+        
+           LAYER   "l-LobbyDoorFront-dr"  
+              lrMat = "m-LobbyDoorFront-dr"     // Layer material
+        
+        CONSTRUCTION   "c-Zone2DoorFront-dr"  
+        
+           LAYER   "l-Zone2DoorFront-dr"  
+              lrMat = "m-Zone2DoorFront-dr"     // Layer material
+        
+        CONSTRUCTION   "con-AtticTruss"  
+        
+           LAYER   "lyr-AtticTruss"  
+              lrMat = "m-AtticTruss"            // Layer material
+              lrThk = 0.0625                    // Thickness (feet), ft
+        
+        CONSTRUCTION   "con-FurnIMass"  
+        
+           LAYER   "cl1-FurnIMass"  
+              lrMat = "IntMassMat-SoftWood"     // Layer material
+              lrThk = 0.208333                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "con-WallFrmIMass"  
+        
+           LAYER   "cl1-WallFrmIMass"  
+              lrMat = "IntMassMat-Gypsum"       // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-WallFrmIMass"  
+              lrMat = "IntMassMat-SoftWood"     // Layer material
+              lrThk = 0.291667                  // Thickness (feet), ft
+        
+           LAYER   "cl3-WallFrmIMass"  
+              lrMat = "IntMassMat-Gypsum"       // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        CONSTRUCTION   "con-WallCavIMass"  
+        
+           LAYER   "cl1-WallCavIMass"  
+              lrMat = "IntMassMat-Gypsum"       // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+           LAYER   "cl2-WallCavIMass"  
+              lrMat = "IntMassMat-Gypsum"       // Layer material
+              lrThk = 0.041667                  // Thickness (feet), ft
+        
+        MATERIAL   "m-SoftWood"  
+           matDens = 35                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.08167                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.0012                   // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-Steel"  
+           matDens = 489                        // Density, lb/ft3
+           matSpHt = 0.12                       // Specific heat of material, Btu/lb-°F
+           matCond = 26.2                       // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-SIPSskin"  
+           matDens = 41                         // Density, lb/ft3
+           matSpHt = 0.45                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.06127                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.0012                   // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-VertWallCavity"  
+           matDens = 0.075                      // Density, lb/ft3
+           matSpHt = 0.24                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.314                      // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.00397                  // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-Wood layer"  
+           matDens = 41                         // Density, lb/ft3
+           matSpHt = 0.45                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.06127                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.0012                   // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-TileGap"  
+           matDens = 0.075                      // Density, lb/ft3
+           matSpHt = 0.24                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.07353                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-10 PSF Roof"  
+           matDens = 120                        // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 1                          // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-Gypsum Board"  
+           matDens = 40                         // Density, lb/ft3
+           matSpHt = 0.27                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.09167                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.000122                 // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-Carpet"  
+           matDens = 12.3                       // Density, lb/ft3
+           matSpHt = 0.34                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.02                       // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-Insul-R4-D1.5-SH0.35-C0.02083"  
+           matDens = 1.5                        // Density, lb/ft3
+           matSpHt = 0.35                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.020833                   // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.00175                  // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-Synthetic Stucco"  
+           matDens = 58                         // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 0.2                        // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-Ins-R21-D1.5-SH0.2-C0.02183"  
+           matDens = 1.5                        // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 0.021825                   // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.003254                 // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-Ins-R9.1-D1.5-SH0.2-C0.03205"  
+           matDens = 1.5                        // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 0.032051                   // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.00418                  // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "m-SNEICConcrete"  
+           matDens = 144                        // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 1                          // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-SNEICEarth"  
+           matDens = 115                        // Density, lb/ft3
+           matSpHt = 0.2                        // Specific heat of material, Btu/lb-°F
+           matCond = 1                          // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-SNEICCarpet"  
+           matDens = 12.3                       // Density, lb/ft3
+           matSpHt = 0.34                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.02                       // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-Zone1DoorFront-dr"  
+           matThk = 0.041667                    // Thickness (feet), ft
+           matDens = 41                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.01004                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-LobbyDoorFront-dr"  
+           matThk = 0.041667                    // Thickness (feet), ft
+           matDens = 41                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.01004                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-Zone2DoorFront-dr"  
+           matThk = 0.041667                    // Thickness (feet), ft
+           matDens = 41                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.01004                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+        
+        MATERIAL   "m-AtticTruss"  
+           matDens = 35                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.08167                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.0012                   // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "IntMassMat-SoftWood"  
+           matDens = 35                         // Density, lb/ft3
+           matSpHt = 0.39                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.08167                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.0012                   // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        MATERIAL   "IntMassMat-Gypsum"  
+           matDens = 40                         // Density, lb/ft3
+           matSpHt = 0.27                       // Specific heat of material, Btu/lb-°F
+           matCond = 0.09167                    // Conductivity (always per foot of thickness), Btuh-ft/ft2-°F
+           matCondCT = 0.000122                 // Coefficient for temperature adjustment of matCond in the forward difference surface conduction model, F(-1)
+        
+        METER   "MtrElec"  
+        
+        ZONE   "Zone1-zn"  
+           znModel = "CZM"                      // Zone model (CNE, CSE, CZM, UZM)
+           znArea = 3660                        // Zone area, ft2
+           znVol = 29280                        // Zone volume, ft3
+           znEaveZ = 8.7                        // Height of top of the wall in this zone above the ground, ft
+           znCeilingHt = 8                      // Nominal zone ceiling height relative to zone floor (typically 8-10 ft), ft
+           znFloorZ = 0.7                       // Nominal zone floor height relative to arbitrary 0 level, ft
+           znCAir = 7320                        // Zone 'air' heat capacity: represents heat capacity of air, furniture, 'light' walls, and everything in zone except nonQUICK surfaces
+           znSC = select( $radDiff >1., 0.5, default 0.8 )    // Expression representing zone shade closure
+           znTH = select( $dsDay==1, 70, $dsDay==2, 60, ISSEASONCOOLING, 60, default 68)     // Expression representing heating setpoint, °F
+           znTC = select( $dsDay==1, 83, $dsDay==2, 75, default 78)    // Expression representing cooling setpoint, °F
+           znTD = select( $dsDay==1, 77, $dsDay==2, 99, ISSEASONCOOLING, 68, default 77 )    // Expression representing desired setpoint, °F
+           znHIRatio = 10                       // Zone hygric inertia ratio
+           infAC = 0                            // Zone infiltration air changes per hour, 1/hr
+           infELA = 0                           // Zone effective leakage area (ELA), in2
+           infShld = 4                          // Zone local shielding class, used in ELA model
+        
+        TERMINAL Terminal1
+           tuAh = AirHandler1
+        
+           tuTLH = 68
+           tuhcType = HW
+           tuQMxLH = 200000
+           tuhcCaptRat = 200000
+           tuhcHeatPlant = HeatPlant1
+        
+           tuTC = 78
+#       #if defined( NOAUSZ)
+0          tuVfMxC = 500
+0          tuVfMxH = 500
+0          tuVfMn = 0
+#       #else
+           AUTOSIZE tuVfMxC
+           tuVfMn = 0
+           // tuVfMxHC = DIFFERENT
+#       #endif
+           tuSRLeak = .1
+        
+        
+           GAIN   "Zone1-znLtg"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Lit"                  // Internal gain enduse
+              gnPower = 2.68089 * 3660 * select( $dsDay==1, 0., $ISWEHOL, IntLight_WEH, Default IntLight_WD) * Other_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone1-znPpl"  
+              gnPower = 17.4806 * 3660 * select( $dsDay==1, 0., default hourval(0.035,0.035,0.035,0.035,0.035,0.059,0.082,0.055,0.027,0.014,0.014,0.014,0.014,0.014,0.019,0.027,0.041,0.055,0.068,0.082,0.082,0.07,0.053,0.035)  * choose1($month, 1.19,1.11,1.02,0.93,0.84,0.8,0.82,0.88,0.98,1.07,1.16,1.21))    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.3
+              gnFrLat = 0.427
+        
+           GAIN   "Zone1-znTV"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 11692.4 * select( $dsDay==1, 0., $ISWEHOL, TV_WEH, Default TV_WD) * TV_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.4
+        
+           GAIN   "Zone1-znSTB"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 6173.38 * select( $dsDay==1, 0., $ISWEHOL, STB_WEH, Default STB_WD) * STB_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone1-znComp"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 6061.21 * select( $dsDay==1, 0., $ISWEHOL, Comp_WEH, Default Comp_WD) * Comp_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone1-znMEL"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 32469.2 * select( $dsDay==1, 0., $ISWEHOL, RMEL_WEH, Default RMEL_WD) * Other_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.3
+              gnFrLat = 0.03
+        
+           GAIN   "Zone1-znRfrg"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Refr"                 // Internal gain enduse
+              gnPower = (5.58356 * 3412 / 24) * ( select( $isWeHol, RefrConst_WEH, default RefrConst_WD ) + select( $isWeHol, RefrTemp_WEH, default RefrTemp_WD ) * @znRes["Zone1-zn"].prior.H.tAir)    // Expression representing internal gain power, Btuh
+              gnFrRad = 0
+        
+           GAIN   "Zone1-znCkE"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Cook"                 // Internal gain enduse
+              gnPower = 9439.56 * select( $dsDay==1, 0., $ISWEHOL, Cook_WEH, Default Cook_WD) * Cook_SM    // Expression representing internal gain power, Btuh
+              gnFrZn = 0.9
+              gnFrRad = 0
+              gnFrLat = 0.67
+        
+           SURFACE   "Zone1WallFront-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 198.075                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone1WallLeft-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 53.625                   // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone1WallBack-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 218.075                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone1WallRight-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 53.625                   // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone1WallFront-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 838.925                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone1WinFront-NoScrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone1WinFront-Scrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              DOOR   "Zone1DoorFront-Sim"  
+                 drArea = 80                    // Area, ft2
+                 drModel = "Forward_Difference"    // Modeling option
+                 drCon = "c-Zone1DoorFront-dr"    // Door construction
+        
+           SURFACE   "Zone1WallLeft-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 201.375                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone1WinLeft-NoScrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone1WinLeft-Scrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone1WallBack-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 818.925                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone1WinBack-NoScrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone1WinBack-Scrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone1WallRight-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 201.375                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone1WinRight-NoScrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone1WinRight-Scrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone1Slab-Prm"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsCarpet"      // Surface construction
+              sfArea = 486.4                    // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0551               // Surface ???
+              sfExCTaDbAvgYr = 0.0028           // Surface ???
+              sfExCTaDbAvg14 = 0.0852           // Surface ???
+              sfExRConGrnd = 5.267              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Zone1Slab-Int"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsCarpet"      // Surface construction
+              sfArea = 2441.6                   // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0446               // Surface ???
+              sfExCTaDbAvgYr = 0.0238           // Surface ???
+              sfExRConGrnd = 5.267              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Zone1Slab-Prm 37"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsExposed"     // Surface construction
+              sfArea = 121.6                    // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0737               // Surface ???
+              sfExCTaDbAvgYr = 0.0014           // Surface ???
+              sfExCTaDbAvg14 = 0.1692           // Surface ???
+              sfExRConGrnd = 3.187              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Zone1Slab-Int 38"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsExposed"     // Surface construction
+              sfArea = 610.4                    // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0521               // Surface ???
+              sfExCTaDbAvgYr = 0.0251           // Surface ???
+              sfExRConGrnd = 3.187              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Furniture-imass"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-FurnIMass"           // Surface construction
+              sfArea = 7320                     // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallFrm-imass"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallFrmIMass"        // Surface construction
+              sfArea = 862.5                    // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallCav-imass"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallCavIMass"        // Surface construction
+              sfArea = 2587.5                   // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+        ZONE   "Zone2-zn"  
+           znModel = "CZM"                      // Zone model (CNE, CSE, CZM, UZM)
+           znArea = 3660                        // Zone area, ft2
+           znVol = 29280                        // Zone volume, ft3
+           znEaveZ = 17.7                       // Height of top of the wall in this zone above the ground, ft
+           znCeilingHt = 8                      // Nominal zone ceiling height relative to zone floor (typically 8-10 ft), ft
+           znFloorZ = 9.7                       // Nominal zone floor height relative to arbitrary 0 level, ft
+           znCAir = 7320                        // Zone 'air' heat capacity: represents heat capacity of air, furniture, 'light' walls, and everything in zone except nonQUICK surfaces
+           znSC = select( $radDiff >1., 0.5, default 0.8 )    // Expression representing zone shade closure
+           znTH = select( $dsDay==1, 70, $dsDay==2, 60, ISSEASONCOOLING, 60, default 68)     // Expression representing heating setpoint, °F
+           znTC = select( $dsDay==1, 83, $dsDay==2, 75, default 78)    // Expression representing cooling setpoint, °F
+           znTD = select( $dsDay==1, 77, $dsDay==2, 99, ISSEASONCOOLING, 68, default 77 )    // Expression representing desired setpoint, °F
+           znHIRatio = 10                       // Zone hygric inertia ratio
+           infAC = 0                            // Zone infiltration air changes per hour, 1/hr
+           infELA = 0                           // Zone effective leakage area (ELA), in2
+           infShld = 4                          // Zone local shielding class, used in ELA model
+        
+        TERMINAL Terminal2 Like Terminal1
+        
+           GAIN   "Zone2-znLtg"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Lit"                  // Internal gain enduse
+              gnPower = 2.68089 * 3660 * select( $dsDay==1, 0., $ISWEHOL, IntLight_WEH, Default IntLight_WD) * Other_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone2-znPpl"  
+              gnPower = 17.4806 * 3660 * select( $dsDay==1, 0., default hourval(0.035,0.035,0.035,0.035,0.035,0.059,0.082,0.055,0.027,0.014,0.014,0.014,0.014,0.014,0.019,0.027,0.041,0.055,0.068,0.082,0.082,0.07,0.053,0.035)  * choose1($month, 1.19,1.11,1.02,0.93,0.84,0.8,0.82,0.88,0.98,1.07,1.16,1.21))    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.3
+              gnFrLat = 0.427
+        
+           GAIN   "Zone2-znTV"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 11692.4 * select( $dsDay==1, 0., $ISWEHOL, TV_WEH, Default TV_WD) * TV_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.4
+        
+           GAIN   "Zone2-znSTB"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 6173.38 * select( $dsDay==1, 0., $ISWEHOL, STB_WEH, Default STB_WD) * STB_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone2-znComp"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 6061.21 * select( $dsDay==1, 0., $ISWEHOL, Comp_WEH, Default Comp_WD) * Comp_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Zone2-znMEL"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 32469.2 * select( $dsDay==1, 0., $ISWEHOL, RMEL_WEH, Default RMEL_WD) * Other_SM    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.3
+              gnFrLat = 0.03
+        
+           GAIN   "Zone2-znRfrg"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Refr"                 // Internal gain enduse
+              gnPower = (5.58356 * 3412 / 24) * ( select( $isWeHol, RefrConst_WEH, default RefrConst_WD ) + select( $isWeHol, RefrTemp_WEH, default RefrTemp_WD ) * @znRes["Zone2-zn"].prior.H.tAir)    // Expression representing internal gain power, Btuh
+              gnFrRad = 0
+        
+           GAIN   "Zone2-znCkE"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Cook"                 // Internal gain enduse
+              gnPower = 9439.56 * select( $dsDay==1, 0., $ISWEHOL, Cook_WEH, Default Cook_WD) * Cook_SM    // Expression representing internal gain power, Btuh
+              gnFrZn = 0.9
+              gnFrRad = 0
+              gnFrLat = 0.67
+        
+        
+           SURFACE   "Zone2ToAtticCeiling-Frm"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-T24-2013 Ceiling 2x4 24oc R38"    // Surface construction
+              sfArea = 229.839654               // Wall area, ft2
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Attic-atc"             // Zone that lies on the other side of this surface
+        
+           SURFACE   "Zone2ToAtticCeiling-Cav"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-T24-2013 Ceiling 2x4 24oc R38"    // Surface construction
+              sfArea = 3053.583976              // Wall area, ft2
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Attic-atc"             // Zone that lies on the other side of this surface
+        
+           SURFACE   "Zone2ToAtticCeiling-WAFrm"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Zone2ToAtticCeiling-AtcEdgWA"    // Surface construction
+              sfArea = 8.99201                  // Wall area, ft2
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2ToAtticCeiling-WACav"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Zone2ToAtticCeiling-AtcEdgWA"    // Surface construction
+              sfArea = 119.46527                // Wall area, ft2
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2ToAtticCeiling-WBFrm"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Zone2ToAtticCeiling-AtcEdgWB"    // Surface construction
+              sfArea = 17.368336                // Wall area, ft2
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2ToAtticCeiling-WBCav"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Zone2ToAtticCeiling-AtcEdgWB"    // Surface construction
+              sfArea = 230.750754               // Wall area, ft2
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2WallFront-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 198.075                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2WallLeft-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 53.625                   // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2WallBack-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 218.075                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2WallRight-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 53.625                   // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Zone2WallFront-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 838.925                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone2WinFront-NoScrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone2WinFront-Scrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              DOOR   "Zone2DoorFront-Sim"  
+                 drArea = 80                    // Area, ft2
+                 drModel = "Forward_Difference"    // Modeling option
+                 drCon = "c-Zone2DoorFront-dr"    // Door construction
+        
+           SURFACE   "Zone2WallLeft-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 201.375                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone2WinLeft-NoScrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone2WinLeft-Scrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone2WallBack-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 818.925                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone2WinBack-NoScrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone2WinBack-Scrn"  
+                 wnArea = 82.35                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone2WallRight-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 201.375                  // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "Zone2WinRight-NoScrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "Zone2WinRight-Scrn"  
+                 wnArea = 20.25                 // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+           SURFACE   "Zone2ToZone1InteriorFloor-Frm"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "fc-Interior Floor"       // Surface construction
+              sfArea = 366                      // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Zone2ToLobbyInteriorFloor-Frm"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "fc-Interior Floor"       // Surface construction
+              sfArea = 98                       // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Zone2ToZone1InteriorFloor-Cav"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "cc-Interior Floor"       // Surface construction
+              sfArea = 3294                     // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Zone2ToLobbyInteriorFloor-Cav"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "cc-Interior Floor"       // Surface construction
+              sfArea = 882                      // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Furniture-imass 55"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-FurnIMass"           // Surface construction
+              sfArea = 7320                     // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone2-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallFrm-imass 59"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallFrmIMass"        // Surface construction
+              sfArea = 915                      // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone2-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallCav-imass 60"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallCavIMass"        // Surface construction
+              sfArea = 2745                     // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone2-zn"              // Zone that lies on the other side of this surface
+        
+        
+        
+        ZONE   "Attic-atc"  
+           znModel = "UZX"                      // Zone model (CNE, CSE, CZM, UZM)
+           znArea = 3283.42363                  // Zone area, ft2
+           znVol = 13794.468443                 // Zone volume, ft3
+           znEaveZ = 17.7                       // Height of top of the wall in this zone above the ground, ft
+           znCAir = 0.01                        // Zone 'air' heat capacity: represents heat capacity of air, furniture, 'light' walls, and everything in zone except nonQUICK surfaces
+           znHIRatio = 10                       // Zone hygric inertia ratio
+           infAC = 0                            // Zone infiltration air changes per hour, 1/hr
+           infELA = 0                           // Zone effective leakage area (ELA), in2
+           infShld = 4                          // Zone local shielding class, used in ELA model
+        
+           SURFACE   "Attic-atc-rfNF"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Attic Roof Cons"      // Surface construction
+              sfArea = 62.24824                 // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfNC"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Attic Roof Cons"      // Surface construction
+              sfArea = 827.012327               // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.05                  // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfEF"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Attic Roof Cons"      // Surface construction
+              sfArea = 62.24824                 // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfEC"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Attic Roof Cons"      // Surface construction
+              sfArea = 827.012327               // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 90                        // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.05                  // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfSF"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Attic Roof Cons"      // Surface construction
+              sfArea = 62.24824                 // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfSC"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Attic Roof Cons"      // Surface construction
+              sfArea = 827.012327               // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 180                       // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.05                  // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfWF"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "fc-Attic Roof Cons"      // Surface construction
+              sfArea = 62.24824                 // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.9                   // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfWC"  
+              sfType = "Ceiling"                // Type of opaque surface
+              sfCon = "cc-Attic Roof Cons"      // Surface construction
+              sfArea = 827.012327               // Wall area, ft2
+              sfTilt = 22.619865                // Surface tilt, deg
+              sfAzm = 270                       // Surface azimuth, deg
+              sfExAbs = 0.8                     // Surface exterior solar absorptivity
+              sfExEpsLW = 0.85                  // Surface exterior long wave (thermal) emittance
+              sfInEpsLW = 0.05                  // Surface interior long wave (thermal) emittance
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "Attic-atc-rfT1"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-AtticTruss"          // Surface construction
+              sfArea = 2188.949087              // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Adiabatic"             // Exterior condition description
+        
+           SURFACE   "Attic-atc-rfT2"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-AtticTruss"          // Surface construction
+              sfArea = 2188.949087              // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Adiabatic"             // Exterior condition description
+        
+           SURFACE   "Attic-atc-rfT3"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-AtticTruss"          // Surface construction
+              sfArea = 2188.949087              // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Adiabatic"             // Exterior condition description
+        
+        
+        ZONE   "Lobby-zn"  
+           znModel = "CZM"                      // Zone model (CNE, CSE, CZM, UZM)
+           znArea = 980                         // Zone area, ft2
+           znVol = 8820                         // Zone volume, ft3
+           znEaveZ = 9.67                       // Height of top of the wall in this zone above the ground, ft
+           znCeilingHt = 9                      // Nominal zone ceiling height relative to zone floor (typically 8-10 ft), ft
+           znFloorZ = 0.67                      // Nominal zone floor height relative to arbitrary 0 level, ft
+           znCAir = 1960                        // Zone 'air' heat capacity: represents heat capacity of air, furniture, 'light' walls, and everything in zone except nonQUICK surfaces
+           znSC = select( $radDiff >1., 0.5, default 0.8 )    // Expression representing zone shade closure
+           znHIRatio = 10                       // Zone hygric inertia ratio
+           infAC = 0                            // Zone infiltration air changes per hour, 1/hr
+           infELA = 0                           // Zone effective leakage area (ELA), in2
+           infShld = 4                          // Zone local shielding class, used in ELA model
+        
+           GAIN   "Lobby-znLtg"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Lit"                  // Internal gain enduse
+              gnPower = 0.7 * 980 * 3.412 * select( $DOWH==1, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), $DOWH==8, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), $DOWH==7, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), default hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3) )    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+        
+           GAIN   "Lobby-znPpl"  
+              gnPower = 32.6683 * 500 * select( $DOWH==1, hourval(0.9,0.9,0.9,0.9,0.9,0.9,0.7,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.5,0.5,0.5,0.7,0.7,0.8,0.9,0.9), $DOWH==8, hourval(0.9,0.9,0.9,0.9,0.9,0.9,0.7,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.5,0.5,0.5,0.7,0.7,0.8,0.9,0.9), $DOWH==7, hourval(0.9,0.9,0.9,0.9,0.9,0.9,0.7,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.5,0.5,0.5,0.7,0.7,0.8,0.9,0.9), default hourval(0.9,0.9,0.9,0.9,0.9,0.9,0.7,0.4,0.4,0.2,0.2,0.2,0.2,0.2,0.2,0.3,0.5,0.5,0.5,0.7,0.7,0.8,0.9,0.9) )    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.262
+              gnFrLat = 0.5
+        
+           GAIN   "Lobby-znMEL"  
+              gnMeter = "MtrElec"               // Meter that tracks internal gain
+              gnEndUse = "Rcp"                  // Internal gain enduse
+              gnPower = 0.5 * 980 * 3.412 * select( $DOWH==1, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), $DOWH==8, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), $DOWH==7, hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3), default hourval(0.1,0.1,0.1,0.1,0.1,0.3,0.45,0.45,0.45,0.45,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.6,0.8,0.9,0.8,0.6,0.3) )    // Expression representing internal gain power, Btuh
+              gnFrRad = 0.2
+              gnFrLat = 0
+        
+           SURFACE   "Lobby-Zone1 IntWall-Left-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-IntWall Cons"         // Surface construction
+              sfArea = 70                       // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Lobby-Zone1 IntWall-Back-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-IntWall Cons"         // Surface construction
+              sfArea = 70                       // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Lobby-Zone1 IntWall-Right-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-IntWall Cons"         // Surface construction
+              sfArea = 70                       // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Lobby-Zone1 IntWall-Left-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-IntWall Cons"         // Surface construction
+              sfArea = 210                      // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Lobby-Zone1 IntWall-Back-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-IntWall Cons"         // Surface construction
+              sfArea = 210                      // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "Lobby-Zone1 IntWall-Right-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-IntWall Cons"         // Surface construction
+              sfArea = 210                      // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Zone1-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "LobbyWallFront-Frm"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "fc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 40                       // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+           SURFACE   "LobbyWallFront-Cav"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "cc-T24-2019 ExtWall 2x6 16oc R21 R4"    // Surface construction
+              sfArea = 260                      // Wall area, ft2
+              sfTilt = 90                       // Surface tilt, deg
+              sfAzm = 0                         // Surface azimuth, deg
+              sfExAbs = 0.5                     // Surface exterior solar absorptivity
+              sfModel = "Forward_Difference"    // Modeling option
+        
+              WINDOW   "LobbyWinFront-NoScrn"  
+                 wnArea = 30                    // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "None"               // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              WINDOW   "LobbyWinFront-Scrn"  
+                 wnArea = 30                    // Area, ft2
+                 wnHeight = 5                   // Height, ft
+                 wnWidth = 3                    // Width, ft
+                 wnMult = 1                     // Multiplier
+                 wnModel = "ASHWAT"             // Window model
+                 wnFMult = 0.85                 // F? multiplier
+                 wnNGlz = 2                     // Number of glazing layers
+                 wnUnfrc = 0.3                  // NFRC U-factor, Btuh/ft2-°F
+                 wnSHGC = 0.23                  // NFRC solar heat gain coefficient
+                 wnDirtLoss = 0.1               // Dirt loss factor
+                 wnExShd = "Inscrn"             // Exterior shade type
+                 wnInShd = "DrapeMed"           // Interior shade type
+        
+              DOOR   "LobbyDoorFront-Sim"  
+                 drArea = 80                    // Area, ft2
+                 drModel = "Forward_Difference"    // Modeling option
+                 drCon = "c-LobbyDoorFront-dr"    // Door construction
+        
+           SURFACE   "Lobby SlabFlr-Prm"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsCarpet"      // Surface construction
+              sfArea = 144                      // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0551               // Surface ???
+              sfExCTaDbAvgYr = 0.0028           // Surface ???
+              sfExCTaDbAvg14 = 0.0852           // Surface ???
+              sfExRConGrnd = 5.267              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Lobby SlabFlr-Int"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsCarpet"      // Surface construction
+              sfArea = 640                      // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0446               // Surface ???
+              sfExCTaDbAvgYr = 0.0238           // Surface ???
+              sfExRConGrnd = 5.267              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Lobby SlabFlr-Prm 41"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsExposed"     // Surface construction
+              sfArea = 36                       // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0737               // Surface ???
+              sfExCTaDbAvgYr = 0.0014           // Surface ???
+              sfExCTaDbAvg14 = 0.1692           // Surface ???
+              sfExRConGrnd = 3.187              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Lobby SlabFlr-Int 42"  
+              sfType = "Floor"                  // Type of opaque surface
+              sfCon = "scn-SlabConsExposed"     // Surface construction
+              sfArea = 160                      // Wall area, ft2
+              sfTilt = 180                      // Surface tilt, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "Ground"                // Exterior condition description
+              sfExCTGrnd = 0.0521               // Surface ???
+              sfExCTaDbAvgYr = 0.0251           // Surface ???
+              sfExRConGrnd = 3.187              // Surface ???
+              sfInHcModel = "Unified"           // Surface ???
+        
+           SURFACE   "Furniture-imass 56"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-FurnIMass"           // Surface construction
+              sfArea = 1960                     // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallFrm-imass 61"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallFrmIMass"        // Surface construction
+              sfArea = 192.5                    // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
+        
+           SURFACE   "WallCav-imass 62"  
+              sfType = "Wall"                   // Type of opaque surface
+              sfCon = "con-WallCavIMass"        // Surface construction
+              sfArea = 577.5                    // Wall area, ft2
+              sfAzm = 0                         // Surface azimuth, deg
+              sfModel = "Forward_Difference"    // Modeling option
+              sfExCnd = "AdjZn"                 // Exterior condition description
+              sfAdjZn = "Lobby-zn"              // Zone that lies on the other side of this surface
+        
+           TERMINAL   "Lobby-tu" like Terminal1
+        
+        AIRHANDLER   "AirHandler1"  
+           ahSched = ON                         // Air handler schedule; OFF or ON, hourly schedulable by expression
+#       #if defined( NOAUSZ)
+0           sfanVfDs=1000
+0           rfanVfDs=1000
+0           ahhcCapTRat=100000
+#       #else
+           AUTOSIZE sfanVfDs
+           AUTOSIZE rfanVfDs
+#       #endif
+           ahTsSp = WZ                         // Supply temperature setpoint numeric value OR* choice of control method
+           ahfanCycles = NO                     // Whether AH fan cycles with the zone thermostat
+           ahTsMn = 58                          // Minimum supply temperature, °F
+           ahTsMx = 150                         // Maximum supply temperature, °F
+           sfanType = "DrawThru"                // Supply fan type/position
+           sfanVfMxF = 1                        // Supply fan overrun factor: maximum factor by which fan will exceed rated flow (default 1.3), mult
+           sfanMtr = "MtrElec"                  // Name of METER to accumulate energy use by this supply fan
+           rfanType = "Return"                  // Return fan type/position
+           rfanVfMxF = 1                        // Return fan overrun factor: maximum factor by which fan will exceed rated flow (default 1.3), mult
+           rfanMtr = "MtrElec"                  // Name of METER to accumulate energy use by this return fan
+        
+           ahhcType=NONE
+        
+#       #if 0
+0          ahCtu = "Lobby-tu"
+0       
+0          ahhcType = "HW"                      // Heating coil type
+0          ahhcHeatPlant = Heatplant1
+#       #endif
+        
+           ahccType = "CHW"                      // Cooling coil type
+           ahccCoolPlant = Coolplant1
+           ahccGpmDs = 10
+           ahccVfR = 500
+           // ahccCapsRat = 200000
+        
+           oaMnCtrl = "Volume"                  // Minimum outside air flow control method
+           oaVfDsMn = 0                       // Design minimum outside air flow, cfm
+           ahSOLeak = 0                         // Supply duct leakage to outdoors, expressed as a fraction of supply fan design flow, frac
+           ahROLeak = 0                         // Return duct leakage FROM outdoors, expressed as a fraction of supply fan design flow, frac
+           ahSOLoss = 0                         // Supply duct loss/gain to the outdoors, frac
+           ahROLoss = 0                         // Return duct loss/gain to the outdoors, frac
+        
+        HEATPLANT HeatPlant1 hpStage1=Boiler1
+        BOILER Boiler1 blrCap=500000 blrEffR=0.9 blrMtr = MtrElec
+        
+        COOLPLANT CoolPlant1 cpTsSp=55 cpStage1=Chiller1 cpTowerPlant = Towerplant1
+        CHILLER Chiller1 chCapDs=500000 chMtr=MtrElec
+        
+        TOWERPLANT Towerplant1 tpMtr=mtrElec
+        
+        
+        
+        DELETE Report "eb"
+        REPORT rpType=MTR rpMeter = MtrElec rpFreq=Month
+        
+        REPORT TUX0 rpType = TUSIZE rpTU = "Lobby-tu"
+        REPORT TUL0 rpType = TULOAD rpTU = "Lobby-tu"
+        
+        REPORT TUX1 rpType = TUSIZE rpTU = "Terminal1"
+        REPORT TUL1 rpType = TULOAD rpTU = "Terminal1"
+        
+        REPORT AHX rpType = AHSIZE rpAH = Airhandler1
+        REPORT AHL rpType = AHLOAD rpAH = Airhandler1
+        
+#       #define ZNCOLS( zn, X, Scale) \
+#           Reportcol colVal=$hour  colHead="Hr" colWid=2 colDec=0  \
+#           Reportcol colVal=$tDbO colHead="Tout" colWid=4 colDec=1    \
+#           Reportcol colVal=$tWbO colHead="WBo" colWid=4 colDec=1  \
+#           Reportcol colVal=$wO colHead="Wo" colWid=5 colDec=4  \
+#           Reportcol colVal=@znRes[zn].X.tAir colHead="Tin" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.tRad colHead="Trad" colWid=4 colDec=2 \
+#           Reportcol colVal=@zone[zn].wz colHead="Win" colWid=5 colDec=4 \
+#           Reportcol colVal=@zone[zn].relHum*100 colHead="RHin" colWid=3 colDec=0 \
+#           Reportcol colVal=@zone[zn].twb  colHead="WBin" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.qSlr*Scale colHead="Slr" colDec=2 colWid=6 \
+#           Reportcol colVal=@znRes[zn].X.qCond*Scale colHead="Cond" colDec=2 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.qMass*Scale colHead="Surf" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qsIg)*Scale colHead="ItgS" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qlIg)*Scale colHead="ItgL" colDec=2 colWid=5 \
+#           Reportcol colVal=(@znRes[zn].X.qlAir)*Scale colHead="AirL" colDec=2 colWid=5  \
+#           Reportcol colVal=@znRes[zn].X.qsIz*Scale colHead="sInfVnt" colDec=2 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.ivAirX colHead="ACH" colWid=4 colDec=2 \
+#           Reportcol colVal=@znRes[zn].X.qsMech*Scale colHead="Htgs" colDec=1 colWid=5 \
+#           Reportcol colVal=@znRes[zn].X.qlMech*Scale colHead="Htgl"  colDec=1 colWid=5   \
+#           Reportcol colVal=@znRes[zn].X.qhMech*Scale colHead="Htgt"  colDec=1 colWid=5
+        
+        
+        REPORT AHM rpType = AH rpAH = Airhandler1 rpFreq=Month
+        
+        REPORT AHH rpType = AH rpAH = Airhandler1 rpFreq=Hour rpDayBeg=jul 1
+        
+        
+        REPORT Z1H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 1"
+        ZNCOLS( "Zone1-zn", H, .001)
+        
+        REPORT Z2H rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Zone 2"
+        ZNCOLS( "Zone2-zn", H, .001)
+        
+        REPORT ZLH rpType=UDT rpFreq=Hour rpDayBeg=Jul 1 rpTitle="Lobby-zn"
+        ZNCOLS( "Lobby-zn", H,.001)
+        
+        
+         RUN
+         $EOF
+
+
+
+! CSE 1.0.1+airhandler-test-and-fix.cdb8b164.5.dirty for Windows 64-bit (MSVC) run(s) done: Wed 09-Dec-26   2:22:46 pm
+
+! Executable:   d:\cse\builds\cse-msvc-64.exe
+!               09-Dec-26   2:21 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
+! Command line: -x!  -b -t1 airhandler
+! Input file:   D:\cse\test\airhandler.cse
+! Report file:  D:\cse\test\airhandler.rep
+
+! Timing info --
+
+!                Input:  Time = 0.04     Calls = 2         T/C = 0.0205
+!           AutoSizing:  Time = 0.60     Calls = 1         T/C = 0.6010
+!           Simulation:  Time = 3.97     Calls = 1         T/C = 3.9670
+!              Reports:  Time = 0.00     Calls = 1         T/C = 0.0040
+!                Total:  Time = 4.61     Calls = 1         T/C = 4.6130

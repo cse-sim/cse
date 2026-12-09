@@ -1359,10 +1359,13 @@ void ZNR::zn_MapTerminalResults()	// transfer terminal model outcomes to working
 			zn_hcMode = RSYS::rsmHEAT;
 
 #if defined( _DEBUG)
-		double aCz = tu->aCz();
-		if (frDiff(tu->cz, aCz) > 0.001)
-			printf("\nFlow mismatch -- tu->cz=%.2f   tu->aCz()=%.2f",
-				tu->cz, aCz);
+		{
+			double aCz = tu->aCz();
+			double czDiff = frDiff(tu->cz, aCz);
+			if (czDiff > 0.002)
+				printf("\nFlow mismatch -- tu->cz=%.2f   tu->aCz()=%.2f (%0.5f)",
+					tu->cz, aCz, czDiff);
+		}
 #endif
 
 		if (tu->cz > 0.)

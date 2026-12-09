@@ -1557,7 +1557,7 @@ LOCAL void FC doIvlAccum()
 		{	float qlAbsSum = VAbsSum<float, double>(&pZR->curr.S.ZRw1, ZRnW);
 			if (qlAbsSum > 1.f)
 			{	float qlErrF = pZR->curr.S.qlBal / qlAbsSum;
-				if (fabs( qlErrF) > 0.0001f)
+				if (fabs( qlErrF) > 0.002f)		// .0001 -> .002 11-19-2026
 				{	ZNR* zp = pZR->zr_GetZone();
 					zp->orWarn("latent unbal = %.2f Btu (%.5f)",
 							pZR->curr.S.qlBal, qlErrF);

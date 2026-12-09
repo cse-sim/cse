@@ -389,7 +389,7 @@ static WSTABLE /* { SI key, value; } */ table[] =
 	// limit return value to (float)-able range so no subsequent FPE overflow:
 	// most math fcn calls in products cast result to float.
 
-	if (x->retval > FHuge)		// FHuge = 1.E38, cons.cpp
+	if (x->retval > FHuge)		// FHuge = 1.E38
 		x->retval = FHuge;
 	else if (x->retval < -FHuge )
 		x->retval = -FHuge;

@@ -6658,7 +6658,7 @@ RECORD TU "terminal" *RAT		// TERMINAL
     *declare "RC tu_p2EndTest();"
     *declare "RC tu_endAutosize();"
     *declare "void tu_auszFinal();"
-    *declare "BOO resizeIf( DBL &cv, BOO isCooling, DBL cvLim, BOO decrOnly);"
+    *declare "BOO resizeIf( DBL &cv, BOO isCooling, DBL cvLim, BOO decrOnly, DBL tSupCv=0.);"
     *declare "RC tu_BegHour();"
     *declare "RC tu_BegSubhr();"
     *declare "RC tu_EndSubhr();"
