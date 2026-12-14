@@ -2876,13 +2876,12 @@ void RSYS::rs_AuszFinal()		// called at end of successful autosize (after all xx
 	{	if (rs_isAuszC)
 		{	if (IsAusz( RSYS_CAP47))
 			{	// both autosized
-				ASHPConsistentCaps( rs_cap95, rs_cap47, IsSet(RSYS_CAPRAT9547), rs_capRat9547);
+				//   rs_capH is authoritative heating cap at this point
+				//   rs_cap47 set below
+				ASHPConsistentCaps( rs_cap95, rs_capH, IsSet(RSYS_CAPRAT9547), rs_capRat9547);
 			}
 			// else leave rs_cap95 autosized, rs_cap47 as input
 		}
-		rs_SetupASHP();		// default other params as needed
-		rsi->rs_cap47 = rs_cap47;	// copy back to input record  WHY?
-
 	}
 	else if (rs_IsWSHP())
 	{	if (rs_isAuszC)
@@ -2893,20 +2892,27 @@ void RSYS::rs_AuszFinal()		// called at end of successful autosize (after all xx
 			}
 			// else leave rs_cap95 autosized, rs_capH as input
 		}
-
-		rs_SetupWSHP();		// default other params as needed
-
 	}
 
 	// all capacities now known
 	if (rs_isAuszC)
 	{	float coolOver = 1.f;			// no coiling oversize (rs_fxCapC included in process)
-		rs_auszC.az_final( this, rsi, coolOver);
+		rs_auszC.az_final( this, rsi, coolOver, 1.f);
 	}
 	if (rs_isAuszH)
 	{	float heatOver = 1.f;			// ditto heating
-		rs_auszH.az_final( this, rsi, heatOver);
+		rs_auszH.az_final( this, rsi, heatOver, 1.f);
+		if (IsAusz(RSYS_CAP47))
+			// autosize is linked to rs_capH.  az_final() may adjust rs_capH
+			//   copy to rs_cap47 and rsi input record (az_final copies only rs_capH)
+			rs_cap47 = rsi->rs_cap47 = rs_capH;
 	}
+
+	// derive dependent values (do last after all possible autosize etc. adjustments)
+	if (rs_IsASHP())
+		rs_SetupASHP();
+	else if (rs_IsWSHP())
+		rs_SetupWSHP();
 
 #if 0
 x NO -- leave to allow reporting of load at design temp
@@ -5465,7 +5471,7 @@ RC RSYS::rs_SizeHtASHP(			// size ASHP
 	{	rc = oer( "cap47 for design load fail (return code = %d)", ret);
 		cap47 = cap47Est;
 	}
-	rs_cap47 = cap47;		// redundant?
+	rs_cap47 = cap47;	// redundant?
 
 	rs_DefaultCapNomsIf();	// update nominal capacities (no calc effect)
 
