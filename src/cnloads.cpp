@@ -2862,6 +2862,7 @@ void RSYS::rs_AuszFinal()		// called at end of successful autosize (after all xx
 		if (IsAusz(RSYS_CAPAUXH))
 		{	// ASHP aux heat autosize cap = full load w/ user oversize
 			rs_capAuxH = capHBase * rs_fxCapAuxHTarg;
+			roundNearest(rs_capAuxH, 1.f);
 		}
 	}
 
@@ -2870,7 +2871,7 @@ void RSYS::rs_AuszFinal()		// called at end of successful autosize (after all xx
 	//  WHY: HP autosize process modifies
 	if (!IsAusz(RSYS_CAPAUXH))
 		rs_capAuxH = rs_capAuxHInp;		// value as input
-	rsi->rs_capAuxH = rs_capAuxH;	// copy back to input record
+	rsi->rs_capAuxH = rs_capAuxH;	// copy back to input record (autosize or not)
 
 	if (rs_IsASHP())
 	{	if (rs_isAuszC)
