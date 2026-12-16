@@ -73,7 +73,7 @@ HVAC Cooling Info
 
  Sys # System                    Cap95   SEER  EER95 SEERnfX EERnfX  CdC fChgC vfPerTon  SFP CR  fanRtdC  SFP CO fanElecC
  ----- ------------------------ ------ ------ ------ ------- ------ ---- ----- -------- ------- -------- ------- --------
-     1 rsys-Zone1 HVACSys        20712  14.00  11.70   16.55  13.65    0  0.96      350   0.366   863.02   0.450   927.59
+     1 rsys-Zone1 HVACSys        20712  14.00  11.70   16.55  13.65    0  0.96      350   0.366   863.00   0.450   927.57
 
 
 
@@ -81,7 +81,7 @@ HVAC Heating Info
 
  Sys # System                     CapH  SFP HR  fanRtdH  SFP HO  fanOprH  Cap47  Cap35  Cap17  Cap05   HSPF  COP47  COP35  COP17  COP05 COPm47 COPm35 COPm17 COPm05  CdH fChgH   AuxH   AFUE
  ----- ------------------------ ------ ------- -------- ------- -------- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ---- ----- ------ ------
-     1 rsys-Zone1 HVACSys        20478   0.366   853.26   0.450   958.76  20478  15627  12692   9578   8.20   3.55   2.80   2.30   1.77   3.55   2.80   2.30   1.77 .163  1.00  31153      0
+     1 rsys-Zone1 HVACSys        20478   0.366   853.24   0.450   958.75  20478  15627  12692   9578   8.20   3.55   2.80   2.30   1.77   3.55   2.80   2.30   1.77 .163  1.00  31153      0
 
 
 
@@ -148,7 +148,7 @@ Yr  60.6 53.4 71.6 59.2 .99 60.6 53.4   0 60.6 53.5 73.9 58.5  8760 1.0   490 62
 
 ! Log for Run 001: MF8 Restructure Prototype  /  Proposed  /  MF8Unit_2Story_E
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC)
 
 
 
@@ -2359,18 +2359,18 @@ Input for Run 001:
 
 
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC) run(s) done: Thu 23-Jul-26  11:51:55 am
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC) run(s) done: Mon 14-Dec-26   1:54:56 pm
 
 ! Executable:   d:\cse\builds\cse-msvc-64.exe
-!               23-Jul-26  11:02 am   (VS 14.29    5264384 bytes)  (HPWH 1.26.0+HEAD.11240a73.553)
+!               14-Dec-26   1:48 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
 ! Command line: -x!  -t1 MF8X
 ! Input file:   D:\cse\test\MF8X.cse
-! Report file:  D:\CSE\TEST\MF8X.REP
+! Report file:  D:\cse\test\MF8X.rep
 
 ! Timing info --
 
-!                Input:  Time = 0.07     Calls = 2         T/C = 0.0330
-!           AutoSizing:  Time = 0.29     Calls = 1         T/C = 0.2890
-!           Simulation:  Time = 3.56     Calls = 1         T/C = 3.5620
+!                Input:  Time = 0.03     Calls = 2         T/C = 0.0170
+!           AutoSizing:  Time = 0.29     Calls = 1         T/C = 0.2860
+!           Simulation:  Time = 3.56     Calls = 1         T/C = 3.5590
 !              Reports:  Time = 0.00     Calls = 1         T/C = 0.0040
-!                Total:  Time = 3.92     Calls = 1         T/C = 3.9240
+!                Total:  Time = 3.89     Calls = 1         T/C = 3.8850
