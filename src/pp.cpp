@@ -283,6 +283,7 @@ LOCAL RC   FC ppC( char *p, USI n, USI *nRet);
 LOCAL RC   FC ppM( void);
 LOCAL RC   FC ppmId( SI *pMFlag);
 LOCAL RC   FC macArgs( DEFINE *theDef, char *** pArgV);
+LOCAL void FC macArgsFillMissing( DEFINE* theDef, char** argV);
 LOCAL RC   FC macArg( DEFINE *theDef, char *arg, SI *pC);
 LOCAL void FC macArgUnc( SI c);
 LOCAL RC   FC macArgC( SI *pC);
@@ -1103,7 +1104,8 @@ LOCAL RC FC ppmId( SI *pRescan)
 					char* thisArgV = is->argV[i];		// ith argument in reference
 					CSE_E( macOpen( 				/* set up expansion (below) */
 						theDef1->argId[i],		/* argument name. used? */
-						thisArgV ? thisArgV : "",	/* argument value... if none, use "" (too few args insurance) */
+						thisArgV ? thisArgV : "",	/* argument value. macArgs supplies heap "" for missing args;
+													   literal "" here is insurance only (dmfree would complain) */
 						NULL, NULL,			/* no DEFINE, no argV for arg */
 						tyMacro) )			// or different type >>>???
 					dmIncRef( DMPP( thisArgV));	// after success, inc value's ref count: insurance 11-95. ppClI decRef's (dmfrees).
@@ -1214,7 +1216,8 @@ LOCAL RC FC macArgs(
 	{
 		ppErr( MH_P0009, theDef->id);		// "'(' expected after macro name '%s'"
 		macArgUnc(c);					// unget char c
-		return RCOK;		// let compilation continue with null args
+		macArgsFillMissing( theDef, *pArgV);	// supply "" for all args
+		return RCOK;		// let compilation continue with empty args
 	}
 
 // scan and count comma-separated arguments until ')'
@@ -1241,12 +1244,25 @@ LOCAL RC FC macArgs(
 	if (i > theDef->nA)
 		ppErr( MH_P0012, theDef->id); 	// "Too many arguments to macro '%s'"
 	else if (i < theDef->nA)
-		ppErr( MH_P0013, theDef->id);  	// "Too few arguments to macro '%s'"
-	// note macro reference code substitutes "" for missing arg (null argV)
+	{	ppErr( MH_P0013, theDef->id);  	// "Too few arguments to macro '%s'"
+		macArgsFillMissing( theDef, *pArgV);	// supply "" for missing args
+	}
 
 	return RCOK;		// good return
 	// additional returns above (including in 'CSE_E' macros)
 }							// macArgs
+//==========================================================================
+LOCAL void FC macArgsFillMissing(		// supply empty values for missing macro args
+	DEFINE* theDef,
+	char** argV)		// arg value pointers array, theDef->nA+1 entries
+// Missing args must be heap blocks (not ""): macro arg expansion
+//   dmIncRef's the value and ppClI dmfree's it.  Leaves argV[ nA] NULL.
+{
+	for (int i = 0; i < theDef->nA; i++)
+	{	if (!argV[i])
+			argV[i] = strsave( "");
+	}
+}		// macArgsFillMissing
 //==========================================================================
 LOCAL RC FC macArg( DEFINE *theDef, char *arg, SI *pC)
 
