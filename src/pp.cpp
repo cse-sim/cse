@@ -289,7 +289,7 @@ LOCAL RC   FC ppC( char *p, USI n, USI *nRet);
 LOCAL RC   FC ppM( void);
 LOCAL RC   FC ppmId( SI *pMFlag);
 LOCAL RC   FC macArgs( DEFINE *theDef, char *** pArgV);
-LOCAL void FC macArgsFillMissing( DEFINE* theDef, char** argV);
+LOCAL void FC macArgsFillMissing( const DEFINE* theDef, char** argV);
 LOCAL void macSubst( const char* body, SI nA, char* const argId[], char* const argV[], std::string& out);
 LOCAL RC   FC macArg( DEFINE *theDef, char *arg, SI *pC);
 LOCAL void FC macArgUnc( SI c);
@@ -1292,7 +1292,7 @@ LOCAL RC FC macArgs(
 }							// macArgs
 //==========================================================================
 LOCAL void FC macArgsFillMissing(		// supply empty values for missing macro args
-	DEFINE* theDef,
+	const DEFINE* theDef,
 	char** argV)		// arg value pointers array, theDef->nA+1 entries
 // Missing args must be heap blocks (not ""): macro arg expansion
 //   dmIncRef's the value and ppClI dmfree's it.  Leaves argV[ nA] NULL.

@@ -1,0 +1,31 @@
+// pp_ops.cse: test of preprocessor # (stringize) and ## (token paste) operators
+//   results appear in report headers, column heads, and column values
+
+#define STR( x) #x
+#define XSTR( x) STR( x)			// expands x, then quotes it
+#define CAT( a, b) a##b
+#define CAT3( a, b, c) a ## b ## c
+#define VAL 5
+#define OB 1 ## 2					// object-like macro paste: 12
+#define COL( v, w) REPORTCOL colHead=#v colVal=v colWid=w	// arg used with # and plainly
+
+ WfName="CTZ12S13B.CSW"
+
+ REPORT rpType=UDT rpFreq=Year rpCPL=-1 CAT( rp, Title)=STR( Preprocessor # and ## test)
+ REPORTCOL colHead=STR( STR) colVal=STR(  "a\b"   q  ) colWid=10	// "a\b" q
+ REPORTCOL colHead=STR( XSTR) colVal=XSTR( VAL) colWid=4			// "5"
+ REPORTCOL colHead=STR( STRV) colVal=STR( VAL) colWid=4			// "VAL": # arg not expanded
+ REPORTCOL colHead=STR( fn) colVal=STR( f( a, b) ) colWid=8		// "f( a, b)"
+ REPORTCOL colHead=STR( cmt) colVal=STR( /*c1*/ x /*c2*/ y) colWid=4	// "x y"
+ REPORTCOL colHead=STR( nul) colVal=STR() colWid=3				// ""
+ REPORTCOL colHead=STR( XCAT) colVal=XSTR( CAT( 4, 2)) colWid=4	// "42"
+ REPORTCOL colHead=STR( CAT) colVal=CAT( 1, 5) colWid=4			// 15
+ REPORTCOL colHead=STR( CATV) colVal=CAT( V, AL) colWid=4		// VAL, rescanned: 5
+ REPORTCOL colHead=STR( CAT0) colVal=CAT( , 7) colWid=4			// 7: empty operand
+ REPORTCOL colHead=STR( CAT3) colVal=CAT3( 1, 2 , 3) colWid=4	// 123
+ REPORTCOL colHead=STR( OB) colVal=OB colWid=4					// 12
+ COL( VAL, 4)													// colHead "VAL", colVal 5
+ COL( CAT( 6, 7), 8)											// colHead "CAT( 6, 7)", colVal 67
+
+ RUN
+ $EOF
