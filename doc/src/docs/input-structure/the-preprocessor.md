@@ -76,7 +76,16 @@ Consider what happens when this macro is expanded with arguments 2+3 and 4+1. Th
 
 The outer enclosing set of parentheses are not strictly needed in our example, but are good practice to avoid evaluation errors when the macro expands within a larger expression.
 
-Note 1: The CSE preprocessor does not support the ANSI C stringizing (\#) or concatenation (\#\#) operators.
+Note 1: The ANSI C stringizing (\#) and token-pasting (\#\#) operators are supported. In a macro with parameters, \# followed by a parameter name is replaced by the corresponding argument in quotes. Leading and trailing whitespace is removed, internal whitespace is reduced to single spaces, and any quotes and backslashes are escaped. \#\# joins the tokens on either side of it (ignoring surrounding whitespace), and the result is re-scanned for macros. \#\# may also be used in macros without parameters. An argument used with \# or \#\# is not macro-expanded before substitution. Example:
+
+        #define STR(x)    #x
+        #define XSTR(x)   STR(x)          // expands x, then quotes it
+        #define CAT(a, b) a ## b
+        #define NZ 3
+
+        STR(NZ)         // "NZ"
+        XSTR(NZ)        // "3"
+        CAT(zone, NZ)   // zoneNZ
 
 Note 2: Identifiers are case *insensitive* (unlike ANSI C). For example, the text “myHeight” will be replaced by the `#defined` value of MYHEIGHT (if there is one).
 

@@ -63,6 +63,10 @@ struct DEFINE : public STBK		// DEFINE: an defSytb value
 	// char *id;		// name of macro (id after #define) (in base class)
 	const char* text;	// text of macro
 	SI nA;				// number of arguments
+	SI hasOps;			// non-0 if text uses # (stringize) and/or ## (paste) with parameters:
+						//   expansion is then built by macSubst(), not by arg-substituting rescan.
+	char* argRaw;		// NULL or nA flags (in dm): non-0 if arg is an operand of # or ##.
+						//   Such args are collected without macro expansion (as ANSI C).
 	char* argId[1];		// nA dummy arg ids, NULL after last one
 	// actual size nA+1.  nb sizeofs in code assumes the [1].
 };
@@ -174,7 +178,8 @@ static RC FC ppOpI( const char* fname, const char* defex);
 static RC   FC ppcDo( const char *p, int ppCase);
 static void FC msgOpenIfs();
 static RC   FC ppDelDefine();
-static RC   FC addDefine( char *id, char *text, SI nA, char *argId[] );
+static RC   FC addDefine( char *id, char *text, SI nA, char *argId[], SI hasOps=0, char* argRaw=NULL);
+static RC   defOps( char* theVal, SI nA, char* argId[], SI& hasOps, char*& argRaw);
 //  void FC dumpDefines();   	// debug aid	// see pp.h
 
 static RC FC ppCex( SI *pValue, char *tx);
@@ -260,6 +265,7 @@ static Path ppPath;			// paths-holding, file-finding object
 //----- otherwise-internal-to-fcns variables here to permit cleanup
 LOCAL BOO ppGetEof = FALSE;	// TRUE if eof or fatal error has been seen in ppGet
 LOCAL SI maCNext = 0;		// saved next char in macArgC
+LOCAL SI macArgRaw = 0;		// non-0 while macArgs collects an operand of # or ##: no macro expansion (ppmId)
 //- internal variables for function 'ppC'
 LOCAL SI ppCMidline = 0;	/* 0: next char starts line (look for #);
 				   1: # seen, looking for identifier, to test for #if to set .noMX;
@@ -284,6 +290,7 @@ LOCAL RC   FC ppM( void);
 LOCAL RC   FC ppmId( SI *pMFlag);
 LOCAL RC   FC macArgs( DEFINE *theDef, char *** pArgV);
 LOCAL void FC macArgsFillMissing( DEFINE* theDef, char** argV);
+LOCAL void macSubst( const char* body, SI nA, char* const argId[], char* const argV[], std::string& out);
 LOCAL RC   FC macArg( DEFINE *theDef, char *arg, SI *pC);
 LOCAL void FC macArgUnc( SI c);
 LOCAL RC   FC macArgC( SI *pC);
@@ -458,6 +465,7 @@ void FC ppClean( 		// preprocessor overall init/cleanup routine
 	ppCMidline = ppCppc = dStat = ppCcase = 0;	// ppC fcn: at start line, not doing ppc command, not doing 'defined()'
 
 	maCNext = 0;				// no saved next char for macArgC
+	macArgRaw = 0;				// not collecting # / ## macro arg
 
 // pp.cpp input listing dept variables
 	closeInpVr();		// if VrInp, close input vr (currently a NOP 10-93) and zero VrInp
@@ -1122,6 +1130,7 @@ LOCAL RC FC ppmId( SI *pRescan)
 // test for macro reference: look id up in #define symbol table
 
 	if (is->noMX==0		// if macro expansion not disabled (pp cmd)
+	 && !macArgRaw		// and not collecting operand of # or ## (not expanded, as ANSI C)
 	 && (ifOn || ppCppc))	// and not ordinary text in a false #if region (text is discarded;
 							//   expansion could only produce spurious errors).
 							//   #commands are expanded per .noMX: #elif expression is needed when ifOn is 0.
@@ -1144,6 +1153,25 @@ LOCAL RC FC ppmId( SI *pRescan)
 				CSE_E( macArgs( theDef2, &argV) )	// only call. just below.
 				// CAUTION: macArgs can move is->buf[], invalidating any pointers
 				// CAUTION: can get back here if nested macro reference
+			}
+
+			if (theDef2->hasOps)		// if macro uses # or ## with parameters
+			{
+				// build complete expansion now: args substituted, # and ## applied.
+				// Result is rescanned for macro references as plain text (no theDef: no further arg substitution).
+				std::string sx;
+				macSubst( theDef2->text, theDef2->nA, theDef2->argId, argV, sx);
+				for (int i = 0; i < theDef2->nA; i++)	// args are no longer needed
+					dmfree( DMPP( argV[ i]));
+				dmfree( DMPP( argV));
+				char* text = strsave( sx.c_str());	// dm block, dmfree'd by ppClI
+				rc = macOpen( theDef2->id, text, NULL, NULL, tyMacro);
+				if (rc)
+				{	dmfree( DMPP( text));
+					return rc;
+				}
+				*pRescan = 1;
+				return RCOK;
 			}
 
 			// initiate expansion
@@ -1231,7 +1259,12 @@ LOCAL RC FC macArgs(
 	for (i = 0;  ;  )
 	{
 		char arg[ARGMAX+1];		// space for arg and \0
-		CSE_E( macArg( theDef, arg, &c) )	// scan to , or ) not in () "" or cmt
+		SI rawSave = macArgRaw;		// save: can be recursive (nested macro ref in arg)
+		macArgRaw = i < theDef->nA && theDef->argRaw && theDef->argRaw[ i];	// # / ## operand: no expansion
+		rc = macArg( theDef, arg, &c);	// scan to , or ) not in () "" or cmt
+		macArgRaw = rawSave;
+		if (rc)
+			return rc;
 		if (i < theDef->nA)		// if not too many args
 			(*pArgV)[i] = strsave(arg);	// arg to dm (actual size); ptr to arg pointers array
 		i++;				// count completed args
@@ -1269,6 +1302,260 @@ LOCAL void FC macArgsFillMissing(		// supply empty values for missing macro args
 			argV[i] = strsave( "");
 	}
 }		// macArgsFillMissing
+//==========================================================================
+// # (stringize) and ## (token paste) operators, as ANSI C
+//   #define time: defOps() checks syntax, notes which args are operands (DEFINE.argRaw),
+//      does pastes in object-like macros.
+//   macro reference: macArgs() collects operand args without macro expansion;
+//      ppmId() calls macSubst() to build complete expansion, which is then rescanned for macros.
+//--------------------------------------------------------------------------
+enum MTOK { mtEnd, mtSpace, mtQuote, mtId, mtHash, mtHashHash, mtOther };
+//--------------------------------------------------------------------------
+LOCAL MTOK macTok(		// get next token from macro text (decommented, no newlines)
+	const char*& p,		// text pointer, advanced past token
+	const char*& tok)	// returned: start of token
+// identifiers and quoted text are recognized as by ppmScan()
+{
+	tok = p;
+	int c = *p;
+	if (c == 0)
+		return mtEnd;
+	if (isspaceW( c))
+	{	while (isspaceW( *p))
+			p++;
+		return mtSpace;
+	}
+	if (c == '"')
+	{	for (p++; *p && *p != '"'; p++)
+		{	if (*p == '\\' && *(p+1))
+				p++;			// pass escaped char (eg \")
+		}
+		if (*p)
+			p++;				// pass closing "
+		return mtQuote;
+	}
+	if (isalphaW( c) || c == '$' || c == '_')
+	{	while (isalnumW( *p) || *p == '$' || *p == '_')
+			p++;
+		return mtId;
+	}
+	if (c == '#')
+	{	if (*++p == '#')
+		{	p++;
+			return mtHashHash;
+		}
+		return mtHash;
+	}
+	p++;
+	return mtOther;
+}		// macTok
+//--------------------------------------------------------------------------
+LOCAL int macParamIx(		// find macro parameter
+	const char* tok,		// identifier start
+	const char* tokEnd,		// identifier end+1
+	SI nA,
+	char* const argId[])
+// returns index of parameter (case-insensitive, as ppmId), -1 if not a parameter
+{
+	size_t len = tokEnd - tok;
+	for (int i = 0; i < nA; i++)
+	{	if (strlen( argId[ i]) == len && _strnicmp( tok, argId[ i], len) == 0)
+			return i;
+	}
+	return -1;
+}		// macParamIx
+//--------------------------------------------------------------------------
+LOCAL void macStringize(		// append quoted string form of macro arg, per ANSI C #
+	const char* v,			// arg value as written (not macro-expanded)
+	std::string& out)
+// leading/trailing whitespace dropped, whitespace runs outside quotes become 1 space,
+// " is escaped as \", \ within quoted text is escaped as \\.
+{
+	out += '"';
+	bool inQ = false;		// true iff in quoted text within v
+	bool pendSpace = false;	// true iff whitespace seen after nonblank
+	bool any = false;		// true iff nonblank seen
+	for (const char* p = v; *p; p++)
+	{
+		char c = *p;
+		if (!inQ && isspaceW( c))
+		{	pendSpace = any;
+			continue;
+		}
+		if (pendSpace)
+		{	out += ' ';
+			pendSpace = false;
+		}
+		any = true;
+		if (c == '"')
+		{	out += "\\\"";
+			inQ = !inQ;
+		}
+		else if (c == '\\' && inQ)
+		{	out += "\\\\";
+			if (*(p+1))		// escaped char: copy (escaped if " or \), does not end quoted text
+			{	c = *++p;
+				if (c == '"')
+					out += "\\\"";
+				else if (c == '\\')
+					out += "\\\\";
+				else
+					out += c;
+			}
+		}
+		else
+			out += c;
+	}
+	out += '"';
+}		// macStringize
+//--------------------------------------------------------------------------
+LOCAL void macSubst(		// build macro expansion with # and ## applied
+	const char* body,		// macro text
+	SI nA,					// # of parameters
+	char* const argId[],	// parameter names
+	char* const argV[],		// argument values (NULL ok if nA is 0; NULL entries taken as "")
+	std::string& out)		// expansion appended here
+// all parameters are substituted: result is to be rescanned for macros only.
+// syntax has been checked by defOps().
+{
+	const char* p = body;
+	const char* tok;
+	bool pasteRight = false;	// true after ##: omit whitespace, left-trim arg value
+	for ( ; ; )
+	{
+		MTOK ty = macTok( p, tok);
+		int k;
+		switch (ty)
+		{
+		case mtEnd:
+			return;
+
+		case mtSpace:
+			if (!pasteRight)
+				out.append( tok, p - tok);
+			continue;			// pasteRight unchanged
+
+		case mtHashHash:		// paste: drop whitespace both sides of ##
+			while (!out.empty() && isspaceW( out.back()))
+				out.pop_back();
+			pasteRight = true;
+			continue;
+
+		case mtHash:
+			if (nA > 0)			// # is an operator only in macros with parameters
+			{	const char* q = p;
+				const char* tok2;
+				MTOK ty2;
+				do
+					ty2 = macTok( q, tok2);
+				while (ty2 == mtSpace);
+				if (ty2 == mtId && (k = macParamIx( tok2, q, nA, argId)) >= 0)
+				{	macStringize( argV[ k] ? argV[ k] : "", out);
+					p = q;
+					break;
+				}
+			}
+			out += '#';
+			break;
+
+		case mtId:
+			if ((k = macParamIx( tok, p, nA, argId)) >= 0)
+			{	const char* v = argV[ k] ? argV[ k] : "";
+				if (pasteRight)
+					v = strTrimB( v);	// drop leading whitespace
+				out += v;
+			}
+			else
+				out.append( tok, p - tok);
+			break;
+
+		default:				// quoted text, other char
+			out.append( tok, p - tok);
+			break;
+		}
+		pasteRight = false;
+	}
+}		// macSubst
+//--------------------------------------------------------------------------
+LOCAL RC defOps(		// check # and ## operators in #define text
+	char* theVal,		// IN/OUT: macro text. Object-like macro: ## pastes are done here, in place.
+	SI nA,				// # of parameters
+	char* argId[],		// parameter names
+	SI& hasOps,			// returned non-0 if macro with parameters uses # or ## (expand via macSubst)
+	char*& argRaw)		// returned NULL or dm block of nA flags: non-0 if arg is operand of # or ##
+// returns RCOK, or error (messaged): definition should be rejected
+{
+	hasOps = 0;
+	argRaw = NULL;
+	if (!strchr( theVal, '#'))
+		return RCOK;			// no operators (# in quotes is ok)
+
+	char raw[ 100] = { 0 };		// operand flags. doDefine limits nA to 100.
+	bool anyPaste = false;
+	bool pasteRight = false;	// true after ##: next token is its right operand
+	bool sawTok = false;		// true after 1st nonblank token
+	int prevParam = -1;			// param index of preceding token, -1 if not a param
+	const char* p = theVal;
+	const char* tok;
+	for ( ; ; )
+	{
+		MTOK ty = macTok( p, tok);
+		if (ty == mtEnd)
+			break;
+		if (ty == mtSpace)
+			continue;
+		if (ty == mtHashHash)
+		{	if (!sawTok)
+				return ppErr( MH_P0047);	// "'##' cannot be at the beginning or end of a macro definition"
+			anyPaste = true;
+			if (prevParam >= 0)
+				raw[ prevParam] = 1;		// left operand
+			pasteRight = true;
+			prevParam = -1;
+			continue;
+		}
+		int k = -1;
+		if (ty == mtHash && nA > 0)
+		{	MTOK ty2;
+			do
+				ty2 = macTok( p, tok);
+			while (ty2 == mtSpace);
+			if (ty2 != mtId || (k = macParamIx( tok, p, nA, argId)) < 0)
+				return ppErr( MH_P0048);	// "'#' in macro definition must be followed by a parameter name"
+			raw[ k] = 1;
+			hasOps = 1;
+			k = -1;			// result of # is not a parameter
+		}
+		else if (ty == mtId)
+		{	k = macParamIx( tok, p, nA, argId);
+			if (pasteRight && k >= 0)
+				raw[ k] = 1;				// right operand
+		}
+		prevParam = k;
+		pasteRight = false;
+		sawTok = true;
+	}
+	if (pasteRight)
+		return ppErr( MH_P0047);			// "'##' cannot be at the beginning or end of a macro definition"
+
+	if (nA == 0)			// object-like macro: paste now (# is not an operator here)
+	{	if (anyPaste)
+		{	std::string s;
+			macSubst( theVal, 0, NULL, NULL, s);
+			strcpy( theVal, s.c_str());		// result is never longer
+		}
+		return RCOK;
+	}
+
+	if (anyPaste)
+		hasOps = 1;
+	if (hasOps)
+	{	RC rc;
+		CSE_E( dmal( DMPP( argRaw), nA, WRN) )
+		memcpy( argRaw, raw, nA);
+	}
+	return RCOK;
+}		// defOps
 //==========================================================================
 LOCAL RC FC macArg( DEFINE *theDef, char *arg, SI *pC)
 
@@ -3328,8 +3615,19 @@ const int MAXVAL = 16384;	// max #define value size.
 	theVal[n++] = ' ';			// end with space to avoid pasting
 	theVal[n/*++*/] = '\0';
 
+// check # and ## operators; for object-like macro, do ## pastes
+	SI hasOps;
+	char* argRaw;
+	rc = defOps( theVal, nA, argId, hasOps, argRaw);
+	if (rc)					// if error (messaged), definition is not made
+	{	for (SI i = 0; i < nA; i++)
+			dmfree( DMPP( argId[ i]));
+		dmfree( DMPP( id));
+		return rc;
+	}
+
 // enter in symbol table
-	return addDefine( id, strsave(theVal), nA, argId);	// local, below, returns RCFATAL if out of memory
+	return addDefine( id, strsave(theVal), nA, argId, hasOps, argRaw);	// local, below, returns RCFATAL if out of memory
 }		// doDefine
 //==========================================================================
 RC FC ppDelDefine() 	// undefine identifier in ppIdtx[]
@@ -3354,6 +3652,7 @@ LOCAL BOO clearOneDefine( 	// clean and free one DEFINE symbol table entry
 	{
 		dmfree( DMPP( theDef->id));
 		dmfree( DMPP( theDef->text));
+		dmfree( DMPP( theDef->argRaw));
 		for (SI i = 0; i < theDef->nA; i++)
 			dmfree( DMPP( theDef->argId[i]));
 		// note argId not in dm: rather, DEFINE is variable size.
@@ -3366,7 +3665,9 @@ RC FC addDefine( 	// enter definition in preprocessor symbol table
 	char *id, 		// identifier (name of macro)
 	char *text, 	// value (text of macro)
 	SI nA, 			// # arguments.  If 0, NULL argId ok.
-	char *argId[] )	// ptr to array of argument id pointers
+	char *argId[],	// ptr to array of argument id pointers
+	SI hasOps /*=0*/,		// non-0 if text uses # or ## with parameters (see defOps)
+	char* argRaw /*=NULL*/)	// NULL or nA # / ## operand flags (dm), ownership passes to DEFINE
 // all char *'s must already be in non-volatile storage: dm (or static).
 // returns RCFATAL if out of memory for symbol table
 {
@@ -3389,6 +3690,7 @@ RC FC addDefine( 	// enter definition in preprocessor symbol table
 			dmfree( DMPP( argId[i]));
 		dmfree( DMPP( id));
 		dmfree( DMPP( text));
+		dmfree( DMPP( argRaw));
 		return rc;		// RCOK if duplicate matching definition
 	}
 
@@ -3399,6 +3701,8 @@ RC FC addDefine( 	// enter definition in preprocessor symbol table
 	defp->id = id;			// put definition in block
 	defp->text = text;			// ...
 	defp->nA = nA;			// ...
+	defp->hasOps = hasOps;
+	defp->argRaw = argRaw;
 	for (i = 0; i < nA; i++)		// ... copy in argName ptrs
 		defp->argId[i] = argId[i];
 	defSytb.isSorted = 1;		// maintain table sorted for search speed (need only be done once)

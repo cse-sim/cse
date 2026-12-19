@@ -125,8 +125,8 @@
 #define MH_P0044  5044	// "'#endif' corresponding to #if at line %d of file %s not found"
 #define MH_P0045  5045	// "Closing '%c' not found"
 #define MH_P0046  5046	// "Redefinition of '%s'"
-//#define MH_P0047  5047	//
-//#define MH_P0048  5048	//
+#define MH_P0047  5047	// "'##' cannot be at the beginning or end of a macro definition"
+#define MH_P0048  5048	// "'#' in macro definition must be followed by a parameter name"
 //#define MH_P0049  5049	//
 
 // ppcex.cpp 5-14-92

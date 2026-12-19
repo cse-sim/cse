@@ -181,6 +181,8 @@ x  { MH_T0003, "\nReport file name: %s" },
 	{ MH_P0044, "P0044: '#endif' corresponding to #if at line %d of file %s not found" },
 	{ MH_P0045, "P5045: Closing '%c' not found" },
 	{ MH_P0046, "P5046: Redefinition of '%s'" },
+	{ MH_P0047, "P0047: '##' cannot be at the beginning or end of a macro definition" },
+	{ MH_P0048, "P0048: '#' in macro definition must be followed by a parameter name" },
 
 // ppcex.cpp  5-14-92 },
 	{ MH_P0050, "P0050: ppcex.cpp:cex() Internal error:\n    parse stack level %d not 1 after constant expression" },
