@@ -1,0 +1,7 @@
+// pp_paste_error.cse: '##' at start or end of macro definition gives P0047
+
+#define PASTEBEG( a) ## a
+#define PASTEEND( a) a ##
+
+ WfName="../CTZ12S13B.CSW"
+ RUN
