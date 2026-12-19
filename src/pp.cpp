@@ -846,6 +846,8 @@ const int PPCMAX = 16383;	// max preprocessor command length
 					{	// if found
 						ppCcase = tp->cs;			// case to pass to ppcDo
 						is->noMX = tp->noMX;		// enable macro expansion per table
+						if (!ifOn && tp->cs != PPCELIF)	// in false #if region, only #elif expression may be evaluated
+							is->noMX = 1;				// others (#if, #cex, #say) not executed: no expansion
 						break;
 					}
 				*endi = csave;
@@ -1119,7 +1121,11 @@ LOCAL RC FC ppmId( SI *pRescan)
 
 // test for macro reference: look id up in #define symbol table
 
-	if (is->noMX==0)		// if macro expansion not disabled (pp cmd)
+	if (is->noMX==0		// if macro expansion not disabled (pp cmd)
+	 && (ifOn || ppCppc))	// and not ordinary text in a false #if region (text is discarded;
+							//   expansion could only produce spurious errors).
+							//   #commands are expanded per .noMX: #elif expression is needed when ifOn is 0.
+							//   Tested here (not via .noMX) because 1st id of line is scanned before ppC sets .noMX.
 	{
 		*pend = '\0';						// terminate id for lu
 		DEFINE * theDef2;
