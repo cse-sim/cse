@@ -1,0 +1,8 @@
+// pp_redefine_error.cse: #define of a defined name with a different body gives P5046
+//   (an identical #define is allowed; see pp_cmds.cse)
+
+#define X 1
+#define X 2
+
+ WfName="../CTZ12S13B.CSW"
+ RUN

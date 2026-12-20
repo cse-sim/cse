@@ -1,0 +1,9 @@
+// pp_dup_else_error.cse: second #else for one #if gives P0033
+
+#if 1
+#else
+#else
+#endif
+
+ WfName="../CTZ12S13B.CSW"
+ RUN

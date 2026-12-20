@@ -61,7 +61,7 @@ A macro definition is forgotten when an `#undef` directive is encountered:
 
 It is not an error to `#undef` an undefined identifier.
 
-A macro may be re-`#defined` without a prior `#undef` unless the second definition is identical to the first. A combined `#undef`/`#define` directive is available to handle this common case:
+A macro may be re-`#defined` without a prior `#undef` only if the second definition is identical to the first; otherwise an error results. A combined `#undef`/`#define` directive is available to handle this common case:
 
         #redefine _identifier_ _token-sequence_
 

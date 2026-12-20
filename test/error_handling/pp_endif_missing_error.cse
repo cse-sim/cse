@@ -1,0 +1,5 @@
+// pp_endif_missing_error.cse: #if with no #endif before end of file gives P0044
+
+ WfName="../CTZ12S13B.CSW"
+#if 1
+ RUN
