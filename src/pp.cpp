@@ -583,6 +583,9 @@ RC FC ppOpI( const char* fname, const char* defex)		// inner pp file opener: add
 	inDepth++;			// input nest level
 	is = isi;			// file-global inStk pointer
 	isf = isi;			// ditto to file: 'is' changes for macro
+	ppCMidline = 0;		// new file starts at beginning of line: look for # on its 1st line.
+						//   Required for #include: ppC defers the #include line's \n until
+						//   after the included file, so ppCMidline would otherwise still be 2.
 
 	return rc;		// good return
 	// more returns above

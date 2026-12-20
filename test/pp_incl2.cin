@@ -1,0 +1,5 @@
+#if defined( INC1)
+#define INC2 22
+#else
+#define INC2 -1
+#endif

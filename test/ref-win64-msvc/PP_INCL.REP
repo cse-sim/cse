@@ -1,0 +1,82 @@
+
+
+Monthly Energy Balance, Sum of Zones
+
+ Mon  Tair WBair   Cond   InfS   Slr  IgnS   Mass  Izone  MechS BalS   InfL  IgnL IzoneL   AirL  MechL BalL
+---- ----- ----- ------ ------ ----- ----- ------ ------ ------ ---- ------ ----- ------ ------ ------ ----
+ Jan     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Feb     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Mar     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Apr     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ May     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Jun     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Jul     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Aug     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Sep     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Oct     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Nov     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+ Dec     0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+
+ Yr      0     0      0      0     0     0      0      0      0    0      0     0      0      0      0    0
+
+
+
+Preprocessor include starting with #
+
+  if1  INC1  INC2
+ ---- ----- -----
+    1    11    22
+
+
+
+! Log for Run 001:
+
+! CSE 1.0.1+preprop-args.c20e4015.6.dirty for Windows 64-bit (MSVC)
+
+
+
+Input for Run 001:
+
+        // pp_incl.cse: test of #include files whose first line is a preprocessor command
+        //   pp_incl.cin and (nested) pp_incl2.cin both begin with '#' on line 1, no leading blank line.
+        //   Formerly the 1st line of an included file was not recognized as a # command.
+        
+         WfName="CTZ12S13B.CSW"
+        
+         REPORT rpType=UDT rpFreq=Year rpCPL=-1 rpTitle="Preprocessor include starting with #"
+#       #include "pp_incl.cin"
+I#      #define INC1 11
+I#      #if 1
+I        REPORTCOL colHead="if1" colVal=1 colWid=4
+I#      #else
+I0       this text is not valid CSE input
+I#      #endif
+I#      #include "pp_incl2.cin"
+II#     #if defined( INC1)
+II#     #define INC2 22
+II#     #else
+II#     #define INC2 -1
+II#     #endif
+         REPORTCOL colHead="INC1" colVal=INC1 colWid=5		// 11, #defined on line 1 of pp_incl.cin
+         REPORTCOL colHead="INC2" colVal=INC2 colWid=5		// 22, #defined in #if on line 1 of pp_incl2.cin
+        
+         RUN
+         $EOF
+
+
+
+! CSE 1.0.1+preprop-args.c20e4015.6.dirty for Windows 64-bit (MSVC) run(s) done: Sun 20-Dec-26   4:00:08 pm
+
+! Executable:   d:\cse\builds\cse-msvc-64.exe
+!               20-Dec-26   4:00 pm   (VS 14.29    5281792 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
+! Command line: -x!  -b -t1 pp_incl
+! Input file:   D:\cse\test\pp_incl.cse
+! Report file:  D:\cse\test\pp_incl.rep
+
+! Timing info --
+
+!                Input:  Time = 0.01     Calls = 1         T/C = 0.0150
+!           AutoSizing:  Time = 0.00     Calls = 0         T/C = 0.0000
+!           Simulation:  Time = 0.02     Calls = 1         T/C = 0.0170
+!              Reports:  Time = 0.00     Calls = 1         T/C = 0.0010
+!                Total:  Time = 0.03     Calls = 1         T/C = 0.0340
