@@ -16,6 +16,9 @@ The preprocessor performs macro definition and expansion, file inclusion, and co
 
         #include
 
+        #echooff
+        #echoon
+
 ## Line splicing
 
 If the last character on a line is the backslash \\, then the next line is spliced to that line by elimination of the backslash and the following newline. Line splicing occurs *before* the line is divided into tokens.
@@ -35,6 +38,8 @@ A directive of the form
         #define _identifier_ _token-sequence_
 
 is a macro definition and causes the preprocessor to replace subsequent instances of the identifier with the given token sequence. Note that the token string can be empty (e.g. `#define FLAG`).
+
+Identifiers are case *insensitive* (unlike ANSI C). For example, the text “myHeight” will be replaced by the `#defined` value of MYHEIGHT (if there is one).
 
 A line of the form
 
@@ -76,7 +81,19 @@ Consider what happens when this macro is expanded with arguments 2+3 and 4+1. Th
 
 The outer enclosing set of parentheses are not strictly needed in our example, but are good practice to avoid evaluation errors when the macro expands within a larger expression.
 
-Note 1: The ANSI C stringizing (\#) and token-pasting (\#\#) operators are supported. In a macro with parameters, \# followed by a parameter name is replaced by the corresponding argument in quotes. Leading and trailing whitespace is removed, internal whitespace is reduced to single spaces, and any quotes and backslashes are escaped. \#\# joins the tokens on either side of it (ignoring surrounding whitespace), and the result is re-scanned for macros. \#\# may also be used in macros without parameters. An argument used with \# or \#\# is not macro-expanded before substitution. Example:
+*The preprocessor examples at the end of this section illustrate macro definition and expansion.*
+
+## Stringizing and token-pasting operators
+
+The ANSI C stringizing (\#) and token-pasting (\#\#) operators are supported.
+
+Stringizing: In a macro with parameters, \# followed by a parameter name is replaced by the corresponding argument in quotes. Leading and trailing whitespace is removed, internal whitespace is reduced to single spaces, and any quotes and backslashes are escaped.
+
+Token-pasting: In a macro with or without paramenters, \#\# joins the tokens on either side of it (ignoring surrounding whitespace), and the result is re-scanned for macros.
+
+An argument used with \# or \#\# is not macro-expanded before substitution.
+
+Examples:
 
         #define STR(x)    #x
         #define XSTR(x)   STR(x)          // expands x, then quotes it
@@ -87,9 +104,12 @@ Note 1: The ANSI C stringizing (\#) and token-pasting (\#\#) operators are suppo
         XSTR(NZ)        // "3"
         CAT(zone, NZ)   // zoneNZ
 
-Note 2: Identifiers are case *insensitive* (unlike ANSI C). For example, the text “myHeight” will be replaced by the `#defined` value of MYHEIGHT (if there is one).
+Known difference from C: if a parameter is used both as an operand of #/## and plainly, the plain use gets the unexpanded argument, which is expanded on rescan. That gives a different result than C if the plain use is itself passed to another #/##. For example, 
 
-*The preprocessor examples at the end of this section illustrate macro definition and expansion.*
+        #define BOTH(a) a #a CAT(a,_z)
+        #define VAL 5
+        CSE: BOTH(VAL) expands to 5 "VAL" VAL_z
+        C:   BOTH(VAL) expands to 5 "VAL" 5_z
 
 ## File inclusion
 
