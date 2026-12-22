@@ -330,7 +330,7 @@ Heat setpoint priority. Lowest numbered priority is used first when there are eq
 
 Type: float
 
-Leakage of supply air to return, increasing supply volume and return temperature. Note that this is a fraction of current cfm, whereas air handler leak (before VAV dampers) is a fraction of *maximum* cfm. TfanOffLeak is added to this if terminal has a fan that is not running (future, 7-92).
+Leakage of supply air to return, increasing supply volume and return temperature. Note that this is a fraction of current cfm, whereas air handler leak (before VAV dampers) is a fraction of *maximum* cfm. TfanOffLeak is added to this whenever the terminal has a fan; the fan's actual run state is not currently factored in, so this backflow is effectively always applied rather than only when the fan is off.
 
 {{
   member_table({
@@ -348,7 +348,7 @@ Type: float
 
 Supply air to return plenum heat loss as a fraction of supply air to return air temperature difference. Not allowed if return is ducted (no plenum).
 
-*NOT IMPLEMENTED as of July 1992 -- Plenums are unimplemented.*
+*NOT IMPLEMENTED -- plenum returns are unimplemented, so the return is always considered ducted; giving this member produces an error.*
 
 {{
   member_table({
@@ -453,7 +453,7 @@ Name of HEATPLANT for HW coil; disallowed for other coil types.
 
 Presence of a terminal fan is indicated by specifying a tfanType value other than NONE.
 
-Terminal fans are *NOT IMPLEMENTED* as of July 1992.
+Terminal fan input (tfanType, etc.) is accepted and validated, but terminal fans are *NOT IMPLEMENTED*: fan energy use is never calculated, and the SERIES/PARALLEL behavior described below is not simulated.
 
 ### tfanType
 
@@ -464,7 +464,7 @@ Choice of:
 {{
   csv_table("NONE,         No fan in this TERMINAL (default); input for other terminal fan members disallowed.
   SERIES,       Fan runs whenever scheduled ON (see tfanSched&comma; next); if VAV cfm &lt; terminal fan cfm (tfanVfDs)&comma; the additional flow comes from the return air.
-  PARALLEL,     Fan runs when scheduled ON (see tfanSched) and terminal's simulated VAV cfm is less than tfanVfDs plus tuVfMn ?? plus tuVfMn??. Terminal fan cfm is added to VAV cfm from AIRHANDLER to get cfm to ZONE.")
+  PARALLEL,     Fan runs when scheduled ON (see tfanSched) and terminal's simulated VAV cfm is less than tfanVfDs plus tuVfMn. Terminal fan cfm is added to VAV cfm from AIRHANDLER to get cfm to ZONE.")
 }}
 
 
@@ -569,22 +569,19 @@ Terminal fan/motor/drive combined efficiency.
 
 ### tfanCurvePy
 
-Type: *k0, k1, k2, k3, x0*
+Type: Up to 5 _floats_ separated by commas ($a$, $b$, $c$, $d$, $x_0$)
 
-*k0* through *k3* are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow *x0*. Up to five *floats* may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:
+$a$ through $d$ are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow $x_0$. Up to five *floats* may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:
 
-$$
-z  =  k_0  +  k_1 \cdot (x - x_0)|  +  k_2 \cdot (x - x_0)|^2  +  k_3 \cdot (x - x_0)|^3
-$$
+{{ polynomial("cubic", x="\\Delta x", name="tfanCurvePy") }}
 
 where:
 
--   $x$ is the relative fan air flow (as fraction of *tfanVfDs*; 0 ≤ x ≤ 1);
+-   $x$ is the relative fan air flow (as fraction of *tfanVfDs*; 0 ≤ $x$ ≤ 1);
 -   $x_0$ is the minimum relative air flow (default 0);
--   $(x - x_0)|$ is the "positive difference", i.e. $(x - x_0)$ if $x > x_0$; else 0;
--   $z$ is the relative energy consumption.
+-   $\Delta x = \max(x - x_0,\ 0)$ is the relative air flow above the minimum (0 when $x \le x_0$);
 
-If $z$ is not 1.0 for $x$ = 1.0, a warning message is displayed and the coefficients are normalized by dividing by the polynomial's value for $x$ = 1.0.
+If the polynomial's value is not 1.0 for $x$ = 1.0, a warning message is displayed and the coefficients are normalized by dividing by that value.
 
 {{
   member_table({

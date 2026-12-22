@@ -1008,6 +1008,12 @@ RC FC topSf2()
 	
 	// loop over surfaces (walls/floors/ceilings), doors, and windows
 	SFI* sf;			// door, window, or surface
+
+	// clear below grade walls associated with each floor
+	//   topSf2 is called again on re-setup (e.g. after autosizing); walls are re-added below
+	RLUP( SfiB, sf)
+		sf->sf_sharedFndWalls.clear();
+
 	int floorBGCount = 0;	// count of below grade floors
 	for (int ib=0; SFIAncs[ ib]; ib++)
 	{	RLUP( *SFIAncs[ ib], sf)
@@ -1482,12 +1488,12 @@ RC ZNR::zn_CheckHVACConfig()		// check HVAC <-> zone consistency
 	}
 	else
 	{
-		int sysCount = zn_HasRSYS() + zn_HasTerminal() + zn_HasMagicHVAC();
+		int sysCount = zn_HasRSYS() + zn_HasTerminal();
 
 		if (sysCount > 1)
 			rc |= oer(
 				"Conflicting HVAC sources. A zone cannot be conditioned\n"
-				"    by more than 1 of TERMINAL(s), RSYS, and znQMxH/znQMxC.");
+				"    by more than 1 of TERMINAL(s) and RSYS.");
 
 		if (zn_UsesZoneSetpoints())
 		{

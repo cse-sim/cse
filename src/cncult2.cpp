@@ -741,9 +741,9 @@ RC TOPRAT::brFileCk()	// check/clean up inputs re binary results files, rob 12-2
 	if ( IsVal( TOPRAT_BRFILENAME))  		// if binary result filename given (and stored -- insurance)
 			&& !tp_brFileName.IsBlank() )	// and not just "" to negate filename in earlier run
 	{
-		char *s = strffix( tp_brFileName, "");	// standardize: deblank, uppercase. "": no default extension. to TmpStr.
+		char *s = strffix( tp_brFileName, "", tp_ucFName==C_NOYESCH_YES);	// standardize: deblank, optionally uppercase file name. "": no default extension. to TmpStr.
 		char *dot = strrchr( s, '.');		// point last period in pathName
-		if (dot > strchr( s, '\\') && *(dot+1))	// if file extension given (not . in a dir name, not final . )
+		if (dot > strchr( s, CSE_DIR_SEP) && *(dot+1))	// if file extension given (not . in a dir name, not final . )
 		{
 			// warning for extension given (won't be used)
 
@@ -1543,9 +1543,21 @@ LOCAL RC topRSys2()	// additional RSYS check / setup
 {
 	RC rc = RCOK;
 	RSYS* pRS;
-	// loop run records (added by topRSys2())
-	RLUP( RsR, pRS)
-		rc |= pRS->rs_TopRSys2();
+
+	// RSYS run records pass 1
+	//   config DHWSYS for CHDHW as needed
+	//   must be done for ALL RSYSs prior to rs_SetupCHDHW2() (called in rs_TopRsys2())
+	RLUP(RsR, pRS)
+	{	// call for all RSYSs (CHDHW or not)
+		rc |= pRS->rs_SetupCHDHW1();
+	}
+
+	// RSYS run records pass 2
+	//   complete setup
+	if (!rc)
+	{	RLUP(RsR, pRS)
+			rc |= pRS->rs_TopRSys2();
+	}
 	return rc;
 }	// ::topRSys2
 //=============================================================================

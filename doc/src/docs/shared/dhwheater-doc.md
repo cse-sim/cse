@@ -154,7 +154,7 @@ below.  Calculation methods are documented in RACM, Appendix B.
 {{
   csv_table("Configuration,                 whEF default,    Use
   whType=SMALLSTORAGE&comma; whHeatSrc=RESISTANCE or FUEL, 0.82, Derivation of whLDEF
-  whType=SMALLSTORAGE&comma; whHeatSrc=ASHP, 0.82, Derivation of whLDEFnote inappropriate default (deprecated&comma; use ASHPX)
+  whType=SMALLSTORAGE&comma; whHeatSrc=ASHP, 0.82, Derivation of whLDEF. Note: inappropriate default (deprecated&comma; use ASHPX)
   whType=SMALLSTORAGE&comma; whHeatSrc=ASHPX&comma; whASHPType=GENERIC, (req'd), Tank losses Overall efficiency
   whType=SMALLSTORAGE&comma; whHeatSrc=RESISTANCEX, (req'd), Tank losses Note: maximum whEF=0.98.
   whType=SMALLINSTANTANEOUS&comma; whHeatSrc=RESISTANCE or FUEL, 0.82, Annual efficiency = whEF*0.92
@@ -447,8 +447,19 @@ BradfordWhiteAeroThermRE2HP80,Bradford White 80-gal AeroTherm Series G2
 LG_APHWC50,LG 50-gal integrated HPWH
 LG_APHWC80,LG 580-gal integrated HPWH
 IceAirccHPWH275D,Ice Air cold-climate 248 kBTUh commercial multi-pass
-IceAirccHPWH550D,Ice Air cold-climate 516 kBTUh commercial multi-pass", True)
-}}
+IceAirccHPWH550D,Ice Air cold-climate 516 kBTUh commercial multi-pass
+AOSmith_CAHP2CO6_SP,Emerge XC Double Baja
+AOSmith_CAHP3CO6_SP,Emerge XC Triple Baja
+Laars_ECHV0325_SP,Laars E-Therm 325 kBtu/hr
+Nyle_e360_SP,Nyle 360 kBtu/hr
+Nyle_e180_SP,Nyle 180 kBtu/hr
+Watts_Aegis_500A_HPL_90_70_HIT,Lync by Watts Aegis A 500 MBtuh
+Rheem_RMHPHDA068VD_SP,Rheem RMHPHDA068VD Singlepass 68 kBtu/hr 
+Rheem_RMHPHDA068VD_MP,Rheem RMHPHDA068VD Multipass 68 kBtu/hr
+Rheem_RMHPHDA120VD_SP,Rheem RMHPHDA120VD Singlepass 120 kBtu/hr 
+Rheem_RMHPHDA120VD_MP,Rheem RMHPHDA120VD Multipass 120 kBtu/hr",
+True)
+}},
 
 {{
   member_table({
@@ -472,7 +483,7 @@ whASHPSrcZn and whASHPSrcT cannot both be specified.
   member_table({
     "units": "",
     "legal_range": "name of a ZONE", 
-    "default": "whZoneIf no zone is specified by input or default, heat extracted by ASHP has no effect.",
+    "default": "whZone. If no zone is specified by input or default, heat extracted by ASHP has no effect.",
     "required": "No",
     "variability": "constant" 
   })
@@ -693,11 +704,13 @@ Type: float
 
 Water heater energy use modifiers.  Multiplies calculated use of electricity (whFAdjElec) and fuel (whFAdjFuel).  All components of energy use -- primary, backup, XBU (extra backup), and other auxiliary -- are modified before they are accumulated to whElecMtr and whFuelMtr.
 
+If not given, whFAdjElec and whFAdjFuel are set from parent DHWSYS wsFAdjElec and wsFAdjFuel.  These in turn have default value 1.  Use of the parent DHWSYS values reduces input when implementing an all-system adjustment.
+
 {{
   member_table({
     "units": "",
     "legal_range": "≥ 0", 
-    "default": "1",
+    "default": "1 (see above)",
     "required": "No",
     "variability": "subhourly" 
   })

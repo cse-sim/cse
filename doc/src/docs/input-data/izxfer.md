@@ -1,6 +1,6 @@
 # IZXFER
 
-IZXFER constructs an object that represents an interzone or zone/ambient heat transfer due to conduction and/or air transfer. The air transfer modeled by IZXFER transfers heat only; humidity transfer is not modeled as of July 2011. Note that SURFACE is the preferred way represent conduction between ZONEs.
+IZXFER constructs an object that represents an interzone or zone/ambient heat transfer due to conduction and/or air transfer. The air transfer modeled by IZXFER transfers heat only; humidity transfer is not modeled. Note that SURFACE is the preferred way represent conduction between ZONEs.
 
 The AIRNET types are used in a multi-cell pressure balancing model that finds zone pressures that produce net 0 mass flow into each zone. The model operates in concert with the znType=CZM or znType=UZM to represent ventilation strategies. During each time step, the pressure balance is found for two modes that can be thought of as “VentOff” (or infiltration-only) and “VentOn” (or infiltration+ventilation). The zone model then determines the ventilation fraction required to hold the desired zone temperature (if possible). AIRNET modeling methods are documented in the CSE Engineering Documentation.
 
@@ -155,7 +155,7 @@ Note izLinkedFlowMult has no effect on the air flow to or from the zone specifie
 }}
 
 
-Give izHConst for a conductive transfer between zones. Give izNVType other than NONE and the following variables for a convective (air) transfer between the zones or between a zone and outdoors. Both may be given if desired. Not known to work properly as of July 2011
+Give izHConst for a conductive transfer between zones. Give izNVType other than NONE and the following variables for a convective (air) transfer between the zones or between a zone and outdoors. Both may be given if desired: izHConst combines correctly with izNVType=ONEWAY or TWOWAY, but is currently ignored without warning when izNVType selects an AirNet type (e.g. AIRNETIZ, AIRNETEXT, AIRNETHORIZ)
 
 ### izHConst
 
@@ -610,22 +610,19 @@ Fan shaft brake horsepower at design flow and pressure.
 
 ### izfanCurvePy
 
-Type: $k_0$, $k_1$, $k_2$, $k_3$, $x_0$
+Type: Up to 5 _floats_ separated by commas ($a$, $b$, $c$, $d$, $x_0$)
 
-$k_0$ through $k_3$ are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow $x_0$. Up to five *floats* may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:
+$a$ through $d$ are the coefficients of a cubic polynomial for the curve relating fan relative energy consumption to relative air flow above the minimum flow $x_0$. Up to five *floats* may be given, separated by commas. 0 is used for any omitted trailing values. The values are used as follows:
 
-$$
-z = k_0 + k_1 \cdot (x - x_0)|  +  k_2 \cdot (x - x_0)|^2 + k_3 \cdot (x - x_0)|^3
-$$
+{{ polynomial("cubic", x="\\Delta x", name="izfanCurvePy") }}
 
 where:
 
 -   $x$ is the relative fan air flow (as fraction of izfan*VfDs*; 0 ≤ $x$ ≤ 1);
 -   $x_0$ is the minimum relative air flow (default 0);
--   $(x - x_0)|$ is the "positive difference", i.e. $(x - x_0)$ if $x > x_0$; else 0;
--   $z$ is the relative energy consumption.
+-   $\Delta x = \max(x - x_0,\ 0)$ is the relative air flow above the minimum (0 when $x \le x_0$);
 
-If $z$ is not 1.0 for $x$ = 1.0, a warning message is displayed and the coefficients are normalized by dividing by the polynomial's value for $x$ = 1.0.
+If the polynomial's value is not 1.0 for $x$ = 1.0, a warning message is displayed and the coefficients are normalized by dividing by that value.
 
 {{
   member_table({

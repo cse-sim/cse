@@ -242,9 +242,9 @@ void FC runFazDataFree()
 	AhresB.free(); 	// Air handler results
 	HpB.free(); 	// HeatPlants
 	BlrB.free();	// Boilers
-	CpiB.free();	// COOLPLANTs run info
-	ChiB.free();	// CHILLERs run info
-	TpiB.free();	// TOWERPLANTs run info
+	CpB.free(); 	// COOLPLANTs run info
+	ChB.free(); 	// CHILLERs run info
+	TpB.free(); 	// TOWERPLANTs run info
 	XsB.free(); 	// runtime XSURFs
 	WshadR.free();	// windows overhang/fin info
 	MsR.free(); 	// Masses
@@ -992,8 +992,8 @@ RC FC cgRddInit(	// Perform initialization common to main simulation run and eac
 	// Zone UA initialization loop: sum conductance of light exterior surfaces and perimeters
 	// calc moved to topSf2() 3-4-2013
 	// recalc here and compare results (devel aid)
-	double tUA[ 200];
-	double tUASpecT[ 200];
+	double tUA[ 1000];		// 1000 = max # of zones handled
+	double tUASpecT[ 1000];
 	RLUP( ZrB, zp)							// loop zone run records
 		tUA[ zp->ss] = tUASpecT[ zp->ss] = 0.;		// init to zero
 	XSRAT *xs;

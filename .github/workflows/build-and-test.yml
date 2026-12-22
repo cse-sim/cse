@@ -27,17 +27,17 @@ jobs:
 #            compiler: clang
 #            experimental: true
           - os: macos
-            os_ver: "14"
+            os_ver: "26"
             config: Release
             arch: "64"
             compiler: clang
-            experimental: true
-#          - os: ubuntu
-#            os_ver: "22.04"
-#            config: Release
-#            arch: "64"
-#            compiler: gcc
-#            experimental: true
+            experimental: false
+          - os: ubuntu
+            os_ver: "24.04"
+            config: Release
+            arch: "64"
+            compiler: gcc
+            experimental: false
     defaults:
       run:
         shell: bash
@@ -46,30 +46,41 @@ jobs:
     continue-on-error: ${{ matrix.experimental }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           submodules: recursive
       - name: Get number of CPU cores # Can replace when CMake is upgraded to 3.29
-        uses: SimenB/github-actions-cpu-cores@v2
+        uses: SimenB/github-actions-cpu-cores@v3
         id: cpu-cores
       # - name: Setup Mesa3D
       #   uses: bigladder/github-actions/setup-mesa3d@main
       #   with:
       #     install-directory: msvc
+      - name: Install Linux build dependencies
+        if: matrix.os == 'ubuntu'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libx11-dev libxext-dev libgl1-mesa-dev libglu1-mesa-dev pkg-config
       - name: Install uv and set the python version
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v8.2.0
         with:
           python-version: "3.13"
       - name: Build CSE
         run: cmake -DBUILD_ARCHITECTURE=${{ matrix.arch }} -DCOMPILER_ID=${{ matrix.compiler }} -DCONFIGURATION=${{ matrix.config }} -DBUILD_DIRECTORY=build -DBUILD_DOCS_WITH_ALL=ON -P cmake/configure-and-build.cmake
+      - name: Package CSE
+        id: package
+        run: |
+          cmake -P cmake/package.cmake
+          archive=$(ls build/cse-*.zip build/cse-*.tar.gz 2>/dev/null | head -1) || true
+          echo "archive=${archive}" >> "$GITHUB_OUTPUT"
+          echo "archive_name=$(basename "${archive}")" >> "$GITHUB_OUTPUT"
       - name: Upload executable artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: CSE-${{ matrix.os }}-${{ matrix.os_ver }}-${{ matrix.arch }}bit-${{ matrix.config }}
-          path: |
-            build/CSE*
-            build/cse*
+          name: ${{ steps.package.outputs.archive_name }}
+          path: ${{ steps.package.outputs.archive }}
+          archive: false
       - name: Test
         id: test
         run: ctest -C ${{ matrix.config }} -j ${{ steps.cpu-cores.outputs.count }} --output-on-failure -E shadetest  # CI can't do GPU calcs at this time (the steps above get us close, but throws an exception on destruction)
@@ -77,14 +88,14 @@ jobs:
         continue-on-error: true
       - name: Upload report files artifact
         if: steps.test.outcome == 'failure'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Reports-${{ matrix.os }}-${{ matrix.os_ver }}-${{ matrix.arch }}bit_${{ matrix.config }}
           path: |
             test/*.rep
             test/*.REP
       - name: Upload documentation
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Documentation-${{ matrix.os }}-${{ matrix.os_ver }}-${{ matrix.arch }}
           path: |

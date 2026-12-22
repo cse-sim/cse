@@ -6,7 +6,8 @@
 // cnglob.h: Global definitions for CSE: include first in all files.
 ///////////////////////////////////////////////////////////////////////////////
 
-#define GLOB	// ifndef GLOB may be used to prevent duplicate compilation
+#ifndef GLOB	// ifndef GLOB used to prevent duplicate compilation
+#define GLOB
 
 
 #include "cndefns.h"	// configuration definitions
@@ -56,6 +57,8 @@ typedef HANDLE HWND;
 typedef HANDLE HINSTANCE;
 typedef HINSTANCE HMODULE;
 #endif
+
+extern const char CSE_DIR_SEP;	// native directory separator ('/' or '\\'), xiopak.cpp
 
 #define LOCAL   static	// for file-local functions: a clearer word than "static"
 #define STATIC  static	// for local data; static un-doable for (former) debugging
@@ -732,3 +735,5 @@ const DWORD dbdSBC = 16384;		// surface conditions
 
 
 // end of cnglob.h
+
+#endif	// GLOB

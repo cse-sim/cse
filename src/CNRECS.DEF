@@ -312,11 +312,15 @@ RECORD TOPRAT "top" *RAT	/* top level RAT: contains control info and all once-on
     *i SI runSerial   	// run #, 000-999, per (future 11-91) status file (meanwhile, see cnguts:cnRunSerial 7-92).
     *i CULSTR runTitle   	// user text for report titles, footers, export title 11-22-91.
     *r CULSTR runDateTime	// run date & time string, set by cncult2.cpp:topStarPrf2(), used in reports & bin res file, 9-94.
-    //inputs for binary results files, for NREL, rob 11-93.  *r cuz settable from cmd line switches.
+    //inputs for binary results files, for NREL.  *r cuz settable from cmd line switches.
     *r NOYESCH tp_brs		// YES to generate basic binary results file, default NO. From input file or cmd line switch.
     *r NOYESCH tp_brHrly	// YES to generate hourly binary results file, default NO. From input file or cmd line.
 			// brf and brfHrly are intended to be independent, except monthly-hourly averages
     		//  in basic file may only be computed if brfHrly is also on, 11-20-93.
+    *i NOYESCH tp_ucFName	// YES to upper-case OUTPUT file NAMEs (not their dir path), as CSE has
+							//   historically done, e.g. binary results/report/export files.
+							//   default NO: use case as given/derived. (Never applied to input files:
+							//   would break opening them by name on case-sensitive file systems, e.g. Linux.)
     *i CULSTR tp_brFileName // file name for binary results, extension .brs and/or .bhr added. default: input file name.
                             // settable in DLL version only, only by command line switches. Default is file output (if brs/brHrly) only.
      *r BOO tp_brMem			// Put binary results in Windows global memory and return handles; do not write file.
@@ -1838,7 +1842,7 @@ RECORD DVRI "dvri" *RAT *hideall	// Date-dependent Virtual Report Info -- at run
     *r float rpBtuSf	// energy (Btu) scale factor
     *s INT rpCond 		// condition: if given, report lines omitted when FALSE (INT used to hold NAN for expression)
     *r SI rpCondGiven	// nz if user-given condition: may be reflected in title (when 0, rpCond is TRUE).
-    *r CULSTR rpTitle 	// title, for UDT, in dm
+    *r CULSTR rpTitle 	// title, for UDT
     *r SI rpCpl			// chars per line, inputtable for UDT's
     *r RPTHDCH rpHeader	// table header or export header yes/no/col (default yes)
     *r NOYESCH rpFooter	// table footer (summary line) or export footer (just blank line) yes/no (default yes)
@@ -2117,7 +2121,7 @@ RECORD FAN "fan sub" *SUBSTRUCT		// FAN SUBRECORD
 					// Error if < 1.0; typically <= 1.5.
 
 *r PRESAIR_GEZ press	// system design pressure, "H2O (inches of water), constant, used in defaulting power / efficiency.
-						// default: supply 3, r/r .75, tu .3, zx ???.
+						// default: supply 3, r/r .75, tu .3, zx .3.
 						// 0 allowed 5-1-92 to eliminate fan heat for test/calibration purposes.
 
 //only one of eff and shaftPwr may be given:
@@ -2152,7 +2156,7 @@ RECORD FAN "fan sub" *SUBSTRUCT		// FAN SUBRECORD
 *s POWER outPower	// motor output power (work done by fan), member 7-95 for one setup check in cncult5.cpp
 //inPower = shaftPwr/motEff  is computed as needed.
 *s POWER airPower	// fan heat to air (Btuh) at vfDs (& pressure): work done by fan, plus motor/drive inefficiency if in flow.
-			// Note work done by fan is modelled as HEAT ADDED TO AIR AT FAN per Chip/Niles (3-92, undocumented)
+			// Note work done by fan is modelled as HEAT ADDED TO AIR AT FAN (not otherwise documented)
 //heat to air around motor (in return air etc) at design flow is: (inPower - airPower). this is 0 if motor in air flow.
 
 // FAN runtime members, set by cnah.cpp:FAN::pute( cFlow, temp)
@@ -2164,7 +2168,9 @@ RECORD FAN "fan sub" *SUBSTRUCT		// FAN SUBRECORD
 // *s *e FRAC relFlow	// fraction of design flow
 // *s *e FRAC relLoad	// fraction of full load per part load curve for fan type (1.0 if over design flow: assume pressure drops)
 *s *e POWER p	// (motor) power consumption for subhour -- inPower * relLoad.  *subhrDur for meter.
-*s *e POWER q	// heat (power) to air this subhour: airPower * relLoad.  Member needed in addition to c and dT??
+*s *e POWER q	// heat (power) to air this subhour: airPower * relLoad.  Overdefined (= c*dT), but
+					// stored as its own member for direct access when computing the air handler's fan heat
+					// result, and for use in probes.
 *s *e TEMPDIFF dT	// temp difference due to fan: q/c
 *s *e POWER qAround	// heat to air around motor, if not in air flow, for use re supply fan motor in return air
 
@@ -2219,7 +2225,7 @@ RECORD ZNISUB "zone sub" *SUBSTRUCT
     				// default: closed if cooling in prior hour (cnloads::loadsAfterHour) (see ZNR:znSCF)
 					// Determines choice between window sco/scc, SGDIST sgd_FSC/sfFSC, via cgsolar.cpp.
 					// Pointed to by .cppontrol of SgR entries (whose factors are (neg) closed-shade gain reductions).
-					// Subhourly variablility desirable (rob's opinion); requires duplicating
+					// Subhourly variablility desirable; requires duplicating
 					// loadsHourBeg solar gain code in loadsSubhr with znSC-change trigger.
 
 	*s TEMP_GZ znTH // base heating set point, F (from input, may be modified for autosizing)
@@ -2700,8 +2706,9 @@ RECORD ZNR "zone" *RAT	// zone runtime info RAT.  Set mainly from separate ZNI
     //bStA  			.. b.
     *s *e *hide DBL/*CFLOW*/ cM	// 0 if floating or or active-zhx heat cap flow to zone (after leaks) for current mode (Btuh/F)
     *s *e *hide DBL qM   	// 0 if floating or power of active zhx: q to yeild setpoint (Btuh).
-    *s *e DBL zn_qsHvac 	// subhour total (sensible) power of all hvac, Btuh
+    *s *e DBL zn_qsHvac 	// subhour total (sensible) power of all hvac (including ideal), Btuh
 							//   NB: power (Btuh) q is *subhrDur'd to yield energy (Btu) q's for results.
+    *s *e DBL zn_qsIdeal    // subhour sensible power of ideal heating/cooling, Btuh (>0 = heating, <0 = cooling)
     *s *e DBL zn_qlHvac		// subhour total latent power (Btuh) (moisture * 1061) likewise
     *s *e DBL zn_qlIz		// latent gain from IZXFER sources (infil, vent, and duct leakage), Btuh
 							//   does NOT include HVAC
@@ -2870,16 +2877,20 @@ RECORD ZNRES_IVL_SUB "zone interval results sub" *SUBSTRUCT	// zone interval res
     *array 2 float unMetHrsTol 	// unmet hours (accumulated subhourly, tz excursion > tp_unMetTzTol)
                                 //  [ 0]=heating  [ 1]=cooling
 
-    float qscHvac   // zone accumulated HVAC sensible cooling, Btu (<=0) (OAV not included)
+    float qscHvac   // zone accumulated HVAC sensible cooling, Btu (<=0) (ideal included, OAV not included)
     float qshHvac   // zone accumulated HVAC sensible heating, Btu (>=0)
+    float qscIdeal  // zone accumulated ideal sensible cooling, Btu (<=0) (ideal included, OAV not included)
+    float qshIdeal  // zone accumulated ideal sensible heating, Btu (>=0)
     float qcMech	// zone accumulated total mechanical (sensible + latent) cooling (including HPWH heat extraction), Btu (< 0)
     float qhMech	// zone accumulated total mechanical (sensible + latent) heating (including HPWH heat extraction), Btu (>0)
     float qvMech	// zone accumulated mechanical (OAV) total (sensible + latent) heat gains, Btu (< 0)
     float litDmd	// zone lighting demand and Energy Use, ...
     float litEu   	// ... from GAINs, in addition to posting Eu to meter, re daylighting for NREL. 9-94.
-// floats that track min/max value
+
+    // floats that track min/max values
     *array 2 float unMetMaxTD   // maximum tz excursion below/above setpoint, F
-                                //  [ 0]=heating (<0)  [ 1]=cooling (>0)    
+                                //  [ 0]=heating (<0)  [ 1]=cooling (>0)
+
 *END		// ZNRES_IVL_SUB
 //=============================================================================
 RECORD ZNRES_SUB "zone results sub" *SUBSTRUCT
@@ -3540,7 +3551,8 @@ RECORD RSYS "RSYS" *RAT	// residential HVAC system
 *declare "RC rs_SizeHtASHP( float dsnLoad, float tdbOut);"
 *declare "void rs_DefaultCapNomsIf();"
 *declare "DHWSYS* rs_GetCHDHWSYS() { return rs_pCHDHWSYS; };"
-*declare "RC rs_SetupCHDHW();"
+*declare "RC rs_SetupCHDHW1();"
+*declare "RC rs_SetupCHDHW2();"
 *declare "float rs_CurCapHtCHDHW( float speedF);"
 *declare "enum { rsmOFF, rsmHEAT, rsmCOOL, rsmOAV, rsmCOUNT };"
 
@@ -4243,7 +4255,8 @@ RECORD DHWSYS "DHWSYS" *RAT		// input / runtime DHW system
   *declare "RC ws_EndIvl( int ivl);"
   *declare "void ws_SetMTRPtrs();"
   *declare "float ws_BranchFlow() const;"
-  *declare "RC ws_CheckCHDHWConfig( class RSYS* pRS);"
+  *declare "RC ws_CheckCHDHWConfig( const class RSYS* pRS);"
+  *declare "float ws_GetCHDHWCapMult() const;"
   *declare "float ws_GetCHDHWTSupply() const;"
   *declare "void ws_AccumCHDHWFlowSh( float vol, float tR);"
 
@@ -4261,10 +4274,15 @@ RECORD DHWSYS "DHWSYS" *RAT		// input / runtime DHW system
   *i TI ws_elecMtri;		// meter for system electricity use
   *i TI ws_fuelMtri;		// meter for system fuel use
 
+  *s FLOAT_GEZ ws_fAdjElec; // electricity use adjustment factor, default 1
+                            //   provides default for child DHWHEATER/DHWLOOPHEATER wh_fAdjElec
+  *s FLOAT_GEZ ws_fAdjFuel; // fuel use adjustmentment factor, default 1
+                            //   provides default for child DHWHEATER/DHWLOOPHEATER wh_fAdjFuel
+
 							// energy inputs for current hour, Btuh
 							//   NOTE: values DO NOT include DHWHEATER use
   *h *e FLOAT ws_inElec;	//    electricity (note not kWh)
-  *h *e FLOAT ws_inFuel;	//	  fuel (for generality, always 0?)
+  *h *e FLOAT ws_inFuel;	//	  fuel (for generality, always 0)
   *declare "MTR* ws_pMtrElec; MTR* ws_pMtrFuel;"
 							// runtime pointers to meters, NULL if not accum'ing
 
@@ -4424,7 +4442,7 @@ RECORD DHWSYS "DHWSYS" *RAT		// input / runtime DHW system
   *i DHWBRANCHMODELCH ws_branchModel	// branch model selection
 							//   _T24DHW: prior ACM App-B
 							//   _DRAWWASTE: draw duration increase per ws_drawWaste
-                            //   _DAYWASTE: draw duration increase per ??
+                            //   _DAYWASTE: draw duration increase per ws_dayWasteDrawF[euidx] * ws_dayWasteScale
   *h *array NDHWENDUSESPP FLOAT ws_drawWaste;	// water waste per draw, gal
 							// converts to time added to draw duration
 							//   [ 0] unknown end use
@@ -4505,6 +4523,8 @@ RECORD DHWSYS "DHWSYS" *RAT		// input / runtime DHW system
   *h *e FLOAT ws_DLM;		// distribution loss multiplier (calc'd)
   *h *e FLOAT ws_volRL;		// current hour all-DHWLOOP return volume, gal
   *h *e FLOAT ws_tRL;		// current hour all-DHWLOOP return temp, F
+  *h *e FLOAT ws_loopDeltaT;    // ws_tUse - ws_tRL at end of current hour, F (can be < 0)
+  *h    FLOAT ws_loopDeltaTlh;  // prior hour ws_loopDeltaT (can be < 0)
   *h *e FLOAT ws_HRBL;		// current hour all-DHWLOOPBRANCH losses, Btu
   *h *e FLOAT ws_t24WL;		// current hour all-DHWLOOPBRANCH waste loss volume, gal
 							//    per T24DHW branch model
@@ -4531,7 +4551,7 @@ RECORD DHWSYS "DHWSYS" *RAT		// input / runtime DHW system
 *END		// DHWSYS
 
 //=============================================================================
-RECORD HPWHLINK "HPWHLink" *SUBSTRUCT	// Ecotope's HPWH tank and heater
+RECORD HPWHLINK "HPWHLink" *SUBSTRUCT	// HPWH tank and heater interface
 *prefix hw_
 *excon
 *exdes
@@ -4584,12 +4604,12 @@ RECORD HPWHLINK "HPWHLink" *SUBSTRUCT	// Ecotope's HPWH tank and heater
 									//   corresponds to nodes for HPWH default 12 node setup
 *declare "std::vector< double> hw_pNodePowerExtra_W;"	// runtime extra tank heat linkage to HPWH
 
-*h FLOAT hw_fMixUse;				// factor for draw adjustment re HPWH setpoint > DHWSYS::ws_tUse
-									//   Some HPWHs (e.g. SANCO2) have fixed (high) setpoints
-									//   draws are reduced to balance load at ws_tUse.
-*h FLOAT hw_fMixRL;					// factor for loop return flow adjustment re HPWH setpoint > DHWSYS::ws_tUse
-									//   Some HPWHs (e.g. SANCO2) have fixed (high) setpoints
-									//   Loop return flow is reduced to balance load at ws_tUse.
+*h FLOAT hw_fMixUse;				// mix fraction for DHW use draws to produce ws_tUse
+                                    //   hw_fMixUse from heater.  (1-hw_fMixUse) from mains.
+                                    //   prior tick value used to derive draw passed to HPWH
+*h FLOAT hw_fMixRL;					// mix fraction for DHWLOOP recirculation
+                                    //   hw_fMixRL from heater.  (1-hw_fMixUse) from loop return
+                                    //   prior tick value used to derived draw passed to HPWH
 
 *s *e *array 2 DBL hw_inElec;		// current subhr HPWH electricity use, kWh
 									//   [0]=primary(=compressor or non-HP resistance) + misc
@@ -4597,7 +4617,7 @@ RECORD HPWHLINK "HPWHLink" *SUBSTRUCT	// Ecotope's HPWH tank and heater
 *s *e *array 2 DBL hw_heatAdded;	// current subhr HPWH heat added to water, kWh
 									//   [0]=primary(=compressor or non-HP resistance)
 									//   [1]=resistance backup (iff HP) (not including hw_HPWHxBU)
-*s *e DBL hw_tOut;                  // last tick HPWH outlet temp, C
+*s *e DBL hw_tOut;                  // last tick HPWH outlet temp, F
                                     //   0 if no draw
 *s *e DBL hw_tOutCHDHW;             // last tick output temp available to CHDHW, F
                                     //   0 if no draw
@@ -4827,12 +4847,10 @@ RECORD DHWHEATER "DHWHeater" *RAT	// input / runtime DHW heater
   *h *e DBL wh_totOut;		// cumulative (year to date) total heat delivered to hot water, Btu
 							//   includes wh_qXBU
 
-  *s FLOAT_GEZ wh_fAdjElec; // electricity use adjustment factor
+  *s FLOAT_GEZ wh_fAdjElec; // electricity use adjustment factor, default = parent ws_fAdjElec
                             //   applied to all electricity use (primary, BU, XBU)
-                            //   default 1
-  *s FLOAT_GEZ wh_fAdjFuel; // fuel use adjment factor
+  *s FLOAT_GEZ wh_fAdjFuel; // fuel use adjustment factor, default = parent ws_fAdjFuel
                             //   applied to fuel use
-                            //   default 1
 
 							// energy inputs for current subhour, Btu
 							//   subhour results accumulated here
@@ -4843,7 +4861,6 @@ RECORD DHWHEATER "DHWHeater" *RAT	// input / runtime DHW heater
 								//       (does not include wh_inElecXBUSh)
   *s *e FLOAT wh_inElecXBUSh;	//    XBU "extra" backup (reheating to maintain ws_tUse)
   *s *e FLOAT wh_inFuelSh;		//	  fuel (including wh_pilotPwr)
-    
 
 							// energy inputs for current hour, Btu
 							//   set from analogous subhour values
@@ -5776,7 +5793,7 @@ RECORD COIL "coil sub" *SUBSTRUCT	// COIL SUB RECORD
     *r COILTYCH  coilTy	// coil type choice according to application, as follows.  constant.
     			//  air handler cool coil: NONE (default), ELEC, DX, CHW, ...
     			//  air handler heat coil: NONE (default), ELEC, HW, GAS, OIL, AHP, ...
-    			//     terminal heat coil: NONE (default if no local heat), ELEC (dflt if local heat), HW,  GAS,OIL??...
+    			//     terminal heat coil: NONE (default if no local heat), ELEC (dflt if local heat), HW.
 			// "ELEC COOL COIL" is a testing aid that cools with 100% efficiency & capacity at any temp.
 
     *h OFFAVAILVC sched	// AVAIL when coil available, OFF when disabled, hourly, default AVAIL.
@@ -5860,7 +5877,7 @@ RECORD COOLCOIL "coolCoil sub" *SUBSTRUCT *BASECLASS COIL	/* COOLing COIL SUBREC
     *f FLOAT pydxCaptFLim		//   upper limit for value of pydxCaptF, 8-28-95
     *f *nest PYBIQUAD  pydxEirT 	//  dx energy input for tWbEn and tDbCnd
     *f *nest PYCUBIC   pydxEirUl	//  dx energy in for part load in dx compr-unloading range (minUnldPlr <= plr <= 1).
-    					//  (Adjusts full-load input (eirRat*capt): I claim eir in name is misnomer, rob 5-92).
+    					//  (Adjusts full-load input (eirRat*capt)).
 	    				//     note for minFsldPlr < plr < minUnldPlr, input remains at minUnldPlr's;
     					//          for plr <= minUnldPlr, input does straight line to 0.
 
@@ -6096,14 +6113,14 @@ RECORD CCH "cch sub" *SUBSTRUCT	// Crankcase Heater subRecord for AIRHANDLER
     *i TI mtri		// subscript of meter to which cch energy use is to be recorded, default none.
 
 //CCH setup time
-    //Rob used p not Niles' e for next 2, 10-92:
+    //Uses p not Niles' e for next 2:
      //*r ENERGY e47Off	// energy input during off part of one cycle of ARI 47 degree cycling test, kWh. Niles eCchOffCyc47.
      //*r ENERGY e47On	// .. on ..  Niles eCchOnCyc47.
     *r POWER p47Off	// power input during off part of one cycle of ARI 47 degree cycling test, kWh.
     //*r POWER p47On	// .. on ..  restore if need found.
     *r POWER p17	// power input to crankcase heater in ARI 17 degree continuous operation test, kW. Niles pCch17.
     *r POWER p47	/* ditto 47 degree test. Niles pCch47. p17 and p47 always the same; p47 may be used in code as
-    			   crankcase heater input in any test. ??clarify while coding. */
+    			   crankcase heater input in any test. */
 
 //CCH runtime
     *s *e FRAC frCprOn	/* fraction of time compressor ran this subhour, input to power determination.
@@ -6769,16 +6786,6 @@ RECORD TU "terminal" *RAT		// TERMINAL
     *r FRAC tfanOffLeak		// backdraft leakage when fan off, 0 to .25 of tfanVfDs, constant, dfl .1, or 0 if no fan.
 
     *nest FAN tfan		// terminal fan FAN subrecord.  If tfan.fanType is NONE, other tfan inputs disallowed.
-    		            // the following terminal inputs are in tfan:
-    //FANTYCH tfanType     	// NONE (default), SERIES, or PARALLEL.  constant.  Fan source is return air.
-    // 				// parallel: fan runs when VAV flow low; tfan cfm is added to VAV cfm to get zone cfm.
-    // 				// series always runs; if VAV cfm < tfan cfm, rest comes from RA.
-    //AFLOW_GZ tfanVfDs		// terminal fan design flow (cfm actual air), RQD if fan present.
-    //				// or default to terminal heat design flow? ??
-    //PRESAIR_GZ tfanPress 	// tu fan external static pressure, .05 to 1.0 "H2O, constant, default .3.
-    //FRAC tfanEff		// tu fan/motor/drive combinded efficiency, constant, default .08. .08!?
-    //MTR tfanMtri		// MTR to which energy use is charged 4-11-92
-    //PYCUBIC2 tfanCurvePy	// part-load energy consumption curve coefficients 6-92, default linear
     //// other fan subrecord members for terminal fan are internally set as follows:
     ////  vfMxF: 1.0;  motPos: INFLO;  shaftPwr: default from eff;
     ////  motEff: 1.0: needn't differentiate fan eff from motEff under INFLO.
@@ -7119,7 +7126,7 @@ RECORD CHILLER "chiller" *RAT	// chiller. subobject of COOLPLANT. ChiB, ChB.
 //CHILLER Full-load energy Input Inputs. Full-load power input at various temp conditions is eiFL = cap*chEirDs*chPyEirT(ts,tcnd).
     *f FLOAT_GZ chCop		/* Full-load Coefficient of performance (output Btu/input Btu) @ chTsDs/chTcndDs, reflecting
 				   motor and chiller efficiency. No such Niles input. Converted to chEirDs for internal use.
-				   Default: current minimum erriciency, Bruce to look up ??, meanwhile can use 3 for testing. */
+				   Default: 4.2. */
     *r FLOAT_GZ chEirDs		/* Full-load eir (energy input ratio) @ chTsDs/chTcndDs, relecting motor and chiller efficiency.
     				   Alternate input for chCop; used internally; replaces Niles' eirR (eir at ARI conditions). */
     *r *nest PYBIQUAD chPyEirT 	/* biquad poly (6 float coeffs input) of (chTs, chTcnd) to adjust full-load energy input to
@@ -7227,7 +7234,7 @@ RECORD TOWERPLANT "towerPlant" *RAT	// cooling tower(s) plant: supports COOLPLAN
  					     The water will continue to flow through the towers whose fans are off. */
     *h TEMP_GZ tpTsSp    	// Towers delivered water setpoint temperature (Niles' twoSp).  degrees F, hourly, default 85F.
     *i TI tpMtr   		/* subscript of METER object to which tower fan energy input will be posted,
-    				   category "Aux" (Per Bruce, 8-92).  Cooling towers as modelled have no pumps
+    				   category "Aux".  Cooling towers as modelled have no pumps
     				   and use no energy except to drive their fans. default none. */
  //If towStg is LEAD, the following two apply only to the lead tower; any additional towers are assumed to have ONESPEED fans.
     *f CTTYCH ctTy		// Cooling tower fan control type choice: ONESPEED (default), TWOSPEED, or VARIABLE.
@@ -7235,7 +7242,7 @@ RECORD TOWERPLANT "towerPlant" *RAT	// cooling tower(s) plant: supports COOLPLAN
 /*The rest of the TOWERPLANT input variables apply to each tower in the group;
   the towers are assumed identical except for the single-speed fan on non-lead towers. */
 /*The following two inputs permit computation of the tower fan electrical energy
-  consumption (we only need bhp/eff, but Bruce/Steve say use two inputs): */
+  consumption (we only need bhp/eff, but two separate inputs are used): */
     *f BHP_GZ ctShaftPwr  	/* Shaft power of one tower fan motor. RQD.  User name 'shaftBhp'.
     				   Btuh internally, brake horsepower entered, units stuff converts. */
     *f FRAC_GZ ctMotEff  	// Motor (and drive, if any) efficiency, default 0.88
@@ -7247,18 +7254,17 @@ RECORD TOWERPLANT "towerPlant" *RAT	// cooling tower(s) plant: supports COOLPLAN
     *r *nest PYCUBIC  ctFcVar	// VARIABLE speed fan cubic curve coefficients, default 0,0,0,1
 /* The next 6 TOWERPLANT members specify one-tower performance under a one set of conditions (the "design conditions").
    The conditions should be chosen to be representative of full load operating conditions. */
-    // verify next 3 per tower?? <--- issues2.txt memo sent to Bruce 10-92. *****
     *r POWER_NZ ctCapDs		/* Design capacity, Btuh. (replaces Niles' design water inlet temperature.)
 				   Default is sum of connected loads / ctN, using largest stage in each coolPlant,
 				   design Btu capacity of each HPLOOP heat exchanger. Made negative if entered positive. */
-    *f AFLOW_GZ ctVfDs   	// Design air flow volume rate through tower / full speed fan flow??, cfm, RQD.
+    *f AFLOW_GZ ctVfDs   	// Design air flow volume rate through tower, cfm, RQD. Equal to full-speed fan flow.
     *r H2OFLOW_GZ ctGpmDs	// Design water flow rate, gpm. default: sum of connected heat rejection pump capacities / ctN.
     *f TEMP_GZ ctTDbODs 	// Design outdoor drybulb temperature, F, RQD. (only needed to convert ctVfDs from cfm to lb/hr).
     *f TEMP_GZ ctTWbODs   	// Design outdoor wetbulb temperature, F, RQD.
     *f TEMP_GZ ctTwoDs    	// Design leaving water temperature, F, default 85.
 /* The following 6 TOWERPLANT members give another one-tower performance point, the "Off-design" point.
    Either give either all that don't have defaults, (and not ctK), or none (ctK may then be given). */
-    // verify next 3 per tower?? <--- issues2.txt memo sent to Bruce 10-92. ******
+    // Defaults added after review.
     *r POWER_NZ ctCapOd   	/* Off-design capacity, Btuh. (replaces Niles' design water inlet temperature.)
 				   Default is sum of connected loads / ctN, using largest stage in each coolPlant,
 				   design Btu capacity of each HPLOOP heat exchanger. Made negative if entered positive. */

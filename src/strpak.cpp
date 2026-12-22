@@ -29,7 +29,7 @@ const size_t TMPSTRSZ = 400000;		// size of Tmpstr[].
 static char Tmpstr[ TMPSTRSZ+2];	// buffer.
 // Each allocation is followed by prior TmpstrNx value for rev-order dealloc (strtempPop).
 // +2 extra bytes at end hold flag re overwrite check (obsolete? 7-10)
-static int TmpstrNx = 0;	// Next available byte in Tmpstr[].
+static size_t TmpstrNx = 0;	// Next available byte in Tmpstr[].
 
 // == CULSTR ==
 // Persistent string type that can be manipulated in the CUL realm.
@@ -543,15 +543,25 @@ char* strSpacePad( 		// Pad a string with spaces (e.g. for FORTRAN)
 const char* FC strffix( 	// put a filename in canonical form
 
 	const char* name, 	// input filname
-	const char* ext ) 	// default extension including period
+	const char* ext, 	// default extension including period
+	bool ucFName /*=false*/)	// true: uppercase the file NAME (not its directory path)
+								//   Do not set true for names that will be used to open an existing
+								//   file for reading -- on case-sensitive file systems (e.g. Linux),
+								//   uppercasing breaks the lookup unless the on-disk name happens to be
+								//   all upper case. Appropriate for canonicalizing an OUTPUT file name.
 
-// returns uppercase filename with extension in Tmpstr[]
+// returns filename with extension in Tmpstr[], trimmed and optionally uppercased
 {
-	const char* lastslsh = strrchr( name, '\\');
+	const char* lastslsh = strrchr( name, CSE_DIR_SEP);
 	char* nu = (strrchr( name, '.') <= lastslsh)
 				? strtcat( name, ext, NULL)
 				: strtcat( name, NULL);
-	strTrim( nu, _strupr(nu));		// trim in place (in Tmpstr)
+	strTrim( nu, nu);		// trim in place (in Tmpstr)
+	if (ucFName)
+	{	char* fNamePart = strrchr( nu, CSE_DIR_SEP);	// last dir separator, if any
+		fNamePart = fNamePart ? fNamePart + 1 : nu;	// start of file name (past any dir path)
+		_strupr( fNamePart);				// upper-case file name only, leave dir path as given
+	}
 	return nu;
 }		// strffix
 //-------------------------------------------------------------------
@@ -710,51 +720,6 @@ char* FC strsave(		// update a copy of a string in heap
 	strcpy( p, s);
 	return p;
 }		// strsave
-//-----------------------------------------------------------------------------
-#if 0	// out of service, fix if needed, 3-28-10
-x#ifdef __cplusplus  // BC++ or any C++
-x//========================================================================
-xRC FC strpsave( 	// Save a copy of a string, set pointer, return error code: alternate call for strsave
-x
-x    char * &p,   	// pointer to be set to saved string
-x    const char *s,	// string to save
-x    int erOp )		// error action (IGN, WRN, ABT, etc, cnglob.h) plus: DMFREEOLD bit: free existing memory if p not NULL
-x
-x	// to free the string, use dmfree(p)
-x
-x// returns RCOK ok, else other (non-0) value (if not ABT), message already issued (if not IGN).
-x{
-xRC rc;
-x
-x    rc = dmal( DMPP( p), strlen(s)+1, erop);   	// dmpak.c
-x    if (rc==RCOK)					// rc == RCOK expected from dmpal
-x       strcpy( p, s);
-x    return rc;
-x}		// strpsave
-x#else
-x-// ====================================================================
-x-RC FC strpsave( 	/* Save a copy of a string given pointer to where to store pointer */
-x-
-x-    char **pp,   	// pointer to pointer to be set to saved string
-x-    const char *s,	// string to save
-x-    int erOp )		/* error action (IGN, WRN, ABT, etc, cnglob.h) plus:
-x-			   DMFREEOLD bit: free existing memory if pointer *p not NULL */
-x-
-x-	/* saved string may be accessed *pp. */
-x-
-x-	/* to free the string, use dmpfree(pp) */
-x-
-x-// returns RCOK ok, else other (non-0) value (if not ABT), message already issued (if not IGN).
-x-{
-x-RC rc;
-x-
-x-    rc = dmal( *(void **)pp, strlen(s)+1, erop);	// dmpak.c
-x-    if (rc == RCOK)					// rc == RCOK expected from dmal
-x-       strcpy( *pp, s);
-x-    return rc;
-x-}		/* strpsave */
-x#endif
-#endif	// 3-28-10
 // ====================================================================
 char * FC strtemp(		// allocate n+1 bytes in temp string buffer (Tmpstr[])
 	int n )		// number of bytes needed, less 1 (1 added here eg for null)
@@ -763,12 +728,12 @@ char * FC strtemp(		// allocate n+1 bytes in temp string buffer (Tmpstr[])
 
 {
 	n++;					// for terminal 0: saves many +1's in calls
-	int priorNx = TmpstrNx;				// save for reverse ptr after the new alloc
+	size_t priorNx = TmpstrNx;				// save for reverse ptr after the new alloc
 	if (TmpstrNx + n + sizeof( int) > TMPSTRSZ)	// if full
 		TmpstrNx = 0;				// wrap. else s==Tmpstr+priorNx.
 	char* s = Tmpstr + TmpstrNx;	// pointer to return to caller
 	TmpstrNx += n;					// pass allocated space
-	*(int *)(Tmpstr+TmpstrNx) = priorNx;	// after it put old TmpstrNx value
+	*(int *)(Tmpstr+TmpstrNx) = static_cast<int>(priorNx);	// after it put old TmpstrNx value
 	TmpstrNx += sizeof( int);				// point past that for next call
 	return s;
 }			// strtemp
@@ -789,7 +754,7 @@ char * FC strtempPop( char *anS)	// conditionally deallocate temp string buffer 
 		return anS;
 
 // fetch TmpstrNx value b4 last strtemp
-	int priorNx = *(int *)(Tmpstr + TmpstrNx - sizeof( int));
+	size_t priorNx = *(int *)(Tmpstr + TmpstrNx - sizeof( int));
 	if (priorNx < 0 || priorNx > TMPSTRSZ)	// nop if out of range
 		return anS;				// insurance re bugs or whole Tmpstr[]'s worth of deallocs
 // determine pointer most recent strtemp() returned

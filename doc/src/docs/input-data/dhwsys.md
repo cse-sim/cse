@@ -942,6 +942,22 @@ Specifies electrical parasitic power to represent recirculation pumps or other s
   })
 }}
 
+### wsFAdjElec, wsFAdjFuel
+
+Type: float
+
+Energy use modifiers.  Provide default values for child DHWHEATER/DHWLOOPHEATER whFAdjElec and fuel whFAdjFuel.  
+
+{{
+  member_table({
+    "units": "",
+    "legal_range": "≥ 0", 
+    "default": "1",
+    "required": "No",
+    "variability": "subhourly" 
+  })
+}}
+
 ### wsDrawMaxDur
 
 Type: integer
@@ -994,7 +1010,7 @@ Name of METER object, if any, to which DHWSYS electrical energy use is recorded 
 
 Type: *mtrName*
 
-Name of METER object, if any, to which DHWSYS fuel energy use is recorded (under end use DHW). DHWSYS fuel use is usually (always?) 0, so the primary use of this input is to specify the default whFuelMtr choice for DHWHEATERs in this DHWSYS.
+Name of METER object, if any, to which DHWSYS fuel energy use is recorded (under end use DHW). DHWSYS fuel use is always 0, so the primary use of this input is to specify the default whFuelMtr choice for DHWHEATERs in this DHWSYS.
 
 {{
   member_table({
