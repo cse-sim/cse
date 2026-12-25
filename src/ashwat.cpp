@@ -72,10 +72,8 @@
 // Constants (all static to avoid conflict with possible public variants)
 static const double SMALL_ERROR = 0.000001;
 static const double TKAdd = 273.15;		// degK = degC + TKAdd
-static const double PI = 3.14159265358979;
-static const double PIOVER2 = PI/2.;
-static const double DTOR = PI / 180.;
-static const double RTOD = 180. / PI;
+static const double DTOR = kPi / 180.;
+static const double RTOD = 180. / kPi;
 
 // constant values from http://physics.nist.gov/cuu/Constants/index.html, 1-16-06
 static const double GACC = 9.80665;		// acceleration of gravity (m/sec2)
@@ -561,7 +559,7 @@ double T[ KMAX][ KMAX];
 // INTEGER nPan, I, K, L, iPX
 
 	double X1 = 0.;			//  integration limits
-	double X2 = PIOVER2;
+	double X2 = kPiOver2;
 	int nPan=1;
 	double SUM = 0.;
 	int K;
@@ -2135,12 +2133,12 @@ void RB_BEAM(	// roller blind off-normal properties
 		//  beam total
 		TAU_BT = TAU_BT0 * pow( cos( THETA), TAUBT_EXPO);	//  always 0 - 1
 		//  cutoff angle, radians (angle beyond which total transmittance goes to zero)
-		double THETA_CUTOFF = DTOR*(90. - 25. * cos( TAU_BB0 * PIOVER2));
+		double THETA_CUTOFF = DTOR*(90. - 25. * cos( TAU_BB0 * kPiOver2));
 		if (THETA >= THETA_CUTOFF)
 			TAU_BB = 0.;
 		else
-		{	double TAUBB_EXPO = .6 * pow( cos( TAU_BB0 * PIOVER2),.3);
-			TAU_BB = TAU_BB0 * pow( cos( PIOVER2*THETA/THETA_CUTOFF), TAUBB_EXPO);
+		{	double TAUBB_EXPO = .6 * pow( cos( TAU_BB0 * kPiOver2),.3);
+			TAU_BB = TAU_BB0 * pow( cos( kPiOver2*THETA/THETA_CUTOFF), TAUBB_EXPO);
 			//  BB correlation can produce results slightly larger than BT
 			//  enforce consistency
 			TAU_BB = min( TAU_BT, TAU_BB);
@@ -2314,7 +2312,7 @@ static void IS_BEAM(	// insect screen BB and BD properties
 			TAU_BB = 0.;
 		else
 		{	B = -.45*log( max( TAU_BB0, .01)) + .1;
-			TAU_BB = P01( TAU_BB0 * pow( cos( PIOVER2*THETA/THETA_CUTOFF), B), "IS_BEAM TauBB");
+			TAU_BB = P01( TAU_BB0 * pow( cos( kPiOver2*THETA/THETA_CUTOFF), B), "IS_BEAM TauBB");
 		}
 
 		double expB = -.65 * log( max( TAU_BT0, .01)) + .1;
@@ -4172,7 +4170,7 @@ static void VB_SOL4(	// four surface flat-slat model with slat transmittance
 		Z4 = TAU_SLAT*S / DE;
 	}
 	
-	if (abs(PHI - PIOVER2) < SMALL_ERROR)
+	if (abs(PHI - kPiOver2) < SMALL_ERROR)
 	{	// venetian blind is closed
 		if (W < S)
 		{	// gaps between slats when closed
@@ -4247,7 +4245,7 @@ void VB_SOL6(	// 6 surface flat-slat model with slat transmittance
 	}
 
 //  CHECK TO SEE if VENETIAN BLIND IS CLOSED
-	if (abs(PHI - PIOVER2) < SMALL_ERROR)
+	if (abs(PHI - kPiOver2) < SMALL_ERROR)
 	{	// blind is closed
 		if (W < S)
 		{	// gaps between slats when blind is closed
@@ -4666,7 +4664,7 @@ bool CFSLAYER::cl_DoShadeControl(		// apply shade control
 	// must be consistent with IsControlledShade()
 	if (cl_IsVB() && CNTRL != lscNONE)
 	{	double OMEGA_DEG =		// controlling profile angle
-			  THETA < 0. || THETA >= PI/2. ? -1.	// diffuse only
+			  THETA < 0. || THETA >= kPiOver2 ? -1.	// diffuse only
 			: LTYPE == ltyVBHOR			   ? RTOD * OMEGA_V		// horiz VB
 			:								 RTOD * OMEGA_H;	// vert VB
 		if (cl_VBShadeControl( OMEGA_DEG))
@@ -5226,7 +5224,7 @@ static int Specular_OffNormal(		// specular glazing off-normal property ratios
 {
 	int ret = 2;
 	THETA = abs( THETA);
-	if (THETA > PI/2. - DTOR)
+	if (THETA > kPiOver2 - DTOR)
 	{	// theta > 89 deg
 		RAT_TAU = 0.;
 		RAT_1MR = 0.;

@@ -93,6 +93,7 @@ struct CULT;
 #include <assert.h>
 #include <time.h>
 #include <cmath>
+#include <numbers>
 #include <float.h>
 
 #if defined( USE_STDLIB)
@@ -263,15 +264,15 @@ const int defaultCpl = 78;	// default chars/line, used when Top.repCpl not avail
 
 /*---------------------- global macros and defines -------------------------*/
 // useful constants
-constexpr double kPi=3.14159265358979323846;
-constexpr double k2Pi=2.*kPi;
-constexpr double k4Pi=4.*kPi;
-constexpr double kPiOver2=kPi/2.;
-constexpr double g0Std     = 32.2;			// standard acceleration of gravity (g0 or "little g"), ft/sec2
-constexpr double sigmaSB   = 0.1714e-8;		// stefan-boltzman constant, Btuh/ft2-R4
-constexpr double sigmaSB4  = sigmaSB*4.;	// 4 * ditto
-constexpr double sigmaSBSI = 5.669e-8;		// stefan-boltzman constant, W/m2-K4
-constexpr double tAbs0F						// 0 F in Rankine
+inline constexpr double kPi = std::numbers::pi;
+inline constexpr double k2Pi=2.*kPi;
+inline constexpr double k4Pi=4.*kPi;
+inline constexpr double kPiOver2=kPi/2.;
+inline constexpr double g0Std     = 32.2;			// standard acceleration of gravity (g0 or "little g"), ft/sec2
+inline constexpr double sigmaSB   = 0.1714e-8;		// stefan-boltzman constant, Btuh/ft2-R4
+inline constexpr double sigmaSB4  = sigmaSB*4.;	// 4 * ditto
+inline constexpr double sigmaSBSI = 5.669e-8;		// stefan-boltzman constant, W/m2-K4
+inline constexpr double tAbs0F						// 0 F in Rankine
 #if defined( CZM_COMPARE)
 	= 460.;
 #else
@@ -578,56 +579,56 @@ template <typename T> inline T DEG( T r) {	return T( r*180./kPi); }
 template <typename T> inline T RAD( T d) {	return T( d*kPi/180.); }
 
 // Btuh/ft2-F <--> W/m2-K
-const double cfU = 5.678263;		// W/m2-K per Btuh/ft2-F
+inline constexpr double cfU = 5.678263;		// W/m2-K per Btuh/ft2-F
 inline float UIPtoSI( float u)   { return float( u*cfU); }
 inline double UIPtoSI( double u) { return u*cfU; }
 inline float USItoIP( float u)	 { return float( u/cfU); }
 inline double USItoIP( double u) { return u/cfU; }
 
 // Irradiance Btuh/ft2 <--> W/m2
-const double cfIr = 3.154591;
+inline constexpr double cfIr = 3.154591;
 inline float IrIPtoSI( float ir)   { return float( ir*cfIr); }
 inline double IrIPtoSI( double ir) { return ir*cfIr; }
 inline float IrSItoIP( float ir)	 { return float( ir/cfIr); }
 inline double IrSItoIP( double ir) { return ir/cfIr; }
 
 // length ft <--> m
-const double cfL = 1./3.28084;	// m/ft
+inline constexpr double cfL = 1./3.28084;	// m/ft
 inline float LIPtoSI( float l)   { return float( l*cfL); }
 inline double LIPtoSI( double l) { return l*cfL; }
 inline float LSItoIP( float l)	 { return float( l/cfL); }
 inline double LSItoIP( double l) { return l/cfL; }
 
 // area ft^2 <--> m^2
-const double cfA = cfL*cfL; // m2/ft2
+inline constexpr double cfA = cfL*cfL; // m2/ft2
 inline float AIPtoSI(float a) { return float(a * cfA); }
 inline double AIPtoSI(double a) { return a * cfA; }
 inline float ASItoIP(float a) { return float(a / cfA); }
 inline double ASItoIP(double a) { return a / cfA; }
 
 // Conductivity Btuh-ft/ft2-F <--> W/m-K
-const double cfK = cfU * cfL; // W/m-K per Btuh-ft/ft2-F
+inline constexpr double cfK = cfU * cfL; // W/m-K per Btuh-ft/ft2-F
 inline float KIPtoSI(float k) { return float(k * cfK); }
 inline double KIPtoSI(double k) { return k * cfK; }
 inline float KSItoIP(float k) { return float(k / cfK); }
 inline double KSItoIP(double k) { return k / cfK; }
 
 // Specific Heat Btu/lb-F <--> J/kg-K
-const double cfSH = 4186.8; // J/kg-K per Btu/lb-F (exact)
+inline constexpr double cfSH = 4186.8; // J/kg-K per Btu/lb-F (exact)
 inline float SHIPtoSI(float sh) { return float(sh * cfSH); }
 inline double SHIPtoSI(double sh) { return sh * cfSH; }
 inline float SHSItoIP(float sh) { return float(sh / cfSH); }
 inline double SHSItoIP(double sh) { return sh / cfSH; }
 
 // Density lb/ft3 <--> kg/m3
-const double cfD = 16.0185; // kg/m3 per lb/ft3
+inline constexpr double cfD = 16.0185; // kg/m3 per lb/ft3
 inline float DIPtoSI(float d) { return float(d * cfD); }
 inline double DIPtoSI(double d) { return d * cfD; }
 inline float DSItoIP(float d) { return float(d / cfD); }
 inline double DSItoIP(double d) { return d / cfD; }
 
 // mass flow rate lb/hr <--> kg/s
-const double cfMFR = 0.000126; //
+inline constexpr double cfMFR = 0.000126; //
 inline float MFRIPtoSI(float mfr) { return float(mfr * cfMFR); }
 inline float MFRSItoIP(float mfr) { return mfr * cfMFR; }
 inline double MFRIPtoSI(double mfr) { return float(mfr / cfMFR); }
@@ -635,7 +636,7 @@ inline double MFRSItoIP(double mfr) { return mfr / cfMFR; }
 
 
 // velocity mph <-> m/s
-const double cfV = 1./2.23694;		// m/s / mph
+inline constexpr double cfV = 1./2.23694;		// m/s / mph
 template< typename T> inline T VIPtoSI(T mph) { return T( mph*cfV); }
 template< typename T> inline T VSItoIP(T ms) { return T( ms/cfV); }
 
