@@ -628,12 +628,11 @@ inline float DSItoIP(float d) { return float(d / cfD); }
 inline double DSItoIP(double d) { return d / cfD; }
 
 // mass flow rate lb/hr <--> kg/s
-inline constexpr double cfMFR = 0.000126; //
+inline constexpr double cfMFR = 0.45359237/3600.; // kg/s per lb/hr (exact)
 inline float MFRIPtoSI(float mfr) { return float(mfr * cfMFR); }
-inline float MFRSItoIP(float mfr) { return mfr * cfMFR; }
-inline double MFRIPtoSI(double mfr) { return float(mfr / cfMFR); }
+inline double MFRIPtoSI(double mfr) { return mfr * cfMFR; }
+inline float MFRSItoIP(float mfr) { return float( mfr / cfMFR); }
 inline double MFRSItoIP(double mfr) { return mfr / cfMFR; }
-
 
 // velocity mph <-> m/s
 inline constexpr double cfV = 1./2.23694;		// m/s / mph
