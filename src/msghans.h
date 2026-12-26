@@ -125,9 +125,9 @@
 #define MH_P0044  5044	// "'#endif' corresponding to #if at line %d of file %s not found"
 #define MH_P0045  5045	// "Closing '%c' not found"
 #define MH_P0046  5046	// "Redefinition of '%s'"
-//#define MH_P0047  5047	//
-//#define MH_P0048  5048	//
-//#define MH_P0049  5049	//
+#define MH_P0047  5047	// "'##' cannot be at the beginning or end of a macro definition"
+#define MH_P0048  5048	// "'#' in macro definition must be followed by a parameter name"
+#define MH_P0049  5049	// "Expansion of macro '%s' is too long (more than %d characters)"
 
 // ppcex.cpp 5-14-92
 #define MH_P0050  5050	// "ppcex.cpp:cex() Internal error:\n    parse stack level %d not 1 after constant expression"

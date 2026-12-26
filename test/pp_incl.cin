@@ -1,0 +1,7 @@
+#define INC1 11
+#if 1
+ REPORTCOL colHead="if1" colVal=1 colWid=4
+#else
+ this text is not valid CSE input
+#endif
+#include "pp_incl2.cin"
