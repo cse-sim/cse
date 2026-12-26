@@ -140,34 +140,34 @@ struct IDATE { SI year; SI month; SI mday; SI wday; };
 typedef SI RC;		// Return Code explanations on the return code section
 // RC Return Codes: integers returned by fcns to indicate call outcome
 // 0 indicates all OK so RC can be cumulatively or'd
-const RC RCOK=0;		// fcn succeeded.  code assumes 0 value.
-const RC RCFATAL = -1;	// fcn encountered fatal error; current process should be abandoned.
+inline constexpr RC RCOK=0;		// fcn succeeded.  code assumes 0 value.
+inline constexpr RC RCFATAL = -1;	// fcn encountered fatal error; current process should be abandoned.
 						//   note (RCFATAL | x) == RCFATAL, code may assume
-const RC RCBAD = -2;	// fcn failed -- general
-const RC RCBAD2 = -4;	// alternate failure return, for use where needed; note RCBAD2|RCBAD == RCBAD.
+inline constexpr RC RCBAD = -2;	// fcn failed -- general
+inline constexpr RC RCBAD2 = -4;	// alternate failure return, for use where needed; note RCBAD2|RCBAD == RCBAD.
 // values 1 - 16384	reserved, overlap with MH_xxxx definitions (see msghans.h and ...)
 
 // values > 16384	reserved for local definition and use, e.g. RCUNSET in cueval.h
-const RC RCUNSET = 16385;	// returned by e.g. cuEvalxx if unset data accessed
+inline constexpr RC RCUNSET = 16385;	// returned by e.g. cuEvalxx if unset data accessed
 							//  (eg by probe of a RAT member)
 							// -- caller may want to treat this error differently.
-const RC RCCANNOT = 16386;	// return code for "cannot do it, try another way" (see tryImInProbe())
-const RC RCNOP = 16390;		// fcn did nothing (due to e.g. specific input values)
-const RC RCEOF = 16391;		// indicates end of input when returned by ppRead, ppM, ppC, etc
+inline constexpr RC RCCANNOT = 16386;	// return code for "cannot do it, try another way" (see tryImInProbe())
+inline constexpr RC RCNOP = 16390;		// fcn did nothing (due to e.g. specific input values)
+inline constexpr RC RCEOF = 16391;		// indicates end of input when returned by ppRead, ppM, ppC, etc
 #define CSE_E(f)  { rc = (f); if (rc) return rc; }	// if fcn f returns error, return it to caller.  Note RCOK is 0.
 #define CSE_EF(f) { if (f) return RCBAD; }			// "fast" variant: return RCBAD for any non-RCOK
 
 // SEC additional system error codes -- in addition to c library errno values.
 //   must not conflict with errno values.  See rmkerr:secMsg and xiopak.cpp.
 typedef SI SEC; 		// system error code data type (matches type of msc c library "errno")
-const SEC SECOK = -1;	// system error code for no error
-const SEC SECEOF = -2;	// system error code for EOF (none def by MSC).
-const SEC SECOTHER = -3;	// system error code indicating that an error
+inline constexpr SEC SECOK = -1;	// system error code for no error
+inline constexpr SEC SECEOF = -2;	// system error code for EOF (none def by MSC).
+inline constexpr SEC SECOTHER = -3;	// system error code indicating that an error
 							//   was signalled but errno was not set
-const SEC SECBADFN = -4;	// bad file name, detected in our code (not library).
+inline constexpr SEC SECBADFN = -4;	// bad file name, detected in our code (not library).
 							//	 msc at least has no such msg.  added by rob 1-88. */
-const SEC SECBADRV = -5;	// bad drv letter (xiopak:chdir, likely other uses)
-const SEC SECBADPATH = 2;	// No file or directory
+inline constexpr SEC SECBADRV = -5;	// bad drv letter (xiopak:chdir, likely other uses)
+inline constexpr SEC SECBADPATH = 2;	// No file or directory
 
 typedef SI MH;		// message handle, used in calls to err() and msg(), identifier for msgs in msgtab:msgTbl[]
 
@@ -197,54 +197,54 @@ inline double max(double a, double b, double c, double d, double e, double f) { 
 
 /*--- error reporting and handling options, for rmkerr and its many callers. */
 		// error action: controls error:err response to error
-const int IGN = 0x0001;		// ignore: no message, silently continue execution
-const int INF = 0x0004;		// info
-const int ERR = 0x0000;		// error: msg to screen, error file, and err report if open, continue execution.
+inline constexpr int IGN = 0x0001;		// ignore: no message, silently continue execution
+inline constexpr int INF = 0x0004;		// info
+inline constexpr int ERR = 0x0000;		// error: msg to screen, error file, and err report if open, continue execution.
 							//   0, often omitted.
-const int REG = ERR;
-const int WRN = 0x0002;		// issue msg as ERR, continue
-const int ABT = 0x0003;		// issue msg, abort program.
+inline constexpr int REG = ERR;
+inline constexpr int WRN = 0x0002;		// issue msg as ERR, continue
+inline constexpr int ABT = 0x0003;		// issue msg, abort program.
 // const int KEYP = 0x0002; // keypress bit: on in WRN/ABT, off in IGN/INF/ERR
 							//   eliminated 2-23-2023
-const int ERAMASK = 0x0007;	// mask to clear all option/app bits for testing for IGN/WRN/ABT. general use.
+inline constexpr int ERAMASK = 0x0007;	// mask to clear all option/app bits for testing for IGN/WRN/ABT. general use.
 
-const int PROGERR = 0x0008;		// program error bit: on in PWRN/PABT (removing makes WRN/ABT), off in others.
-const int PERR = ERR | PROGERR;	// program error (different msg wording) ERR
-const int PWRN = WRN | PROGERR;	// program error WRN
-const int PABT = ABT | PROGERR;	// program error ABT
-const int NOPREF = 0x0010;		// do not add "Error: "/"Program Error: " prefix to message text. 2-94.
-const int SYSMSG = 0x0020;		// Do GetLastError(), add system error msg
-const int SHOFNLN = 0x0040;		// show input file name and line # (orMsg)
-const int RTMSG = 0x0080;		// runtime format (include day/hour info in msg) (orMsg)
-const int IGNX = 0x0100;		// "extra ignore" -- no msg, do not return RCBAD (orMsg)
-const int ERRRT = ERR | RTMSG;
-const int WRNRT = WRN | RTMSG;
+inline constexpr int PROGERR = 0x0008;		// program error bit: on in PWRN/PABT (removing makes WRN/ABT), off in others.
+inline constexpr int PERR = ERR | PROGERR;	// program error (different msg wording) ERR
+inline constexpr int PWRN = WRN | PROGERR;	// program error WRN
+inline constexpr int PABT = ABT | PROGERR;	// program error ABT
+inline constexpr int NOPREF = 0x0010;		// do not add "Error: "/"Program Error: " prefix to message text. 2-94.
+inline constexpr int SYSMSG = 0x0020;		// Do GetLastError(), add system error msg
+inline constexpr int SHOFNLN = 0x0040;		// show input file name and line # (orMsg)
+inline constexpr int RTMSG = 0x0080;		// runtime format (include day/hour info in msg) (orMsg)
+inline constexpr int IGNX = 0x0100;		// "extra ignore" -- no msg, do not return RCBAD (orMsg)
+inline constexpr int ERRRT = ERR | RTMSG;
+inline constexpr int WRNRT = WRN | RTMSG;
 
 enum class MSGTY { msgtyUNKNOWN = 0, msgtyERROR, msgtyWARNING, msgtyINFO, msgtyDEBUG };
 
 // options for rmkErr:screen() and :logit() remark display
-const int NONL = 0x1000;	// do NOT force remark to the beginning of its own line (default: start each message on new line)
-const int DASHES = 0x2000;	// separate this remark from preceding & following message with ------------
-const int NOSCRN = 0x4000;	// logit: do not also display on screen
-const int QUIETIF = 0x8000;	// screen: do not display if zn screenQuiet (rmkErr.cpp)
+inline constexpr int NONL = 0x1000;	// do NOT force remark to the beginning of its own line (default: start each message on new line)
+inline constexpr int DASHES = 0x2000;	// separate this remark from preceding & following message with ------------
+inline constexpr int NOSCRN = 0x4000;	// logit: do not also display on screen
+inline constexpr int QUIETIF = 0x8000;	// screen: do not display if zn screenQuiet (rmkErr.cpp)
 
 // options for errI() isWarn
-const int NOERRFILE = 0x1000;	// do NOT write message to error file (override default behavior)
-const int NOREPORT = 0x2000;	// do NOT write message to report file (override default behavior)
+inline constexpr int NOERRFILE = 0x1000;	// do NOT write message to error file (override default behavior)
+inline constexpr int NOREPORT = 0x2000;	// do NOT write message to report file (override default behavior)
 // const int NOSCRN = 0x4000;	// do NOT write message to screen (override default behavior)
 
 
 // application option bits in same argument word as error action.
 // Options for specific functions are defined in other .h files in terms of
 // the following                ---------- users include ------
-const int EROP1 = 0x010000;	//  vrpak.h  dmpak.h  xiopak.h    [ratpak.h]
-const int EROP2 = 0x020000;	//  vrpak.h  dmpak.h  [xiopak.h]  sytb.cpp
-const int EROP3 = 0x040000;	//  vrpak.h  wfpak.h  [xiopak.h]
-const int EROP4 = 0x080000;	//  vrpak.h  wfpak.h
-const int EROP5 = 0x100000;	//  vrpak.h  wfpak.h
-const int EROP6 = 0x200000;	//  vrpak.h  yacam.h
-const int EROP7 = 0x400000;	//  pgpak.h  [ratpak]
-const int EROMASK = 0xff0000;	// mask for application option bits
+inline constexpr int EROP1 = 0x010000;	//  vrpak.h  dmpak.h  xiopak.h    [ratpak.h]
+inline constexpr int EROP2 = 0x020000;	//  vrpak.h  dmpak.h  [xiopak.h]  sytb.cpp
+inline constexpr int EROP3 = 0x040000;	//  vrpak.h  wfpak.h  [xiopak.h]
+inline constexpr int EROP4 = 0x080000;	//  vrpak.h  wfpak.h
+inline constexpr int EROP5 = 0x100000;	//  vrpak.h  wfpak.h
+inline constexpr int EROP6 = 0x200000;	//  vrpak.h  yacam.h
+inline constexpr int EROP7 = 0x400000;	//  pgpak.h  [ratpak]
+inline constexpr int EROMASK = 0xff0000;	// mask for application option bits
 
 /*----------------------------- constants ----------------------------------*/
 #define TRUE 1
@@ -252,7 +252,7 @@ const int EROMASK = 0xff0000;	// mask for application option bits
 
 /*---------------------  Definitions for CSE headers ------------------------*/
 typedef void* DMP;	// Dynamic memory block pointer: ptr to any type, record struct, etc, of caller's
-const int defaultCpl = 78;	// default chars/line, used when Top.repCpl not available
+inline constexpr int defaultCpl = 78;	// default chars/line, used when Top.repCpl not available
 							//   see getCpl()
 						
 /*-----------------------------  CSE headers --------------------------------*/
@@ -299,7 +299,7 @@ extern bool WfCheck(const char*);
 #endif
 
 // floating point compare
-const double ABOUT0 = 0.001;
+inline constexpr double ABOUT0 = 0.001;
 template< typename T> inline int fAboutEqual(T a, T b) { return fabs(a-b) < ABOUT0; }
 template< typename T> inline T frDiff( T a, T b, T tolAbs=T(.00001))
 {	T d=abs(a-b);
@@ -651,27 +651,27 @@ inline float AMFtoAVF2( float amf) { return amf * 60.f / .075f;  }
 
 
 // Powers of 10
-const int PTENSIZE = 21;			// # of pwrs of 10 in Pten array
-const double Pten[PTENSIZE] = {1.,10.,1e2,1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,1e12,1e13,1e14,1e15,1e16,1e17,1e18,1e19,1e20};
-const int NPTENSIZE = 21;			// # of negative pwrs of 10 in NPten array
-const double NPten[NPTENSIZE] = {1.,.1,.01,1e-3,1e-4,1e-5,1e-6,1e-7,1e-8,1e-9,1e-10,1e-11,1e-12,1e-13,1e-14,1e-15,1e-16,1e-17,1e-18,1e-19,1e-20 };
+inline constexpr int PTENSIZE = 21;			// # of pwrs of 10 in Pten array
+inline constexpr double Pten[PTENSIZE] = {1.,10.,1e2,1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10,1e11,1e12,1e13,1e14,1e15,1e16,1e17,1e18,1e19,1e20};
+inline constexpr int NPTENSIZE = 21;			// # of negative pwrs of 10 in NPten array
+inline constexpr double NPten[NPTENSIZE] = {1.,.1,.01,1e-3,1e-4,1e-5,1e-6,1e-7,1e-8,1e-9,1e-10,1e-11,1e-12,1e-13,1e-14,1e-15,1e-16,1e-17,1e-18,1e-19,1e-20 };
 
-const float FHuge = float(1.E38);	// Handy large (not strictly largest) value used for x/0,
+inline constexpr float FHuge = float(1.E38);	// Handy large (not strictly largest) value used for x/0,
 									// search initializations, etc.  Single defn for portability and code clarity.
 
 // Physical constants
 #if 1
-const float BtuperWh    =  3.41214f;	// Btu per Wh
-const float BtuperkWh   =  3412.14f;	// Btu per kWh
-const float waterRhoCp = 8.29018282f;	// water volumetric weight, lb/gal
+inline constexpr float BtuperWh    =  3.41214f;	// Btu per Wh
+inline constexpr float BtuperkWh   =  3412.14f;	// Btu per kWh
+inline constexpr float waterRhoCp = 8.29018282f;	// water volumetric weight, lb/gal
 										//    = volumetric heat capacity, Btu/gal-F
 										// 30 C (85 F) value used, appropriate for DHW calcs
 #else
-const float BtuperWh = 3.413f;	// Btu per Wh
-const float BtuperkWh = 3413.f;	// Btu per kWh
-const float waterRhoCp = 8.345f;
+inline constexpr float BtuperWh = 3.413f;	// Btu per Wh
+inline constexpr float BtuperkWh = 3413.f;	// Btu per kWh
+inline constexpr float waterRhoCp = 8.345f;
 #endif
-const float galPerFt3 = 7.48052f;		// gal per cubic foot
+inline constexpr float galPerFt3 = 7.48052f;		// gal per cubic foot
 
 #if 0	// obsolete
 x const float SrcMultElect = 3.f;	// Source multiplier for electrical energy (California CEC value)
@@ -714,20 +714,20 @@ bool DbDo( DWORD oMsk, int options=0);
 // debugging option bits
 //   re control of conditional DbPrintf()s
 // const DWORD dbdALWAYS = 1;	// defined in rmkerr.h
-const DWORD dbdCULT = 4;		// CULT input tables
-const DWORD dbdCONSTANTS = 8;	// various constants
-const DWORD dbdAIRNET = 16;
-const DWORD dbdMASS = 32;
-const DWORD dbdZM = 64;			// main zone model debug print control
-const DWORD dbdDUCT = 128;		// duct model
-const DWORD dbdHPWH = 256;		// heat pump water heater (writes to external CSV)
-const DWORD dbdRADX = 512;		// radiant exchange and SGDIST
-const DWORD dbdRCM = 1024;		// radiant/convective model details
-const DWORD dbdIZ  = 2048;		// selected interzone info
-const DWORD dbdSGDIST = 4096;	// solar gain distrib
-const DWORD dbdASHWAT = 8192;	// ASHWAT call/return
+inline constexpr DWORD dbdCULT = 4;		// CULT input tables
+inline constexpr DWORD dbdCONSTANTS = 8;	// various constants
+inline constexpr DWORD dbdAIRNET = 16;
+inline constexpr DWORD dbdMASS = 32;
+inline constexpr DWORD dbdZM = 64;			// main zone model debug print control
+inline constexpr DWORD dbdDUCT = 128;		// duct model
+inline constexpr DWORD dbdHPWH = 256;		// heat pump water heater (writes to external CSV)
+inline constexpr DWORD dbdRADX = 512;		// radiant exchange and SGDIST
+inline constexpr DWORD dbdRCM = 1024;		// radiant/convective model details
+inline constexpr DWORD dbdIZ  = 2048;		// selected interzone info
+inline constexpr DWORD dbdSGDIST = 4096;	// solar gain distrib
+inline constexpr DWORD dbdASHWAT = 8192;	// ASHWAT call/return
 // const DWORD dbdCOMFORT = 16384;	// Comfort model values (minimal as of 1-11)
-const DWORD dbdSBC = 16384;		// surface conditions
+inline constexpr DWORD dbdSBC = 16384;		// surface conditions
 // NOTE: max value = 32768 due to USI limit for expression values
 //       workaround: create additional user-settable values
 //       shift / combine these values in tp_SetDbMask()
