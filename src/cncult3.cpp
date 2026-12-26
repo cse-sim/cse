@@ -1335,8 +1335,6 @@ x				printf( "Mismatch\n");
 #pragma optimize( "", on)
 #endif
 //-----------------------------------------------------------------------------
-// #undef CZM_COMPARE		// #define in cndefns.h to use exact CZM values re result comparison
-//-----------------------------------------------------------------------------
 RC ZNR::zn_RadX()
 
 // see Carroll, J. A., 1980a, "An MRT method of computing radiant energy exchange in rooms"
@@ -1367,13 +1365,6 @@ RC ZNR::zn_RadX()
 	//   default-default = 70 F and 60% RH 9-10
 	tz = Top.refTemp;
 	zn_relHum = Top.refRH;
-#if defined( CZM_COMPARE)
-	// match hard-coded CZM.BAS assumptions
-	//   facilitates results comparison 10-10
-	tz = 70.f;
-	zn_relHum = .5f;
-	voaM = 2.5f;
-#endif
 
 	zn_airRadXC1 = 0.08 * zn_surfEpsLWAvg * zn_surfA;
 	zn_airRadXC2 = 4. * voaM * patm / zn_surfEpsLWAvg;
@@ -1432,14 +1423,9 @@ RC ZNR::zn_RadX()
 
 #if defined( DEBUGDUMP)
 	if (DbDo( dbdRADX|dbdCONSTANTS))
-	{	DbPrintf( "%s RadX%s\n"
+	{	DbPrintf( "%s RadX\n"
 			"Surf             area   epsLW     Fp   absSlr     F\n",
-			Name(),
-#if defined( CZM_COMPARE)
-			"  CZM_COMPARE defined");
-#else
-			"");
-#endif
+			Name());
 		double airRadXeps = zn_surfA > 0. ? zn_airRadXArea/zn_surfA : 0.;
 		const char* fmt="%-12s  %7.1f   %5.3f  %5.3f  %7.3f %5.3f\n";
 		DbPrintf( fmt, "Air",  zn_airRadXArea, airRadXeps, zn_FAir, 0., 1.);
