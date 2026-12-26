@@ -1,0 +1,51 @@
+// pp_errors.cse: preprocessor errors
+//   Each is reported and preprocessing continues, so all are found in one run.
+//   Line numbers of #if's below appear in messages checked in CMakeLists.txt.
+//   Missing #endif is reported only at end of file: see pp_endif_missing_error.cse.
+
+// #else without #if: P0032
+#else
+
+// #endif without #if: P0034
+#endif
+
+// second #else for one #if: P0033
+#if 1
+#else
+#else
+#endif
+
+// #elif after #else: P0037
+#if 0
+#else
+#elif 1
+#endif
+
+// #define of a defined name with a different body: P5046 (an identical #define is allowed; see pp.cse)
+#define X 1
+#define X 2
+
+// ## at start or end of macro definition: P0047
+#define PASTEBEG( a) ## a
+#define PASTEEND( a) a ##
+
+// # not followed by a parameter name: P0048
+#define STRBAD( a) # b
+
+// expansion of macro using # or ## exceeds maximum length: P0049
+#define TOOLONG( a) #a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a \
+ a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a 
+
+ WfName="../CTZ12S13B.CSW"
+ TOOLONG( 1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567+1234567)
+ RUN

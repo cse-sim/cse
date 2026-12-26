@@ -1,0 +1,174 @@
+// pp.cse: test of preprocessor
+//   1. # (stringize) and ## (token paste) operators
+//   2. #include files whose first line is a preprocessor command
+//   3. preprocessor commands
+//   Results appear in one UDT report for each group.
+//   Error cases are in error_handling/pp_errors.cse and pp_endif_missing_error.cse.
+
+ WfName="CTZ12S13B.CSW"
+
+//======== 1. # and ## operators ========
+//   results appear in report title, column heads, and column values
+
+#define STR( x) #x
+#define XSTR( x) STR( x)			// expands x, then quotes it
+#define CAT( a, b) a##b
+#define CAT3( a, b, c) a ## b ## c
+#define PRE( a, b) x a ## b
+#define MID( a, b, c) a b##c
+#define VAL 5
+#define OB 1 ## 2					// object-like macro paste: 12
+#define COL( v, w) REPORTCOL colHead=#v colVal=v colWid=w	// arg used with # and plainly
+
+ REPORT rpType=UDT rpFreq=Year rpCPL=-1 CAT( rp, Title)=STR( Preprocessor # and ## test)
+ REPORTCOL colHead=STR( STR) colVal=STR(  "a\b"   q  ) colWid=10	// "a\b" q
+ REPORTCOL colHead=STR( XSTR) colVal=XSTR( VAL) colWid=4			// "5"
+ REPORTCOL colHead=STR( STRV) colVal=STR( VAL) colWid=4			// "VAL": # arg not expanded
+ REPORTCOL colHead=STR( fn) colVal=STR( f( a, b) ) colWid=8		// "f( a, b)"
+ REPORTCOL colHead=STR( cmt) colVal=STR( /*c1*/ x /*c2*/ y) colWid=4	// "x y"
+ REPORTCOL colHead=STR( nul) colVal=STR() colWid=3				// ""
+ REPORTCOL colHead=STR( XCAT) colVal=XSTR( CAT( 4, 2)) colWid=4	// "42"
+ REPORTCOL colHead=STR( CAT) colVal=CAT( 1, 5) colWid=4			// 15
+ REPORTCOL colHead=STR( CATV) colVal=CAT( V, AL) colWid=4		// VAL, rescanned: 5
+ REPORTCOL colHead=STR( CAT0) colVal=CAT( , 7) colWid=4			// 7: empty operand
+ REPORTCOL colHead=STR( PRE0) colVal=XSTR( PRE( , 7)) colWid=4	// "x 7": space before empty left operand kept
+ REPORTCOL colHead=STR( PRE) colVal=XSTR( PRE( 6, 7)) colWid=4	// "x 67"
+ REPORTCOL colHead=STR( MID0) colVal=XSTR( MID( p, , q)) colWid=4	// "p q"
+ REPORTCOL colHead=STR( CAT3) colVal=CAT3( 1, 2 , 3) colWid=4	// 123
+ REPORTCOL colHead=STR( OB) colVal=OB colWid=4					// 12
+ COL( VAL, 4)													// colHead "VAL", colVal 5
+ COL( CAT( 6, 7), 8)											// colHead "CAT( 6, 7)", colVal 67
+
+//======== 2. #include ========
+//   pp_incl.cin and (nested) pp_incl2.cin both begin with '#' on line 1, no leading blank line.
+//   Formerly the 1st line of an included file was not recognized as a # command.
+
+ REPORT rpType=UDT rpFreq=Year rpCPL=-1 rpTitle="Preprocessor include starting with #"
+#include "pp_incl.cin"
+ REPORTCOL colHead="INC1" colVal=INC1 colWid=5		// 11, #defined on line 1 of pp_incl.cin
+ REPORTCOL colHead="INC2" colVal=INC2 colWid=5		// 22, #defined in #if on line 1 of pp_incl2.cin
+
+//======== 3. commands ========
+//   #define, #undef, #redefine, #clear, #ifdef, #ifndef, #if/#elif/#else/#endif, defined()
+//   Conditional tests show 1 when the expected branch is taken, 0 when not.
+//   Must be last: ends with #clear, which deletes all definitions.
+
+#define CCOL( hd, vl) REPORTCOL colHead=hd colVal=vl colWid=5
+
+ REPORT rpType=UDT rpFreq=Year rpCPL=-1 rpTitle="Preprocessor commands test"
+
+// #undef
+#define A 1
+#undef A
+#ifdef A
+ CCOL( "undef", 0)
+#else
+ CCOL( "undef", 1)				// 1: A no longer defined
+#endif
+#undef NEVERDEF					// not an error: #undef of undefined name
+
+// #define: identical redefinition is not an error
+#define B 2
+#define B 2
+ CCOL( "dup", B)					// 2
+
+// names are case-insensitive
+#define MixCase 3
+ CCOL( "case", mixcase)			// 3
+
+// #redefine: value change, form change, undefined name
+#define V 1
+ CCOL( "V1", V)					// 1
+#redefine V 2
+ CCOL( "V2", V)					// 2: value at point of use
+#redefine V( a) (a*10)
+ CCOL( "Vfn", V( 3))				// 30: object-like -> function-like
+#redefine V 4
+ CCOL( "Vobj", V)				// 4: function-like -> object-like
+#redefine NEWV 5
+ CCOL( "newV", NEWV)				// 5: #redefine of undefined name
+
+// #ifdef, #ifndef, defined()
+#define D						// empty body: still "defined"
+#ifdef D
+ CCOL( "ifdef", 1)
+#else
+ CCOL( "ifdef", 0)
+#endif
+#ifndef NOTDEF
+ CCOL( "ifndf", 1)
+#else
+ CCOL( "ifndf", 0)
+#endif
+#if defined( D) & !defined( NOTDEF)	// & and |: #if has no && or ||
+ CCOL( "dfAnd", 1)
+#else
+ CCOL( "dfAnd", 0)
+#endif
+#if defined( NOTDEF) | defined( d)	// d: case-insensitive
+ CCOL( "dfOr", 1)
+#else
+ CCOL( "dfOr", 0)
+#endif
+
+// #if / #elif / #else chain: each branch selected in turn
+#define SEL( n) ((n)==1 ? 11 : (n)==2 ? 22 : 33)
+#define N 1
+#if N == 1
+ CCOL( "elif1", SEL( N))			// 11
+#elif N == 2
+ CCOL( "elif1", 0)
+#else
+ CCOL( "elif1", 0)
+#endif
+#redefine N 2
+#if N == 1
+ CCOL( "elif2", 0)
+#elif N == 2
+ CCOL( "elif2", SEL( N))			// 22
+#else
+ CCOL( "elif2", 0)
+#endif
+#redefine N 3
+#if N == 1
+ CCOL( "elif3", 0)
+#elif N == 2
+ CCOL( "elif3", 0)
+#else
+ CCOL( "elif3", SEL( N))			// 33
+#endif
+
+// #if expression: arithmetic, comparison, ?:, hex constant
+#if (2 + 3*4 == 14) & (7/2 == 3) & (1 ? 1 : 0) & !(5 < 4) & (0x10 == 16)
+ CCOL( "expr", 1)
+#else
+ CCOL( "expr", 0)
+#endif
+
+// nesting: commands inside a false region are not executed, #endif's still matched
+#if 0
+  #if 1
+    #define INFALSE 1
+  #else
+    #define INFALSE 2
+  #endif
+  #undef D
+#elif 1
+  #ifdef INFALSE
+ CCOL( "nest", 0)
+  #elif defined( D)
+ CCOL( "nest", 1)				// 1: INFALSE not defined, D not undefined
+  #endif
+#endif
+
+// #clear deletes all definitions, including CCOL
+#define C1 1
+#clear
+#if defined( C1) | defined( CCOL) | defined( V)
+ REPORTCOL colHead="clear" colVal=0 colWid=5
+#else
+ REPORTCOL colHead="clear" colVal=1 colWid=5
+#endif
+
+ RUN
+ $EOF
