@@ -99,6 +99,8 @@ struct INSTK
 	void /*DEFINE*/ *theDef;	// NULL or macro DEFINE block, from symol table, in heap (for arg names)
 	char **argV;		// NULL or ptr to nA macro arg value ptrs + NULL
 };
+const size_t MACEXPMAX = 65533;	// max length of macro expansion built by macSubst(): INSTK subscripts are USI.
+								//   (2 less than USI max: ppmScan can add 2 chars to terminate comment.)
 #define INDEPTH 20				// max nested sum: in_file+#includes+macros+args. Overflow (macOpen) is messy.
 static INSTK inStk[ INDEPTH] = { { tyNul } };  	// the source stack
 static INSTK* is = 0; 				// &inStk[inDepth-1]: curr inStk entry
@@ -1167,6 +1169,10 @@ LOCAL RC FC ppmId( SI *pRescan)
 				for (int i = 0; i < theDef2->nA; i++)	// args are no longer needed
 					dmfree( DMPP( argV[ i]));
 				dmfree( DMPP( argV));
+				if (sx.size() > MACEXPMAX)
+				{	ppErr( MH_P0049, theDef2->id, static_cast<int>(MACEXPMAX));	// "Expansion of macro '%s' is too long (more than %d characters)"
+					sx.clear();			// let compilation continue with empty expansion
+				}
 				char* text = strsave( sx.c_str());	// dm block, dmfree'd by ppClI
 				rc = macOpen( theDef2->id, text, NULL, NULL, tyMacro);
 				if (rc)
@@ -1424,9 +1430,12 @@ LOCAL void macSubst(		// build macro expansion with # and ## applied
 	const char* p = body;
 	const char* tok;
 	bool pasteRight = false;	// true after ##: omit whitespace, left-trim arg value
+	size_t tokBeg = out.size();	// where most recent token's text begins in out (left operand if ## is next)
 	for ( ; ; )
 	{
 		MTOK ty = macTok( p, tok);
+		if (ty != mtSpace && ty != mtHashHash)
+			tokBeg = out.size();
 		int k;
 		switch (ty)
 		{
@@ -1439,7 +1448,9 @@ LOCAL void macSubst(		// build macro expansion with # and ## applied
 			continue;			// pasteRight unchanged
 
 		case mtHashHash:		// paste: drop whitespace both sides of ##
-			while (!out.empty() && isspaceW( out.back()))
+			// don't trim past start of left operand: if it is empty, whitespace before it
+			//   separates the result from the preceding token
+			while (out.size() > tokBeg && isspaceW( out.back()))
 				out.pop_back();
 			pasteRight = true;
 			continue;

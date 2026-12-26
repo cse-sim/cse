@@ -23,15 +23,15 @@ Monthly Energy Balance, Sum of Zones
 
 Preprocessor # and ## test
 
- STR        XSTR STRV fn       cmt  nul XCAT  CAT CATV CAT0 CAT3   OB  VAL CAT( 6, 7)
- ---------- ---- ---- -------- ---- --- ---- ---- ---- ---- ---- ---- ---- --------
- "a\b" q    5    VAL  f( a, b) x y      42     15    5    7  123   12    5    67
+ STR        XSTR STRV fn       cmt  nul XCAT  CAT CATV CAT0 PRE0 PRE  MID0 CAT3   OB  VAL CAT( 6, 7)
+ ---------- ---- ---- -------- ---- --- ---- ---- ---- ---- ---- ---- ---- ---- ---- ---- --------
+ "a\b" q    5    VAL  f( a, b) x y      42     15    5    7 x 7  x 67 p q   123   12    5    67
 
 
 
-!Log for Run 001:
+! Log for Run 001:
 
-!CSE 1.0.1+preprop-args.df02556d.3.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+preprop-args.6ee1e0fb.8.dirty for Windows 64-bit (MSVC)
 
 
 
@@ -44,6 +44,8 @@ Input for Run 001:
 #       #define XSTR( x) STR( x)			// expands x, then quotes it
 #       #define CAT( a, b) a##b
 #       #define CAT3( a, b, c) a ## b ## c
+#       #define PRE( a, b) x a ## b
+#       #define MID( a, b, c) a b##c
 #       #define VAL 5
 #       #define OB 1 ## 2					// object-like macro paste: 12
 #       #define COL( v, w) REPORTCOL colHead=#v colVal=v colWid=w	// arg used with # and plainly
@@ -61,6 +63,9 @@ Input for Run 001:
          REPORTCOL colHead=STR( CAT) colVal=CAT( 1, 5) colWid=4			// 15
          REPORTCOL colHead=STR( CATV) colVal=CAT( V, AL) colWid=4		// VAL, rescanned: 5
          REPORTCOL colHead=STR( CAT0) colVal=CAT( , 7) colWid=4			// 7: empty operand
+         REPORTCOL colHead=STR( PRE0) colVal=XSTR( PRE( , 7)) colWid=4	// "x 7": space before empty left operand kept
+         REPORTCOL colHead=STR( PRE) colVal=XSTR( PRE( 6, 7)) colWid=4	// "x 67"
+         REPORTCOL colHead=STR( MID0) colVal=XSTR( MID( p, , q)) colWid=4	// "p q"
          REPORTCOL colHead=STR( CAT3) colVal=CAT3( 1, 2 , 3) colWid=4	// 123
          REPORTCOL colHead=STR( OB) colVal=OB colWid=4					// 12
          COL( VAL, 4)													// colHead "VAL", colVal 5
@@ -71,18 +76,18 @@ Input for Run 001:
 
 
 
-!CSE 1.0.1+preprop-args.df02556d.3.dirty for Windows 64-bit (MSVC) run(s) done: Sat 19-Dec-26   5:02:02 pm
+! CSE 1.0.1+preprop-args.6ee1e0fb.8.dirty for Windows 64-bit (MSVC) run(s) done: Sat 26-Dec-26   1:48:51 pm
 
-!Executable:   d:\cse\builds\cse-msvc-64.exe
-!              19-Dec-26   5:00 pm   (VS 14.29    5281792 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
-!Command line: -x! -b -t1 pp_ops
-!Input file:   D:\cse\test\pp_ops.cse
-!Report file:  D:\cse\test\pp_ops.rep
+! Executable:   d:\cse\.claude\worktrees\preprop-args\builds\cse-msvc-64.exe
+!               26-Dec-26   1:48 pm   (VS 14.29    5280768 bytes)  (HPWH 2.0.0)
+! Command line: -x!  -b -t1 pp_ops
+! Input file:   D:\cse\.claude\worktrees\preprop-args\test\pp_ops.cse
+! Report file:  D:\cse\.claude\worktrees\preprop-args\test\pp_ops.rep
 
-!Timing info --
+! Timing info --
 
-!               Input:  Time = 0.01     Calls = 1         T/C = 0.0140
-!          AutoSizing:  Time = 0.00     Calls = 0         T/C = 0.0000
-!          Simulation:  Time = 0.02     Calls = 1         T/C = 0.0160
-!             Reports:  Time = 0.00     Calls = 1         T/C = 0.0010
-!               Total:  Time = 0.03     Calls = 1         T/C = 0.0310
+!                Input:  Time = 0.01     Calls = 1         T/C = 0.0150
+!           AutoSizing:  Time = 0.00     Calls = 0         T/C = 0.0000
+!           Simulation:  Time = 0.02     Calls = 1         T/C = 0.0160
+!              Reports:  Time = 0.00     Calls = 1         T/C = 0.0020
+!                Total:  Time = 0.04     Calls = 1         T/C = 0.0360

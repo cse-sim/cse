@@ -183,6 +183,7 @@ x  { MH_T0003, "\nReport file name: %s" },
 	{ MH_P0046, "P5046: Redefinition of '%s'" },
 	{ MH_P0047, "P0047: '##' cannot be at the beginning or end of a macro definition" },
 	{ MH_P0048, "P0048: '#' in macro definition must be followed by a parameter name" },
+	{ MH_P0049, "P0049: Expansion of macro '%s' is too long (more than %d characters)" },
 
 // ppcex.cpp  5-14-92 },
 	{ MH_P0050, "P0050: ppcex.cpp:cex() Internal error:\n    parse stack level %d not 1 after constant expression" },
