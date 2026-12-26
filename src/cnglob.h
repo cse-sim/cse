@@ -272,12 +272,7 @@ inline constexpr double g0Std     = 32.2;			// standard acceleration of gravity 
 inline constexpr double sigmaSB   = 0.1714e-8;		// stefan-boltzman constant, Btuh/ft2-R4
 inline constexpr double sigmaSB4  = sigmaSB*4.;	// 4 * ditto
 inline constexpr double sigmaSBSI = 5.669e-8;		// stefan-boltzman constant, W/m2-K4
-inline constexpr double tAbs0F						// 0 F in Rankine
-#if defined( CZM_COMPARE)
-	= 460.;
-#else
-	= 459.67;
-#endif
+inline constexpr double tAbs0F    = 459.67;		// 0 F in Rankine
 
 /*------------------------------- math -------------------------------------*/
 // error handling
