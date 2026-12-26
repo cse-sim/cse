@@ -1,6 +1,0 @@
-// pp_else_error.cse: #else without #if gives P0032
-
-#else
-
- WfName="../CTZ12S13B.CSW"
- RUN

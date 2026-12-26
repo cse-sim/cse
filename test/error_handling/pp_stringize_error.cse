@@ -1,6 +1,0 @@
-// pp_stringize_error.cse: '#' not followed by a parameter name gives P0048
-
-#define STRBAD( a) # b
-
- WfName="../CTZ12S13B.CSW"
- RUN

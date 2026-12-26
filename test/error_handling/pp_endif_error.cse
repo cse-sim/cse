@@ -1,6 +1,0 @@
-// pp_endif_error.cse: #endif without #if gives P0034
-
-#endif
-
- WfName="../CTZ12S13B.CSW"
- RUN

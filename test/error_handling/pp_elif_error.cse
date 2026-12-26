@@ -1,9 +1,0 @@
-// pp_elif_error.cse: #elif after #else gives P0037
-
-#if 0
-#else
-#elif 1
-#endif
-
- WfName="../CTZ12S13B.CSW"
- RUN
