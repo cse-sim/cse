@@ -12,34 +12,34 @@
 //--- Constants and publics
 // limits of temperature range over which psychro functions work, rob 5-95
 // (particularly psyPsat, used internally in many others)(must match psychro1:psyPsTab[])
-const int PSYCHROMINT = -100;			// temp for 1st psyPsTab entry (OK for range check)
-const int PSYCHROMAXTX = +300;			// temp for last psyPsTab entry
-const int PSYCHROMAXT = PSYCHROMAXTX-1;	// max temp for range check (must be < last entry)
+inline constexpr int PSYCHROMINT = -100;			// temp for 1st psyPsTab entry (OK for range check)
+inline constexpr int PSYCHROMAXTX = +300;			// temp for last psyPsTab entry
+inline constexpr int PSYCHROMAXT = PSYCHROMAXTX-1;	// max temp for range check (must be < last entry)
 // The units of these constants defines the unit system of the
 // psychro functions.  SI equivalents are given for general interest.
 // To convert to SI, redefine these constants and check code.
-const float PsyMwRatio    = 0.62472f;
+inline constexpr float PsyMwRatio    = 0.62472f;
 			// Ratio of molecular weights of water vapor and dry air,
 			// including enhancement adjustment factor of 1.0044 which is OK around standard
 			// pressure and room temperatures; perfect gas value is 0.621945.
 			// The enhancement adjustment approximates fs correction described in
 			// ASHRAE Brochure on Psychrometry, p. 28 (Table 10) and also ASHRAE Fundamentals.
 			// When using PsyMwRatio, make sure adjusted value is appropriate (else use PsyMwRatioX).
-const float PsyMwRatioX   = 0.621945f;	// perfect gas molecular weight ratio (water / dry air)
-const float PsyShDryAir   = 0.240f;	// Specific heat of dry air, Btu/lb-F (1.006 kJ/kg-C SI)
-const float PsyShWtrVpr   = 0.444f;	// Specific heat of water vapor, Btu/lb-F.  (1.805 kJ/kg-C SI)
-const float PsyHCondWtr   = 1061.f;	// Heat of condensation of water Btu/lb.  (2500.4 kJ/kg SI)
-const float PsyTAbs0      = 459.67f;	// Absolute temp (Rankine) corresponding to 0 F.   (273.15 K SI)
-const float PsyRAir       = 0.75435f;	// Gas constant for dry air, (in Hg)ft3/lb-mole-R (287.055 J/kg-K SI)
+inline constexpr float PsyMwRatioX   = 0.621945f;	// perfect gas molecular weight ratio (water / dry air)
+inline constexpr float PsyShDryAir   = 0.240f;	// Specific heat of dry air, Btu/lb-F (1.006 kJ/kg-C SI)
+inline constexpr float PsyShWtrVpr   = 0.444f;	// Specific heat of water vapor, Btu/lb-F.  (1.805 kJ/kg-C SI)
+inline constexpr float PsyHCondWtr   = 1061.f;	// Heat of condensation of water Btu/lb.  (2500.4 kJ/kg SI)
+inline constexpr float PsyTAbs0      = 459.67f;	// Absolute temp (Rankine) corresponding to 0 F.   (273.15 K SI)
+inline constexpr float PsyRAir       = 0.75435f;	// Gas constant for dry air, (in Hg)ft3/lb-mole-R (287.055 J/kg-K SI)
 #if 0	// no current uses 5-17-89
 x  const float PsyRWtr     = 1.20359f;// Gas constant for water vapor. (561.52 SI)
 #endif
 
-const float PsyPBarSeaLvl = 29.921f;	// standard sea level barometric pressure, in. Hg.
+inline constexpr float PsyPBarSeaLvl = 29.921f;	// standard sea level barometric pressure, in. Hg.
 										// (101.325 kPa SI)
 extern float PsyPBar;	// Barometric pressure (in. Hg).  Initialized value
 						//  is standard sea level pressure, reset by psyElevation()
-const float PsyWmin = 0.00000001f;	// minimum humidity ratio handled or returned
+inline constexpr float PsyWmin = 0.00000001f;	// minimum humidity ratio handled or returned
 
 
 /*-------------------------------- OPTIONS --------------------------------*/

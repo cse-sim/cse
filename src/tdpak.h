@@ -9,12 +9,12 @@
 /*-------------------------------- DEFINES --------------------------------*/
 
 // Constants - Note that string lengths do NOT include room for '\0'
-constexpr int TDFULLDATELENMAX = 22;			// Max date string length (full format) ("Sun September 26, 1986")
-constexpr int TDDATELENMAX = 13;				// Max date string length (abbr format) ("Sun 26-Sep-86")
-constexpr int TDTIMELENMAX = 11;				// Max time string length ("01:23:14 AM")
-constexpr int TDFULLDTLENMAX = TDFULLDATELENMAX+TDTIMELENMAX+2;	// Max date/time string max length (full format)
-constexpr int TDDTLENMAX = TDDATELENMAX+TDTIMELENMAX+2;		// Max date/time string max length (abbr format)
-constexpr int TDYRNODOW = -30000;				// Pseudo-year which has no day of week associated with it.  See tddyw();
+inline constexpr int TDFULLDATELENMAX = 22;			// Max date string length (full format) ("Sun September 26, 1986")
+inline constexpr int TDDATELENMAX = 13;				// Max date string length (abbr format) ("Sun 26-Sep-86")
+inline constexpr int TDTIMELENMAX = 11;				// Max time string length ("01:23:14 AM")
+inline constexpr int TDFULLDTLENMAX = TDFULLDATELENMAX+TDTIMELENMAX+2;	// Max date/time string max length (full format)
+inline constexpr int TDDTLENMAX = TDDATELENMAX+TDTIMELENMAX+2;		// Max date/time string max length (abbr format)
+inline constexpr int TDYRNODOW = -30000;				// Pseudo-year which has no day of week associated with it.  See tddyw();
 
 
 // date/time related types

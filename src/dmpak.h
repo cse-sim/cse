@@ -16,8 +16,8 @@
 //  typedef void *DMP;	* Dynamic memory block pointer: ptr to any type, record struct, etc, of caller's.
 
 // options/erOp bits for indicated dmpak.cpp functions.   Note EROP1... defined in cnglob.h.
-const int DMZERO = EROP1; 		// zero allocated storage: dmalloc, dmvalloc, [dmpal], etc.
-const int DMFREEOLD = EROP2; 	// if pointer nonNULL, free it first. [dmpal], etc.
+inline constexpr int DMZERO = EROP1; 		// zero allocated storage: dmalloc, dmvalloc, [dmpal], etc.
+inline constexpr int DMFREEOLD = EROP2; 	// if pointer nonNULL, free it first. [dmpal], etc.
 #if defined( _DEBUG)
 #define DMHEAPCHK( s) dmCheckMemory( s);
 #else

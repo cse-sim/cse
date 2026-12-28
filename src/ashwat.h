@@ -25,7 +25,7 @@ void ASHWAT_Setup(
 //   structs and constants corresponding to FORTRAN TYPEs in ASHWAT CFSCalcMod.f90
 //   *MUST* be maintained in parallel
 ///////////////////////////////////////////////////////////////////////////////
-const int CFSIDLEN = 40;		// length of IDs
+inline constexpr int CFSIDLEN = 40;		// length of IDs
 
 //=============================================================================
 // Long-wave (aka LW or thermal) layer properties
@@ -91,21 +91,21 @@ struct CFSSWP
 //=============================================================================
 // CFSLAYER: single glazing or shade layer
 // layer types
-const int ltyNONE = 0;		// unused / empty layer
-const int ltyGLAZE = 1;		// glazing layer i.e, purely specular
-const int ltySHADE1 = 2;	// 1st shade layer type
-const int ltyDRAPE = 2;		// pleated drapes/curtains
-const int ltyROLLB = 3;		// roller blind
-const int ltyVBHOR = 4;		// venetian blinds - horizontal
-const int ltyVBVER = 5;		// venetian blinds - vertical
-const int ltyINSCRN = 6;	// insect screen
-const int ltySHADEN = 6;	// last shade layer type
-const int ltyROOM = 7;		// indoor space and/or make no adjustment
-const int ltyGZS = 8;		// glazing with spectral data (read from aux file)
+inline constexpr int ltyNONE = 0;		// unused / empty layer
+inline constexpr int ltyGLAZE = 1;		// glazing layer i.e, purely specular
+inline constexpr int ltySHADE1 = 2;	// 1st shade layer type
+inline constexpr int ltyDRAPE = 2;		// pleated drapes/curtains
+inline constexpr int ltyROLLB = 3;		// roller blind
+inline constexpr int ltyVBHOR = 4;		// venetian blinds - horizontal
+inline constexpr int ltyVBVER = 5;		// venetian blinds - vertical
+inline constexpr int ltyINSCRN = 6;	// insect screen
+inline constexpr int ltySHADEN = 6;	// last shade layer type
+inline constexpr int ltyROOM = 7;		// indoor space and/or make no adjustment
+inline constexpr int ltyGZS = 8;		// glazing with spectral data (read from aux file)
 // shade control options
-const int lscNONE = 0;		// no control
-const int lscVBPROF = 1;	// VB slatA = ProfA (max gain)
-const int lscVBNOBM = 2;	// VB slatA just exclude beam
+inline constexpr int lscNONE = 0;		// no control
+inline constexpr int lscVBPROF = 1;	// VB slatA = ProfA (max gain)
+inline constexpr int lscVBNOBM = 2;	// VB slatA just exclude beam
 
 struct CFSLAYER
 {
@@ -241,9 +241,9 @@ struct CFSFILLGAS
 //=============================================================================
 // CFSGAP: space between layers
 // gap types
-const int gtySEALED = 1;	// sealed
-const int gtyOPENIn =  2;	// open to indoor air  (re Open Channel Flow (OCF))
-const int gtyOPENOut = 3;	// open to outdoor air (re Open Channel Flow (OCF))
+inline constexpr int gtySEALED = 1;	// sealed
+inline constexpr int gtyOPENIn =  2;	// open to indoor air  (re Open Channel Flow (OCF))
+inline constexpr int gtyOPENOut = 3;	// open to outdoor air (re Open Channel Flow (OCF))
 
 struct CFSGAP
 {	int GTYPE;				// gap type (gtyXXX above)
@@ -271,7 +271,7 @@ struct CFSGAP
 //   A collection of glazing and/or shading layers separated by gaps
 // NOTE: C++ subscripts = 0 based, FORTRAN = 1-based (by default)
 //       Use care!
-const int CFSMAXNL = 6;	// max # of glaze or shade layers
+inline constexpr int CFSMAXNL = 6;	// max # of glaze or shade layers
 
 struct CFSTY
 {	char ID[ CFSIDLEN];			// ID (e.g. "Clr dbl")

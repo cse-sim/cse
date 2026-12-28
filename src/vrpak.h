@@ -18,18 +18,18 @@
 // VR_FMT and VR_OVERWRITE are used within vrpak; others may be passed thru for user's info.
 // EROPn bits are defined in cnglob.h.
 //
-const int VR_FMT=EROP6;	// PAGE FORMATTING ON: enables page breaks, headers, footers, continuation table headers.
+inline constexpr int VR_FMT=EROP6;	// PAGE FORMATTING ON: enables page breaks, headers, footers, continuation table headers.
 			// VR_FMT is associated with individual reports (during spooling) and also with output files
 			//   (during unspooling).  If spec'd for unspooling (in vrUnspool/Ind output file optns) but not
 			//   when the report was spooled (vrOpen optns arg), page headers and footers will be output but
 			//   formatting from spooling calling code, such as smart page breaks and repetition of table column
 			//   heads on contin pages, will not occur.  If specified at spool time and not at unspool,
 			//   spool time formatting is stored then removed at unspool, wasting a little time.
-const int VR_OVERWRITE=EROP5;	// in vrUnspool/Ind output file optn member: overwrite any existing output file; if off, append.
-const int VR_ISEXPORT =EROP4;	// may be given to indicate an export, not a report, for possible future testing by callers.
-const int VR_NEEDHEAD =EROP3;	// report needs heading & deferred due to rpCond (internal to cgresult.c:vpRxports)
-const int VR_NEEDFOOT =EROP2;	// report needs footing & deferred due to rpCond (internal to cgresult.c:vpRxports)
-const int VR_FINEWL   =EROP1;	// append blank line during unspool if report contains any text, 1-6-92.
+inline constexpr int VR_OVERWRITE=EROP5;	// in vrUnspool/Ind output file optn member: overwrite any existing output file; if off, append.
+inline constexpr int VR_ISEXPORT =EROP4;	// may be given to indicate an export, not a report, for possible future testing by callers.
+inline constexpr int VR_NEEDHEAD =EROP3;	// report needs heading & deferred due to rpCond (internal to cgresult.c:vpRxports)
+inline constexpr int VR_NEEDFOOT =EROP2;	// report needs footing & deferred due to rpCond (internal to cgresult.c:vpRxports)
+inline constexpr int VR_FINEWL   =EROP1;	// append blank line during unspool if report contains any text, 1-6-92.
 
 //-------------------------------- TYPES ------------------------------------
 

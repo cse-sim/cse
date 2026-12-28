@@ -74,9 +74,8 @@ slowing convergence when limit got too small while converging flow (during warmu
 //   for variables tsmLLim, tsmULim, texLLim, texULim.  Made symbolic 5-17-95.
 	const int LLLIM = 0;		// matches default ahTsMn.
 const int UULIM = 250;		// 200-->250 to match default ahTsMx, after PSYCHROMAXT increased from 200 to 300, 5-17-95.
-#if LLLIM < PSYCHROMINT || UULIM > PSYCHROMAXT
-#error LLLIM..UULIM range exceeds range of pyschro functions
-#endif
+static_assert(LLLIM >= PSYCHROMINT && UULIM <= PSYCHROMAXT,
+	"LLLIM..UULIM range exceeds range of psychro functions");
 
 /******************************************************************************************************************************
 *  HVAC: AHs (AIRHANDLERS), continued from cnah1.cpp
