@@ -80,10 +80,10 @@ const char* strffix2( const char* name, const char* ext, int options=0);
 
 const char* FC strtPathCat( const char *path, const char *namExt);
 // for strpathparts()
-const int STRPPDRIVE = 1;
-const int STRPPDIR = 2;
-const int STRPPFNAME = 4;
-const int STRPPEXT = 8;
+inline constexpr int STRPPDRIVE = 1;
+inline constexpr int STRPPDIR = 2;
+inline constexpr int STRPPFNAME = 4;
+inline constexpr int STRPPEXT = 8;
 char * FC strpathparts( const char *path, int partswanted, char* pcombo=NULL);
 
 char * FC strtBsDouble( char *s);

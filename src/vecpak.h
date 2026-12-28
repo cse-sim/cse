@@ -633,11 +633,11 @@ public:
 };		// class VX
 //-----------------------------------------------------------------------------
 // VX24 vectors
-const int vxMIN = 24;	// pseudo idxs (use with operator())
-const int vxMEAN = 25;
-const int vxMAX = 26;
-const int vxSUM = 27;
-const int X24 = 28;		// loop limit
+inline constexpr int vxMIN = 24;	// pseudo idxs (use with operator())
+inline constexpr int vxMEAN = 25;
+inline constexpr int vxMAX = 26;
+inline constexpr int vxSUM = 27;
+inline constexpr int X24 = 28;		// loop limit
 
 #if 0
 template< typename T> class VX24 : public VX< T, 24>

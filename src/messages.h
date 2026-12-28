@@ -8,7 +8,7 @@
 
 /*-------------------------------- DEFINES --------------------------------*/
 
-const int MSG_MAXLEN = 2000;	// PROBABLE safe dimension for msg buffers, for use as as dim in messages.cpp, rmkerr.cpp, etc.
+inline constexpr int MSG_MAXLEN = 2000;	// PROBABLE safe dimension for msg buffers, for use as as dim in messages.cpp, rmkerr.cpp, etc.
 				//   CALLERS BEWARE: Formatted msg len is not known until vsprintf() is done so hard
 				//   enforcement not possible.
 				//   messages:msgCheck verifies that tabulated msgs are shorter than MSG_MAXLEN/2.

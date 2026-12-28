@@ -48,18 +48,18 @@
 #endif
 
 // constants
-const double HaPerHr = kPi/12.;			// earth rotation per hr (rad)
+inline constexpr double HaPerHr = kPi/12.;			// earth rotation per hr (rad)
 					  					//   for converting time to ha
 
-const int sltmSLR = 1;			// calcs done in solar time
-const int sltmLST = 2;			//  LST
-const int sltmLDT = 3;			//  LDT
+inline constexpr int sltmSLR = 1;			// calcs done in solar time
+inline constexpr int sltmLST = 2;			//  LST
+inline constexpr int sltmLDT = 3;			//  LDT
 
-const int slropSIMPLETIME = 1;	// SLRLOC::Init() option: use "simple" time
-const int slropCSMOLD = 2;		// SLRDAY::SetupASHRAE() option: use old clear sky model
-const int slropCSMTAU = 4;		// SLRDAY::SetupASHRAE() option: use ASHRAE tau clear sky model
+inline constexpr int slropSIMPLETIME = 1;	// SLRLOC::Init() option: use "simple" time
+inline constexpr int slropCSMOLD = 2;		// SLRDAY::SetupASHRAE() option: use old clear sky model
+inline constexpr int slropCSMTAU = 4;		// SLRDAY::SetupASHRAE() option: use ASHRAE tau clear sky model
 								//    if data available else use "new"
-const int slropCSMTAU13 = 1024;	// SLRDAY::SetupASHRAE() option: use 2013 tau coefficients
+inline constexpr int slropCSMTAU13 = 1024;	// SLRDAY::SetupASHRAE() option: use 2013 tau coefficients
 								//    iff slropCSMTAU also set
 
 
@@ -466,7 +466,7 @@ public:
 // class SLRSURF: time-independent surface info
 // class COA_SLRSURF: collection of SLRSURF
 /////////////////////////////////////////////////////////////////////////////
-const int IDHSSIM = -1;		// special GetSLRSURFDAY() day for hourly simulator
+inline constexpr int IDHSSIM = -1;		// special GetSLRSURFDAY() day for hourly simulator
 							//   Note: ISSD() assumes value is -1
 //---------------------------------------------------------------------------
 class SLRSURF

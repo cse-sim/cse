@@ -33,12 +33,12 @@
 #ifndef __GEOMETRY_H__
 #define __GEOMETRY_H__
 
-const double SMALL_NUM	= 0.00000001;	//represent small number (prevents divide by 0)
+inline constexpr double SMALL_NUM	= 0.00000001;	//represent small number (prevents divide by 0)
 // aproximately equal
 inline bool equalApr(double a, double b, double eps = SMALL_NUM)
 {	return fabs(a-b) <= eps; }
 
-const int xgoREVERSE=0x00008000;		// option for several functions
+inline constexpr int xgoREVERSE=0x00008000;		// option for several functions
 										//  = reverse point order
 
 /////////////////////////////////////////////////////////////////
@@ -55,7 +55,7 @@ class CPV3D
 public:
 	CPV3D()	{ x = y = z = 0.;}
 	CPV3D( const CPV3D& p)	{ x = p.x; y = p.y; z = p.z; }
-	CPV3D( double _x, double _y, double _z)
+	constexpr CPV3D( double _x, double _y, double _z)
 	{	x = _x; y = _y; z = _z; }
 	CPV3D( const double v[3]) { x=v[0]; y=v[1]; z=v[2]; }
 	CPV3D( const float v[3])  { x=v[0]; y=v[1]; z=v[2]; }
@@ -192,11 +192,11 @@ inline CPV3D CrossProd( const CPV3D& a, const CPV3D& b)
 {	return CPV3D( a.y*b.z - a.z*b.y, a.z*b.x - a.x*b.z, a.x*b.y - a.y*b.x); }
 //-----------------------------------------------------------------------------
 // constants
-const CPV3D kCPV3D0( 0., 0., 0.);
-const CPV3D kCPV3D1( 1., 1., 1.);
-const CPV3D kCPV3Dx1( 1., 0., 0.);
-const CPV3D kCPV3Dy1( 0., 1., 0.);
-const CPV3D kCPV3Dz1( 0., 0., 1.);
+inline constexpr CPV3D kCPV3D0( 0., 0., 0.);
+inline constexpr CPV3D kCPV3D1( 1., 1., 1.);
+inline constexpr CPV3D kCPV3Dx1( 1., 0., 0.);
+inline constexpr CPV3D kCPV3Dy1( 0., 1., 0.);
+inline constexpr CPV3D kCPV3Dz1( 0., 0., 1.);
 //=============================================================================
 
 //////////////////////////////////////////////////////////////////////////////

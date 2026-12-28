@@ -26,9 +26,9 @@ struct STAE		// sym table array struct: SYTBH.p points to array of these
     			//		CUTxxx define) */
 	const char* ID() const { return stbk->ID(); }
 };	// struct STAE
-const USI SYTBCASI = 0x8000;	// bit in iTokTy indicating case-insensitive entry
-const USI SYTBRES  = 0x4000;	// bit reserved for next feature to be added
-const USI TOKTYMASK = USI(~(SYTBCASI | SYTBRES));
+inline constexpr USI SYTBCASI = 0x8000;	// bit in iTokTy indicating case-insensitive entry
+inline constexpr USI SYTBRES  = 0x4000;	// bit reserved for next feature to be added
+inline constexpr USI TOKTYMASK = USI(~(SYTBCASI | SYTBRES));
 
 struct SYTBH	// symbol table header (base) structure
 {   STAE *p;		// pointer to array of STAE entries
@@ -45,7 +45,7 @@ struct SYTBH	// symbol table header (base) structure
 
 /*-------------------------------- DEFINES --------------------------------*/
 // syAdd call "op" bits
-const int DUPOK=EROP2;	// no error (and no add) if same id, tokTy, casi. stbk match NOT checked! (size not known)
+inline constexpr int DUPOK=EROP2;	// no error (and no add) if same id, tokTy, casi. stbk match NOT checked! (size not known)
 
 /*------------------------- FUNCTION DECLARATIONS -------------------------*/
 RC FC syLu(  SYTBH *sytbh, char *id, BOO casi, int* pTokty=NULL, void **pStb=NULL);

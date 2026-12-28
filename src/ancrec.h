@@ -132,13 +132,13 @@ protected:
 };				// class basAnc
 
 // for ARRAY field, the following are used in each element's status byte
-const UCH FsRQD =   1;	// value must be entered (RSBUNDEF) (reflects REQUIRE command only, not CULT flags)
-const UCH FsSET =   8;	// value has been set by user, but may be an unevaluated expression, or AUTOSIZE <name> given
-const UCH FsVAL =  16;	// value has been stored and is ready to check
-const UCH FsERR =  32;	// may be set if error msg issued re field, may be checked to suppress redundant/multiple messages
+inline constexpr UCH FsRQD =   1;	// value must be entered (RSBUNDEF) (reflects REQUIRE command only, not CULT flags)
+inline constexpr UCH FsSET =   8;	// value has been set by user, but may be an unevaluated expression, or AUTOSIZE <name> given
+inline constexpr UCH FsVAL =  16;	// value has been stored and is ready to check
+inline constexpr UCH FsERR =  32;	// may be set if error msg issued re field, may be checked to suppress redundant/multiple messages
 // for ARRAY field, these bits are used in first element for entire array:
-const UCH FsAS =   64;	// AUTOSIZE <name> has been given for field (not expected for array) 6-95
-const UCH FsFROZ= 128;	// value cannot be changed (spec'd in type)
+inline constexpr UCH FsAS =   64;	// AUTOSIZE <name> has been given for field (not expected for array) 6-95
+inline constexpr UCH FsFROZ= 128;	// value cannot be changed (spec'd in type)
 
 //***************************************************************************************************************************
 //  class record: base class for application records used with anchors.

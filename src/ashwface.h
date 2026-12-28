@@ -25,8 +25,8 @@
 ///////////////////////////////////////////////////////////////////////////////
 // approx outside/inside combined coeff. under NFRC rating conditions, Btuh/ft2-F
 //   based on results from ASHWAT calcs for MSLE glazing
-const float RoutNFRC = .19f;
-const float RinNFRC = .82f;
+inline constexpr float RoutNFRC = .19f;
+inline constexpr float RinNFRC = .82f;
 //=============================================================================
 
 // CFSTYX: extended CFSTY for internal use

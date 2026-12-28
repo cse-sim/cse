@@ -6,24 +6,24 @@
 // mspak.h -- Defn/decls for CSE mass manipulation and modeling
 ///////////////////////////////////////////////////////////////////////////////
 
-const double MINMASSVHC = .00001;		// minimum volumetric heat capacity
+inline constexpr double MINMASSVHC = .00001;		// minimum volumetric heat capacity
 										// construed to be not massless, Btu/F-ft3
 
 // mass model values for MASSMODEL::mm_flags
 //   msfNOBALx out of service as of 2-1-2012, keep for possible future use
-const int msfNOBALP = 1;		// balance not expected due to adjustment of
+inline constexpr int msfNOBALP = 1;		// balance not expected due to adjustment of
 								//   pre-calculated (interior) node
-const int msfNOBALS = 2;		// ditto surface node
-const int msfNOBAL = 3;			// ditto either
-const int msfTEMPDEPENDENT = 4;	// at least 1 layer has temperature-dependent properties
+inline constexpr int msfNOBALS = 2;		// ditto surface node
+inline constexpr int msfNOBAL = 3;			// ditto either
+inline constexpr int msfTEMPDEPENDENT = 4;	// at least 1 layer has temperature-dependent properties
 								//   (only conductivity can be temp dependent as of 3-2012)
 
 // Below grade surface info
 //   ml_AddSoilLayer adds soil layer to user's construction.
 //   Properties specified here
-const float BGSoilCond = 1.f;
-const float BGSoilDens = 115.f;
-const float BGSoilSpHt = 0.2f;
+inline constexpr float BGSoilCond = 1.f;
+inline constexpr float BGSoilDens = 115.f;
+inline constexpr float BGSoilSpHt = 0.2f;
 
 ///////////////////////////////////////////////////////////////////////////////
 // struct MASSLAYER: homogeneous layer representation

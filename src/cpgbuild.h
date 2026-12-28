@@ -20,12 +20,12 @@
 
 // pgbuildr SPECIAL FUNCTIONS used in vbl arg list to terminate, print, etc:
 //  LI: same size as pointer
-constexpr LI PBSPECOUT = 1;	// "Output" page: call fcn per prFunc arg 
-constexpr LI PBSPECFR = 2;	// Free pgpak page
-constexpr LI PBSPECEND = 4;	// Terminator for pgbuildr() arg list
-constexpr LI PBSPECMAX = 128;	// Any value below this is taken as special
+inline constexpr LI PBSPECOUT = 1;	// "Output" page: call fcn per prFunc arg 
+inline constexpr LI PBSPECFR = 2;	// Free pgpak page
+inline constexpr LI PBSPECEND = 4;	// Terminator for pgbuildr() arg list
+inline constexpr LI PBSPECMAX = 128;	// Any value below this is taken as special
 
-constexpr LI PBDONE = PBSPECOUT | PBSPECFR | PBSPECEND;
+inline constexpr LI PBDONE = PBSPECOUT | PBSPECFR | PBSPECEND;
 						// Handy combo value to end pgbuildr() arg list
 
 /*-------------------------- Defines for PBHEAD ---------------------------*/

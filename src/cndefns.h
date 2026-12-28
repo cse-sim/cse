@@ -169,8 +169,6 @@
 #undef OLDCF	// cr/hst ceiling fan code
 
 // enhanced CSE zone models, 7-10
-#undef CZM_COMPARE			// define to use methods identical to those in
-							//   CZM.BAS (re result comparison) 10-10
 #undef CONV_ASHRAECOMPARE
 
 #define AIRNET_EIGEN		// define to use Eigen for AirNet solving

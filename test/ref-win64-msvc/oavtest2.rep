@@ -4,14 +4,14 @@ Error Messages for Run 001:
 
 ---------------
 Warning: Zone 'House': Condensation occurred in 95097 subhours of run.
-    Total condensation heat = 2212.86 kBtu.
+    Total condensation heat = 2212.85 kBtu.
 ---------------
 Info: Zone 'House': Temp control outcomes
             Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
     Heating        49.5              -0.82             -2.78              17.1
     Cooling         4.5               0.36              0.89               0.0
 ---------------
-Warning: Zone 'Attic': Condensation occurred in 30273 subhours of run.
+Warning: Zone 'Attic': Condensation occurred in 30274 subhours of run.
     Total condensation heat = 529.309 kBtu.
 ---------------
 
@@ -92,7 +92,7 @@ RSYSRES OAV
 
  Mon  hrsOn hrsOnX qhPrim  qhDef  qhAux  qhFan  qhNet  qcSen  qcLat  qcFan qcSenNet qvFan fhPrim fhDef  fhAux  fhPar  fhTot ehPrim  ehDef  ehAux  ehFan  ehPar  ehTot ecPrim  ecFan  ecPar  ecTot  evFan  evPar  evTot qhZSen qhZLat qcZSen qcZLat qvZSen qvZLat
  --- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------
- Jan 172.51 20.191 3151.2 136.21 504.76 208.20 4000.3      0      0      0      0      0      0      0      0      0      0 842.99 136.21 504.76 208.20 100.86 1793.0      0      0      0      0      0      0      0 2881.6 -99.66      0      0      0      0
+ Jan 172.51 20.191 3151.2 136.21 504.76 208.20 4000.4      0      0      0      0      0      0      0      0      0      0 842.99 136.21 504.76 208.20 100.86 1793.0      0      0      0      0      0      0      0 2881.6 -99.66      0      0      0      0
  Feb 82.012 14.658 1461.5 98.005 366.46 98.980 2025.0      0      0      0      0      0      0      0      0      0      0 398.93 98.005 366.46 98.980 63.466 1025.8      0      0      0      0      0      0      0 1461.4 -49.83      0      0      0      0
  Mar 49.917  4.973 801.30 34.424 124.33 52.654 1012.7      0      0      0      0      0      0      0      0      0      0 209.63 34.424 124.33 52.654 56.243 477.29      0      0      0      0  0.374  1.456  1.829 745.50 -22.83      0      0 -26.02 -27.02
  Apr 52.092  2.554 354.71 30.705 63.848 24.519 473.78      0      0      0      0      0      0      0      0      0      0 101.86 30.705 63.848 24.519 52.718 273.65      0      0      0      0  1.888  4.743  6.631 343.18 -12.30      0      0 -179.8 -63.14
@@ -102,10 +102,10 @@ RSYSRES OAV
  Aug 273.87      0      0      0      0      0      0 -512.0 -114.5 36.799 -475.2      0      0      0      0      0      0      0      0      0      0      0      0 147.22 36.799  4.146 188.16 109.11 21.241 130.35      0      0 -355.7 -110.1  -2119 -261.1
  Sep 271.18      0      0      0      0      0      0 -330.5 -75.18 23.717 -306.8      0      0      0      0      0      0      0      0      0      0      0      0 94.103 23.717  3.519 121.34 94.084 21.048 115.13      0      0 -236.5 -73.39  -2066 -335.3
  Oct 273.63      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0      0 17.598 31.938 49.536      0      0      0      0  -1453 -411.8
- Nov 43.293  5.845 763.79 56.716 146.14 52.250 1018.9      0      0      0      0      0      0      0      0      0      0 216.95 56.716 146.14 52.250 54.856 526.91      0      0      0      0      0  6.324  6.324 724.17 -28.78      0      0      0      0
+ Nov 43.293  5.845 763.79 56.716 146.13 52.250 1018.9      0      0      0      0      0      0      0      0      0      0 216.95 56.716 146.13 52.250 54.856 526.91      0      0      0      0      0  6.324  6.324 724.18 -28.78      0      0      0      0
  Dec 147.68 18.911 2592.5 198.06 472.78 178.24 3441.6      0      0      0      0      0      0      0      0      0      0 743.49 198.06 472.78 178.24 85.849 1678.4      0      0      0      0      0      0      0 2458.6 -89.04      0      0      0      0
 
- Yr  2050.2 67.199 9129.7 554.61 1680.0 615.17  11979  -1725 -347.8 122.86  -1603      0      0      0      0      0      0 2515.2 554.61 1680.0 615.17 425.12 5790.1 491.77 122.86 13.765 628.39 436.38 151.28 587.66 8619.7 -302.6  -1198 -334.0 -10634  -1898
+ Yr  2050.2 67.200 9129.7 554.61 1680.0 615.17  11979  -1725 -347.8 122.86  -1603      0      0      0      0      0      0 2515.2 554.61 1680.0 615.17 425.12 5790.1 491.77 122.86 13.765 628.39 436.38 151.28 587.66 8619.7 -302.6  -1198 -334.0 -10634  -1898
 
 
 
@@ -210,7 +210,7 @@ Energy (kBtu + into the zone, except E = Energy Consumed) for Fri 10-Jul
 
 ! Log for Run 001:
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+constants-cleanup.eaa1404d.11.dirty for Windows 64-bit (MSVC)
 
 
 
@@ -1771,7 +1771,7 @@ Energy (kBtu + into the zone, except E = Energy Consumed) for Fri 10-Jul
 
 ! Log for Run 002:
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+constants-cleanup.eaa1404d.11.dirty for Windows 64-bit (MSVC)
 
 
 
@@ -1794,18 +1794,18 @@ Input for Run 002:
 
 
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC) run(s) done: Thu 23-Jul-26  11:34:02 am
+! CSE 1.0.1+constants-cleanup.eaa1404d.11.dirty for Windows 64-bit (MSVC) run(s) done: Fri 25-Dec-26   2:32:55 pm
 
 ! Executable:   d:\cse\builds\cse-msvc-64.exe
-!               23-Jul-26  11:02 am   (VS 14.29    5264384 bytes)  (HPWH 1.26.0+HEAD.11240a73.553)
-! Command line: -x!  -t1 oavtest2
-! Input file:   D:\cse\test\oavtest2.cse
-! Report file:  D:\CSE\TEST\OAVTEST2.REP
+!               25-Dec-26   2:23 pm   (VS 14.29    5258240 bytes)  (HPWH 2.0.0+HEAD.e710e739.4)
+! Command line: -x!  -b -t1 oavtest2
+! Input file:   D:\cse\test\OAVTest2.cse
+! Report file:  D:\cse\test\OAVTest2.rep
 
 ! Timing info --
 
-!                Input:  Time = 0.03     Calls = 2         T/C = 0.0135
+!                Input:  Time = 0.03     Calls = 2         T/C = 0.0145
 !           AutoSizing:  Time = 0.00     Calls = 0         T/C = 0.0000
-!           Simulation:  Time = 9.47     Calls = 2         T/C = 4.7340
+!           Simulation:  Time = 9.23     Calls = 2         T/C = 4.6140
 !              Reports:  Time = 0.00     Calls = 2         T/C = 0.0020
-!                Total:  Time = 9.50     Calls = 1         T/C = 9.5020
+!                Total:  Time = 9.26     Calls = 1         T/C = 9.2610

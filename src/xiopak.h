@@ -9,12 +9,12 @@
 
 /*-------------------------------- DEFINES --------------------------------*/
 // xfcopy() erOp option
-const int XFCOPYTEXT=EROP1;	// terminate input file at ctrl-Z:
+inline constexpr int XFCOPYTEXT=EROP1;	// terminate input file at ctrl-Z:
 							// use when copying a text file which may later be re-opened for appending:
 							// corrects WordStar's vestigial cp/m style file termination,
 							// to prevent additional appended stuff from dissappearing. 11-90, rob.
 // xfopen() erOp options
-const int XFBUFALLOC=EROP1;	// allocate character buffer in xfOpen()
+inline constexpr int XFBUFALLOC=EROP1;	// allocate character buffer in xfOpen()
 
 //---------------------------- COMPILE OPTIONS ------------------------------
 

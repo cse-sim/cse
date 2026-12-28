@@ -5,7 +5,7 @@
 // impf.h  header for Import Files for CSE
 
 // largest field number to accept (expect far fewer fields in a file)
-const int FNRMAX = 1024;
+inline constexpr int FNRMAX = 1024;
 
 // compile support functions used from cuparse.cpp
 RC impFcn( const char* impfName, TI* iffnmi, int fileIx, int inputLineNo, IVLCH* imFreq, const char* fieldName, SI* fnmi);

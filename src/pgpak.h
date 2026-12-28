@@ -95,7 +95,7 @@ struct PAGE
 
 /*------------------- OPTION bit for pgwe "erOp" arg ----------------------*/
 
-const int PGOPSTAY = EROP7;	// restore "cursor" row-col after writing: so caller
+inline constexpr int PGOPSTAY = EROP7;	// restore "cursor" row-col after writing: so caller
 							// may use same PGCUR-relative row or col again. 2-90.
 
 

@@ -93,10 +93,10 @@ class YACAM
 };			// class YACAM
 //----------------------------------------------------------------------------
 //-- option bits used with YACAM functions. EROPn defined in cnglob.h or notcne.h.
-const int YAC_EOFOK = EROP6;	// no error message (RCBAD2 returned) at clean eof in toke(), get() or any eof in read().
-const int YAC_NOREAD = EROP7;	// getLineCSV: don't call line()
+inline constexpr int YAC_EOFOK = EROP6;	// no error message (RCBAD2 returned) at clean eof in toke(), get() or any eof in read().
+inline constexpr int YAC_NOREAD = EROP7;	// getLineCSV: don't call line()
 
-const size_t YACAM_MAXLINELEN = 2000;		// max line length accomodated in some fcns
+inline constexpr size_t YACAM_MAXLINELEN = 2000;		// max line length accomodated in some fcns
 //=============================================================================
 
 ///////////////////////////////////////////////////////////////////////////////

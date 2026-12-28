@@ -77,36 +77,36 @@ inline int IsMSBCZone( int bcty) { return bcty==MSBCZONE || bcty==MSBCTNODE; }
 
 // Definitions for XSURF.ty.
 // Note that code totals UA for all light XSURFs (ie not CTMXWALL); if these defn's change, check that code.
-const int CTNONE    = 0;	// unknown (must be 0)
-const int CTEXTWALL = 1;	// Light ext surface (wall, ceiling, door, etc) (has uval, not "massive")
-const int CTINTWALL = 2;	// Light interzone or adiabatic surface: needed re cavity area, not massive, no ambient exposure, no solar
-const int CTWINDOW  = 3;	// Window
-const int CTMXWALL  = 4;	// Massive exterior wall: XSURF for it targets solar gain to the mass (cgsolar.cpp).
+inline constexpr int CTNONE    = 0;	// unknown (must be 0)
+inline constexpr int CTEXTWALL = 1;	// Light ext surface (wall, ceiling, door, etc) (has uval, not "massive")
+inline constexpr int CTINTWALL = 2;	// Light interzone or adiabatic surface: needed re cavity area, not massive, no ambient exposure, no solar
+inline constexpr int CTWINDOW  = 3;	// Window
+inline constexpr int CTMXWALL  = 4;	// Massive exterior wall: XSURF for it targets solar gain to the mass (cgsolar.cpp).
 							// Mass itself is represented in MSRAT.
 							// .uval is ambient to outer surface, re solar gain split, not ambient to zone.
-const int CTPERIM   = 5;	// Perimeter
-const int CTKIVA    = 6;	// KIVA
-const int CTMAXVALID= 6;	// maximum legal value (re validation)
+inline constexpr int CTPERIM   = 5;	// Perimeter
+inline constexpr int CTKIVA    = 6;	// KIVA
+inline constexpr int CTMAXVALID= 6;	// maximum legal value (re validation)
 
 // Component solar gain distribution target types.
 //		For SGRAT.targTy and XSURF.sgdist[].targTy.  Used 2-95 in cncult3,cgsolar,cgdebug,cnrecs.
-const int SGDTTZNAIR=0;	// Zone air
-const int SGDTTZNTOT=1;	// Zone accounting total, not used in simulation
-const int SGDTTSURFI=2;	// surface inside
-const int SGDTTSURFO=3;	// surface outside (ambient or interzone)
+inline constexpr int SGDTTZNAIR=0;	// Zone air
+inline constexpr int SGDTTZNTOT=1;	// Zone accounting total, not used in simulation
+inline constexpr int SGDTTSURFI=2;	// surface inside
+inline constexpr int SGDTTSURFO=3;	// surface outside (ambient or interzone)
 
 // classification by tilt (see xs_tyFromTilt())
 //  Note: code depends on values
-const int xstyCEILING = 0;
-const int xstyWALL = 1;
-const int xstyFLOOR = 2;
+inline constexpr int xstyCEILING = 0;
+inline constexpr int xstyWALL = 1;
+inline constexpr int xstyFLOOR = 2;
 
 // End Uses
 //  NENDUSES = number of end use members in MTR_IVL, for mtrsAccum and mtr_Accum1.
 //	Defined in terms of last end use choice: last end use member in MTR_IVL.
-const int NENDUSES = C_ENDUSECH_PV;	// must be same as C_ENDUSECH_PV
+inline constexpr int NENDUSES = C_ENDUSECH_PV;	// must be same as C_ENDUSECH_PV
 // (and # choices in enum endUses if used)
-const int NDHWENDUSES = C_DHWEUCH_COUNT;	// # of DHW end uses
+inline constexpr int NDHWENDUSES = C_DHWEUCH_COUNT;	// # of DHW end uses
 static_assert(NDHWENDUSES == NDHWENDUSESPP, "Inconsistent DHW EU constants");
 static_assert(NDHWENDUSESXPP == C_DHWEUXCH_COUNT, "Inconsistent DHW UEX constants");
 
