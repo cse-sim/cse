@@ -3,8 +3,8 @@ import copy
 import re
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
 from sys import exit
+from typing import Any, Dict, List, Optional, Set
 
 SKIP_LINE_COUNT = 4
 
@@ -399,7 +399,7 @@ class CoverageCheck:
         return out
 
     @staticmethod
-    def diffs_to_string(  # noqa: PLR0913
+    def diffs_to_string(  # noqa: PLR0913, PLR0917
         diffs: Optional[Dict[str, Set[str]]],
         name: Optional[str],
         k1: str,

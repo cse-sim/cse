@@ -1,6 +1,6 @@
-from pathlib import Path
 import re
-from typing import Dict, Any
+from pathlib import Path
+from typing import Any, Dict
 
 import yaml
 
@@ -35,15 +35,9 @@ FIELD_VARIABILITY_DIRECTIVES = {
 def get_record_header_directives_string(record):
     directives_str = ""
 
-    bool_directives = [
-        f"*{directive}"
-        for directive in RECORD_HEADER_BOOL_DIRECTIVES
-        if directive in record
-    ]
+    bool_directives = [f"*{directive}" for directive in RECORD_HEADER_BOOL_DIRECTIVES if directive in record]
 
-    kvp_directives = [
-        f"*{key} {record[key]}" for key in RECORD_HEADER_KVP_DIRECTIVES if key in record
-    ]
+    kvp_directives = [f"*{key} {record[key]}" for key in RECORD_HEADER_KVP_DIRECTIVES if key in record]
 
     directives_str += " ".join(bool_directives + kvp_directives)
 
@@ -63,9 +57,7 @@ def get_record_directives_string(record):
         if isinstance(value, bool):
             bool_directives.append(f"*{directive}")
         else:
-            value_as_str = f"*{directive}" + "\n".join(
-                [f" //{comment}" for comment in value["comments"]]
-            )
+            value_as_str = f"*{directive}" + "\n".join([f" //{comment}" for comment in value["comments"]])
             bool_directives.append(value_as_str)
 
     kvp_directives = []
@@ -88,25 +80,17 @@ def get_record_directives_string(record):
     return directives_str
 
 
-def get_data_member_string(member: Dict):
+def get_data_member_string(member: Dict) -> str:
     data_member_string = ""
 
     keys = member.keys()
 
     if "variability_directives" in keys:
-        if any(
-            [
-                directive not in FIELD_VARIABILITY_DIRECTIVES
-                for directive in member["variability_directives"]
-            ]
-        ):
+        if any([directive not in FIELD_VARIABILITY_DIRECTIVES for directive in member["variability_directives"]]):
             raise Exception("Unrecognized variabilty directive")
 
         data_member_string = " ".join(
-            [
-                f"*{variability_directive}"
-                for variability_directive in member["variability_directives"]
-            ]
+            [f"*{variability_directive}" for variability_directive in member["variability_directives"]]
         )
 
     bool_directives = []
@@ -138,22 +122,18 @@ def get_data_member_string(member: Dict):
         data_member_string += " " + member["name"]
 
     if "comments" in keys:
-        data_member_string += "\n\t\t\t\t".join(
-            [f" //{comment}" for comment in member["comments"]]
-        )
+        data_member_string += "\n\t\t\t\t".join([f" //{comment}" for comment in member["comments"]])
 
     data_member_string += "\n"
 
     return data_member_string
 
 
-def get_field_group_string(field_group: Dict):
+def get_field_group_string(field_group: Dict) -> str:
     field_group_string = ""
 
     if "comments" in field_group:
-        field_group_string += "\n".join(
-            f" //{comment}" for comment in field_group["comments"]
-        )
+        field_group_string += "\n".join(f" //{comment}" for comment in field_group["comments"])
 
     field_group_string += "\n"
 
@@ -163,9 +143,7 @@ def get_field_group_string(field_group: Dict):
                 field_group_string += f'\t*declare "{member["declare"]}"'
 
                 if "comments" in member:
-                    field_group_string += "\n".join(
-                        f" //{comment}" for comment in member["comments"]
-                    )
+                    field_group_string += "\n".join(f" //{comment}" for comment in member["comments"])
 
                 field_group_string += "\n"
 
@@ -173,9 +151,7 @@ def get_field_group_string(field_group: Dict):
                 field_group_string += f"\t#define {member['define']}"
 
                 if "comments" in member:
-                    field_group_string += "\n".join(
-                        f" //{comment}" for comment in member["comments"]
-                    )
+                    field_group_string += "\n".join(f" //{comment}" for comment in member["comments"])
 
                 field_group_string += "\n"
             else:
@@ -184,7 +160,7 @@ def get_field_group_string(field_group: Dict):
     return field_group_string
 
 
-def remove_whitespace_and_blank_lines(text: str):
+def remove_whitespace_and_blank_lines(text: str) -> str:
     return "\n".join(
         re.sub(r"[ \t]+", " ", line).strip().lower()
         for line in text.splitlines()
@@ -203,13 +179,11 @@ if __name__ == "__main__":
 
     for record in parsed_cnrecs.values():
         new_str += ["//" + "=" * 40]
-        new_str += [
-            f'RECORD {record["id"]} "{record["name"]}" *{record["type"]} {get_record_header_directives_string(record)} {"\t//" + record["record_comments"][0] if "record_comments" in record else ""}'
-        ]
+        header_directives = get_record_header_directives_string(record)
+        header_comment = "\t//" + record["record_comments"][0] if "record_comments" in record else ""
+        new_str += [f'RECORD {record["id"]} "{record["name"]}" *{record["type"]} {header_directives} {header_comment}']
         if "record_comments" in record and len(record["record_comments"]) > 1:
-            new_str += [
-                "\n".join(["//" + comment for comment in record["record_comments"][1:]])
-            ]
+            new_str += ["\n".join(["//" + comment for comment in record["record_comments"][1:]])]
         new_str += [""]
         new_str += ["\t" + get_record_directives_string(record)]
         new_str += [""]

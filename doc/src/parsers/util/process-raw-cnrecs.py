@@ -1,8 +1,8 @@
-from pathlib import Path
 import re
+from pathlib import Path
 
 
-def clean(text: str):
+def clean(text: str) -> str:
     return "\n".join(
         re.sub(r"[ \t]+", " ", line).strip().lower()
         for line in text.splitlines()
