@@ -55,5 +55,3 @@ build-backend = "hatchling.build"
 packages = ["cse"]
 
 [tool.uv]
-[tool.uv.sources]
-mkdocs-material = { git = "https://github.com/squidfunk/mkdocs-material.git", rev = "6af73667b36c2c1043252d3bc9f772a665295ae6" }
