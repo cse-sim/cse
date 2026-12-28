@@ -8,6 +8,7 @@ the helper functions, rather than re-eyeballed per label.
 
 Usage: gen_shade_geometry.py <output_dir>
 """
+
 import sys
 from pathlib import Path
 
@@ -19,6 +20,8 @@ WIN_FILL = "#dbe9f7"
 LABEL_FONT = "sans-serif"
 FIELD_FONT = "'Courier New', Courier, monospace"
 CLEARANCE = 10  # minimum gap enforced between an offset dimension line and the shape it's offset from
+ROTATE_CCW = -90  # text rotation, degrees: reads bottom-to-top
+ROTATE_CW = 90  # text rotation, degrees: reads top-to-bottom
 LABEL_GAP = 10  # standard clear space between a dimension line/arrow and its label
 
 # Text sizes are shared constants, not per-call numbers, precisely so every
@@ -36,8 +39,12 @@ FIELD_SIZE = 13  # monospace CSE field-name dimension labels: ohExL, lfDepth...
 # or viewed differently, so its size can't be chosen independently per view.
 WINDOW_W = 200  # elevation's horizontal extent == plan's window band width
 WINDOW_H = 260  # elevation's vertical extent == section's window band height
-FIN_FACE_W = 18  # elevation's fin width == plan's fin width (both face-on); wide enough to hold a rotated label at FEATURE_SIZE
-WALL_THICKNESS = 34  # section's wall_w == plan's wall band height (both are wall thickness); same rotated-label constraint
+FIN_FACE_W = (
+    18  # elevation's fin width == plan's fin width (both face-on); wide enough to hold a rotated label at FEATURE_SIZE
+)
+WALL_THICKNESS = (
+    34  # section's wall_w == plan's wall band height (both are wall thickness); same rotated-label constraint
+)
 OVERHANG_THICKNESS = 18  # elevation's oh_thick == section's oh_b_thick (both the same slab)
 LF_DIST = 34  # lfDistL: elevation's gap == plan's gap, between the left fin and the window
 RF_DIST = 42  # rfDistR: elevation's gap == plan's gap, between the right fin and the window
@@ -62,14 +69,14 @@ class Diagram:
         self.extent[2] = max(self.extent[2], x1)
         self.extent[3] = max(self.extent[3], y1)
 
-    def rect(self, x, y, w, h, fill, stroke=DARK, sw=2, track=True):
+    def rect(self, x, y, w, h, fill, stroke=DARK, sw=2, track=True):  # noqa: PLR0913, PLR0917
         stroke_attrs = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
         self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"{stroke_attrs}/>')
         self._grow(x, y, x + w, y + h)
         if track:
             self.shape_boxes.append((x, y, x + w, y + h))
 
-    def wall_band(self, x, y, w, h, fill, open_ends="horizontal", sw=2):
+    def wall_band(self, x, y, w, h, fill, open_ends="horizontal", sw=2):  # noqa: PLR0913, PLR0917
         """A wall segment whose *ends* are left open (no border) because the
         wall really continues past the edge of the illustration there -- that
         boundary isn't physically real, just where the drawing stops. Its
@@ -87,7 +94,7 @@ class Diagram:
             self.line(x, y, x, y + h, stroke=DARK, sw=sw, arrows=False, marker="")
             self.line(x + w, y, x + w, y + h, stroke=DARK, sw=sw, arrows=False, marker="")
 
-    def line(self, x1, y1, x2, y2, stroke=BLUE, sw=1.5, arrows=True, marker="dim-arrow"):
+    def line(self, x1, y1, x2, y2, stroke=BLUE, sw=1.5, arrows=True, marker="dim-arrow"):  # noqa: PLR0913, PLR0917
         if not marker:
             m = ""
         elif arrows:
@@ -115,13 +122,26 @@ class Diagram:
 
     def _overlaps_shape(self, box):
         bx0, by0, bx1, by1 = box
-        for (sx0, sy0, sx1, sy1) in self.shape_boxes:
+        for sx0, sy0, sx1, sy1 in self.shape_boxes:
             if bx0 < sx1 and bx1 > sx0 and by0 < sy1 and by1 > sy0:
                 return True
         return False
 
-    def text(self, x, y, s, font=LABEL_FONT, size=12, fill=DARK, anchor="start", weight=None,
-              check=False, tag="", rotate=0, allow_shape_overlap=False):
+    def text(  # noqa: PLR0913, PLR0917
+        self,
+        x,
+        y,
+        s,
+        font=LABEL_FONT,
+        size=12,
+        fill=DARK,
+        anchor="start",
+        weight=None,
+        check=False,
+        tag="",
+        rotate=0,
+        allow_shape_overlap=False,
+    ):
         if check and not allow_shape_overlap:
             box = self._text_bbox(x, y, s, size, anchor, rotate)
             if self._overlaps_shape(box):
@@ -132,9 +152,9 @@ class Diagram:
         # symmetric, so a naive rotation leaves the visual glyph off-center from (x,y).
         # Nudge the draw point opposite the ascender direction to compensate.
         draw_x = x
-        if rotate == -90:
+        if rotate == ROTATE_CCW:
             draw_x = x + size * 0.30
-        elif rotate == 90:
+        elif rotate == ROTATE_CW:
             draw_x = x - size * 0.30
         t = f' transform="rotate({rotate} {draw_x} {y})"' if rotate else ""
         self.parts.append(
@@ -143,9 +163,22 @@ class Diagram:
         )
         self._grow(*self._text_bbox(draw_x, y, s, size, anchor, rotate))
 
-    def field_label(self, x, y, s, size=FIELD_SIZE, anchor="middle", tag="", rotate=0, allow_shape_overlap=False):
-        self.text(x, y, s, font=FIELD_FONT, size=size, fill=BLUE, anchor=anchor, check=True,
-                   tag=tag, rotate=rotate, allow_shape_overlap=allow_shape_overlap)
+    def field_label(  # noqa: PLR0913, PLR0917
+        self, x, y, s, size=FIELD_SIZE, anchor="middle", tag="", rotate=0, allow_shape_overlap=False
+    ):
+        self.text(
+            x,
+            y,
+            s,
+            font=FIELD_FONT,
+            size=size,
+            fill=BLUE,
+            anchor=anchor,
+            check=True,
+            tag=tag,
+            rotate=rotate,
+            allow_shape_overlap=allow_shape_overlap,
+        )
 
     def ext_line(self, x1, y1, x2, y2):
         """Thin, light 'extension'/'witness' line connecting an actual feature point
@@ -154,8 +187,19 @@ class Diagram:
         self.parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#aaaaaa" stroke-width="0.75"/>')
         self._grow(min(x1, x2), min(y1, y2), max(x1, x2), max(y1, y2))
 
-    def h_dim(self, x1, x2, y, label, side="above", rotate_label=False, label_size=FIELD_SIZE, skip_label=False,
-              marker="dim-arrow", stroke=BLUE):
+    def h_dim(  # noqa: PLR0913, PLR0917
+        self,
+        x1,
+        x2,
+        y,
+        label,
+        side="above",
+        rotate_label=False,
+        label_size=FIELD_SIZE,
+        skip_label=False,
+        marker="dim-arrow",
+        stroke=BLUE,
+    ):
         """Horizontal dimension line with its label at the standard LABEL_GAP,
         either 'above' or 'below' the line."""
         self.line(x1, y, x2, y, stroke=stroke, marker=marker)
@@ -163,7 +207,7 @@ class Diagram:
             return
         xm = (x1 + x2) / 2
         label_y = y - LABEL_GAP if side == "above" else y + LABEL_GAP
-        self.field_label(xm, label_y, label, size=label_size, tag=label, rotate=(-90 if rotate_label else 0))
+        self.field_label(xm, label_y, label, size=label_size, tag=label, rotate=(ROTATE_CCW if rotate_label else 0))
 
     def v_dim(self, x, y1, y2, label, side="right", size=FIELD_SIZE):
         """Vertical dimension line with its label at the standard LABEL_GAP,
@@ -181,7 +225,7 @@ class Diagram:
         near edge, exactly as h_dim/v_dim do for in-line labels."""
         est_half_h = len(label) * size * 0.30
         y = ref_y + LABEL_GAP + est_half_h if side == "below" else ref_y - LABEL_GAP - est_half_h
-        self.field_label(x, y, label, size=size, rotate=-90, tag=label)
+        self.field_label(x, y, label, size=size, rotate=ROTATE_CCW, tag=label)
 
     def render(self, aria_label):
         minx, miny, maxx, maxy = self.extent
@@ -189,14 +233,14 @@ class Diagram:
         vb_x, vb_y = minx - m, miny - m
         vb_w, vb_h = (maxx - minx) + 2 * m, (maxy - miny) + 2 * m
         defs = (
-            '<defs>'
+            "<defs>"
             '<marker id="dim-arrow" viewBox="0 0 10 10" refX="9" refY="5" '
             'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
             f'<path d="M0,1 L9,5 L0,9 Z" fill="{BLUE}"/></marker>'
             '<marker id="dim-arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" '
             'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
             '<path d="M0,1 L9,5 L0,9 Z" fill="#666666"/></marker>'
-            '</defs>'
+            "</defs>"
         )
         body = "\n  ".join(self.parts)
         return (
@@ -208,14 +252,14 @@ class Diagram:
             f'<svg viewBox="{vb_x:.1f} {vb_y:.1f} {vb_w:.1f} {vb_h:.1f}" width="{vb_w:.0f}" height="{vb_h:.0f}" '
             f'xmlns="http://www.w3.org/2000/svg" role="img"\n'
             f'     aria-label="{aria_label}">\n'
-            f'  {defs}\n'
+            f"  {defs}\n"
             f'  <rect x="{vb_x:.1f}" y="{vb_y:.1f}" width="{vb_w:.1f}" height="{vb_h:.1f}" fill="#ffffff"/>\n'
-            f'  {body}\n'
+            f"  {body}\n"
             "</svg>\n"
         )
 
 
-def build_elevation():
+def build_elevation():  # noqa: PLR0915
     d = Diagram()
 
     win_x, win_y, win_w, win_h = 240, 190, WINDOW_W, WINDOW_H
@@ -251,11 +295,27 @@ def build_elevation():
 
     # ---- feature labels, Title Case, inside their own shapes ----
     d.text(win_x + win_w / 2, win_y + win_h / 2, "Window", size=FEATURE_SIZE, anchor="middle")
-    d.text(oh_left + (oh_right - oh_left) / 2, oh_top + oh_thick / 2 + 4, "Overhang", size=FEATURE_SIZE, anchor="middle")
-    d.text(lf_cx, (lf_top_y + lf_bottom_y) / 2, "Left Fin", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
-    d.text(rf_cx, (rf_top_y + rf_bottom_y) / 2, "Right Fin", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
+    d.text(
+        oh_left + (oh_right - oh_left) / 2, oh_top + oh_thick / 2 + 4, "Overhang", size=FEATURE_SIZE, anchor="middle"
+    )
+    d.text(
+        lf_cx,
+        (lf_top_y + lf_bottom_y) / 2,
+        "Left Fin",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
+    d.text(
+        rf_cx,
+        (rf_top_y + rf_bottom_y) / 2,
+        "Right Fin",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
 
     # ---- ohExL / ohExR: dimension line offset above the overhang;
     #      extension lines drop down to the actual corners being measured ----
@@ -328,10 +388,24 @@ def build_section():
 
     # label each of the wall's own unbroken segments plus the window, centered,
     # rotated to fit the wall's narrow (thickness-wise) width
-    d.text(wall_x + wall_w / 2, (wall_y + win_b_y) / 2, "Wall", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
-    d.text(wall_x + wall_w / 2, (win_b_y + win_bottom) / 2, "Window", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
+    d.text(
+        wall_x + wall_w / 2,
+        (wall_y + win_b_y) / 2,
+        "Wall",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
+    d.text(
+        wall_x + wall_w / 2,
+        (win_b_y + win_bottom) / 2,
+        "Window",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
 
     oh_b_y = 80
     oh_b_bottom = oh_b_y + oh_b_thick
@@ -370,8 +444,12 @@ def build_section():
     d.v_dim(dim_x, oh_b_bottom, win_b_y, "ohDistUp")
 
     outward_y = win_b_y + win_b_h / 2
-    d.line(wall_right, outward_y, wall_right + oh_depth, outward_y, stroke="#666", marker="dim-arrow-gray", arrows=False)
-    d.text(wall_right + oh_depth / 2, outward_y + LABEL_GAP + 6, "Outward", size=FEATURE_SIZE, fill="#666", anchor="middle")
+    d.line(
+        wall_right, outward_y, wall_right + oh_depth, outward_y, stroke="#666", marker="dim-arrow-gray", arrows=False
+    )
+    d.text(
+        wall_right + oh_depth / 2, outward_y + LABEL_GAP + 6, "Outward", size=FEATURE_SIZE, fill="#666", anchor="middle"
+    )
 
     return d.render(
         "Vertical section through a SHADE overhang, showing ohDepth (projection outward "
@@ -403,10 +481,24 @@ def build_plan():
 
     d.rect(lfin_x, fin_bottom, pfin_w, pfin_depth, GRAY_FILL)
     d.rect(rfin_x, fin_bottom, pfin_w, pfin_depth, GRAY_FILL)
-    d.text(lfin_x + pfin_w / 2, fin_bottom + pfin_depth / 2, "Left Fin", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
-    d.text(rfin_x + pfin_w / 2, fin_bottom + pfin_depth / 2, "Right Fin", size=FEATURE_SIZE, anchor="middle",
-           rotate=-90, allow_shape_overlap=True)
+    d.text(
+        lfin_x + pfin_w / 2,
+        fin_bottom + pfin_depth / 2,
+        "Left Fin",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
+    d.text(
+        rfin_x + pfin_w / 2,
+        fin_bottom + pfin_depth / 2,
+        "Right Fin",
+        size=FEATURE_SIZE,
+        anchor="middle",
+        rotate=ROTATE_CCW,
+        allow_shape_overlap=True,
+    )
 
     # lfDepth / rfDepth: offset outside each fin; extension lines connect
     # back to the fin's own real top/bottom edges
@@ -436,7 +528,9 @@ def build_plan():
     d.detached_rotated_label((pwin_right + rfin_x) / 2, dist_y, "rfDistR", side="below")
 
     outward_x = pwin_x + pwin_w / 2
-    d.line(outward_x, fin_bottom, outward_x, fin_bottom + pfin_depth, stroke="#666", marker="dim-arrow-gray", arrows=False)
+    d.line(
+        outward_x, fin_bottom, outward_x, fin_bottom + pfin_depth, stroke="#666", marker="dim-arrow-gray", arrows=False
+    )
     d.text(outward_x + LABEL_GAP, fin_bottom + pfin_depth / 2 + 4, "Outward", size=FEATURE_SIZE, fill="#666")
 
     return d.render(
@@ -446,10 +540,11 @@ def build_plan():
 
 
 def main():
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    if len(args) != 1:
         print("usage: gen_shade_geometry.py <output_dir>", file=sys.stderr)
         sys.exit(1)
-    out_dir = Path(sys.argv[1])
+    out_dir = Path(args[0])
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "shade_geometry_elevation.svg").write_text(build_elevation())
     (out_dir / "shade_geometry_section.svg").write_text(build_section())

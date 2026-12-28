@@ -5,6 +5,7 @@ Usage: python jsonl2md.py <transcript.jsonl> <output.md>
 Keeps user messages, assistant replies, and tool calls/results.
 Drops bookkeeping records, thinking blocks, and injected <system-reminder> context.
 """
+
 import json
 import re
 import sys
@@ -57,9 +58,12 @@ def tool_call_md(block):
         lang = "powershell" if name == "PowerShell" else "bash"
         body = fence(inp["command"][:MAX_INPUT_CHARS], lang)
     elif name in ("Edit",):
-        body = (f"`{inp.get('file_path', '')}`\n\n"
-                + fence(inp.get("old_string", "")[:MAX_INPUT_CHARS], "diff-old") + "\n\n"
-                + fence(inp.get("new_string", "")[:MAX_INPUT_CHARS], "diff-new"))
+        body = (
+            f"`{inp.get('file_path', '')}`\n\n"
+            + fence(inp.get("old_string", "")[:MAX_INPUT_CHARS], "diff-old")
+            + "\n\n"
+            + fence(inp.get("new_string", "")[:MAX_INPUT_CHARS], "diff-new")
+        )
     elif name in ("Write",):
         body = f"`{inp.get('file_path', '')}`\n\n" + fence(truncate_lines(inp.get("content", ""), 80))
     elif name in ("Read",):
@@ -69,6 +73,30 @@ def tool_call_md(block):
         s = json.dumps(inp, indent=2, ensure_ascii=False)
         body = fence(s[:MAX_INPUT_CHARS], "json")
     return f"{head}\n\n{body}"
+
+
+def tool_result_md(block):
+    text = clean(result_text(block.get("content")))
+    label = "Error" if block.get("is_error") else "Result"
+    if not text:
+        return f"*{label}: (no output)*"
+    return f"<details><summary>{label}</summary>\n\n" + fence(truncate_lines(text)) + "\n\n</details>"
+
+
+def block_md(role, block):
+    """Markdown for one content block, or None for blocks that are omitted (e.g. thinking)."""
+    kind = (role, block.get("type"))
+    if kind == ("user", "tool_result"):
+        return tool_result_md(block)
+    if kind == ("assistant", "tool_use"):
+        return tool_call_md(block)
+    if kind == ("user", "text"):
+        text = clean(block.get("text", ""))
+        return "---\n\n## User\n\n" + text if text else None
+    if kind == ("assistant", "text"):
+        text = block.get("text", "").strip()
+        return "## Claude\n\n" + text if text else None
+    return None
 
 
 def main(src, dst):
@@ -92,26 +120,9 @@ def main(src, dst):
         if isinstance(content, str):
             content = [{"type": "text", "text": content}]
         for block in content or []:
-            bt = block.get("type")
-            if t == "user" and bt == "text":
-                text = clean(block.get("text", ""))
-                if text:
-                    out.append("---\n\n## User\n\n" + text)
-            elif t == "user" and bt == "tool_result":
-                text = clean(result_text(block.get("content")))
-                label = "Error" if block.get("is_error") else "Result"
-                if text:
-                    out.append(f"<details><summary>{label}</summary>\n\n"
-                               + fence(truncate_lines(text)) + "\n\n</details>")
-                else:
-                    out.append(f"*{label}: (no output)*")
-            elif t == "assistant" and bt == "text":
-                text = block.get("text", "").strip()
-                if text:
-                    out.append("## Claude\n\n" + text)
-            elif t == "assistant" and bt == "tool_use":
-                out.append(tool_call_md(block))
-            # thinking blocks and other types are omitted
+            entry = block_md(t, block)
+            if entry:
+                out.append(entry)
 
     date = ""
     if first_ts:
@@ -121,8 +132,10 @@ def main(src, dst):
             pass
     header = f"# Claude Code session{': ' + title if title else ''}\n\n"
     header += f"Date: {date}  \nSource: `{src}`\n\n"
-    header += ("Thinking blocks and injected system context are omitted; "
-               f"tool results are shortened to {MAX_RESULT_LINES} lines.\n")
+    header += (
+        "Thinking blocks and injected system context are omitted; "
+        f"tool results are shortened to {MAX_RESULT_LINES} lines.\n"
+    )
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write(header + "\n" + "\n\n".join(out) + "\n")
     print(f"wrote {dst}: {len(out)} entries")
