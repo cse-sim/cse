@@ -23,7 +23,6 @@
 
 // TODO
 // * Unified air properties
-// * Cache constant long wave derived values (beg of cf_Thermal)
 // * CFSShadeMod.f90: finish arg rationalization / commenting
 //   Is arg order consistent?
 //   Are there still redundant args passed to sub-models (TAUFDD, TAUBDD)? 12-30-08
@@ -949,11 +948,55 @@ bool CFSTY::cf_Thermal(		// layer temps / heat fluxes
 	// save a copy of A matrix
 	A2D< 3*CFSMAXNL+2, 3*CFSMAXNL+4> ACopy( A);
 
-	// unit emission from outside
-	A( 1, ADIM+1) = 1;
+	// Only long-wave layer properties enter the unit-emission solves.
+	// Match the exact coefficients, including their order, for changing shades.
+	constexpr int maxDim = 2*CFSMAXNL + 2;
+	struct UnitEmissions
+	{
+		int layers = 0;
+		double coeffs[CFSMAXNL][3];
+		double solutions[maxDim][maxDim];
+	};
+	static thread_local UnitEmissions recent[8];
+	static thread_local unsigned next = 0;
+	double coeffs[CFSMAXNL][3];
+	for (int i=1; i<=NL; i++)
+	{
+		coeffs[i-1][0] = RHOF(i);
+		coeffs[i-1][1] = RHOB(i);
+		coeffs[i-1][2] = TAU(i);
+	}
+	const auto bytes = NL * sizeof(coeffs[0]);
+	UnitEmissions* entry = nullptr;
+	for (auto& e : recent)
+		if (e.layers == NL && !memcmp(e.coeffs, coeffs, bytes))
+		{
+			entry = &e;
+			break;
+		}
+	const bool reuse = entry != nullptr;
+	if (!reuse)
+	{
+		entry = &recent[next++ % std::size(recent)];
+		entry->layers = NL;
+		memcpy(entry->coeffs, coeffs, bytes);
+	}
 
 	A1D< 1> XSOL;
-	A.Solve( XSOL);
+	auto solveUnit = [&](int row)
+	{
+		auto& solution = entry->solutions[row-1];
+		if (reuse)
+			memcpy(&XSOL(1), solution, ADIM*sizeof(double));
+		else
+		{
+			A = ACopy;
+			A(row, ADIM+1) = 1;
+			A.Solve(XSOL);
+			memcpy(solution, &XSOL(1), ADIM*sizeof(double));
+		}
+	};
+	solveUnit(1);
 
 	// radiosities due to emission from other surfaces, constant WRT temperature
 	//   J_xx( i, j): i = emitting surface, j = radiant surface
@@ -983,9 +1026,7 @@ bool CFSTY::cf_Thermal(		// layer temps / heat fluxes
 	// from each layer
 	for (I=1; I<=NL; I++)
 	{	// unit emission from front of layer I
-		A = ACopy;
-		A( I*2, ADIM+1) = 1;
-		A.Solve( XSOL);
+		solveUnit(I*2);
 		J_FB(I,0) = XSOL(1);
 		for (J=1; J<=NL; J++)
 		{	J_FF(I,J) = XSOL(2*J);
@@ -994,10 +1035,7 @@ bool CFSTY::cf_Thermal(		// layer temps / heat fluxes
 		J_FF(I, NL+1) = XSOL(2*NL+2);
 
 		// unit emission from back of layer I
-		A = ACopy;
-		A(I*2+1, ADIM+1) = 1;
-		A.Solve( XSOL);
-
+		solveUnit(I*2+1);
 		J_BB(I,0) = XSOL(1);
 		for (J=1; J<=NL; J++)
 		{	J_BF(I,J) = XSOL(2*J);
@@ -1007,10 +1045,7 @@ bool CFSTY::cf_Thermal(		// layer temps / heat fluxes
 	}
 
 	// unit emissions from inside
-	A = ACopy;
-	A(NL*2+2, ADIM+1) = 1;
-	A.Solve( XSOL);
-
+	solveUnit(NL*2+2);
 	// from front, NL+1
 	J_FB(NL+1, 0) = XSOL(1);
 	for (J=1; J<=NL; J++)
