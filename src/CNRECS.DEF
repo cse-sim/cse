@@ -1960,7 +1960,7 @@ RECORD AUSZ "autoSizing sub" *SUBSTRUCT	// AUTOSIZING VARIABLES substructure for
     *declare "void az_cvgTest(void* pO);"
     *declare "void az_NotDone();"
     *declare "void az_AddToNotDoneListIf( void* pO);"
-    *declare "void az_final( record* r, record* ir, float fOverSize);"
+    *declare "void az_final( record* r, record* ir, float fOverSize,float roundToNearest=-1.f);"
     // *declare "int az_Active() const { return az_active && az_px; }" idea
 
    //---setup time members
@@ -3648,8 +3648,8 @@ RECORD RSYS "RSYS" *RAT	// residential HVAC system
 							//   ensures sufficient capacity to meet load
 *f FLOAT_GZ rs_fxCapAuxHTarg // target excess capacity factor for auxH autosize
 							//   default = 1.0
-*nest AUSZ rs_auszH			// autoSizing working data members re heating
-*nest AUSZ rs_auszC			// ditto cooling
+*nest AUSZ rs_auszH			// heating autoSizing working data members
+*nest AUSZ rs_auszC			// cooling autoSizing working data members
 
 						// ASHP heating (all values net = include rated fan heat / power)
 *r FLOAT_GZ rs_HSPF			// rated HSPF, Btuh/W

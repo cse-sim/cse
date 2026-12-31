@@ -6,10 +6,10 @@ Error Messages for Run 001:
 Info: Zone 'Conditioned-zn': Temp control outcomes
             Miss setpoint (hr)  Avg Excursion (F) Max Excursion (F)  Miss > 1.0 F tol (hr)
     Heating       178.9              -0.97             -2.68              75.8
-    Cooling        65.1               0.52              1.87               6.0
+    Cooling        65.2               0.52              1.87               6.0
 ---------------
-Warning: Zone 'Attic-atc': Condensation occurred in 2524 subhours of run.
-    Total condensation heat = 39.7113 kBtu.
+Warning: Zone 'Attic-atc': Condensation occurred in 2523 subhours of run.
+    Total condensation heat = 39.7114 kBtu.
 ---------------
 
 
@@ -18,7 +18,7 @@ System Characteristics
 
    CapH  Cap47  Cap17   HSPF  COP47  COP17   AuxH  Cap95   SEER  EER95 SEERnfX EERnfX vfPerTon fanSFPC fanElecC
  ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ ------- ------ -------- ------- --------
-  34907      0      0      0      0      0      0  32188  14.00  12.20   17.24  14.93      350   0.580  1857.99
+  34907      0      0      0      0      0      0  32188  14.00  12.20   17.24  14.93      350   0.580  1857.96
 
 
 
@@ -52,7 +52,7 @@ Feb 1385.2      0      0      0      0      0      0      0 121.82 29.243      0
 Mar 1377.0      0      0      0      0      0      0  0.566 71.257 32.332      0      0      0 308.63 651.41 33.833 193.66 37.214      0 48.082      0      0      0      0      0
 Apr 1224.0      0      0      0      0      0      0  3.005 46.083 31.331      0      0      0 272.45 575.41 32.742 187.67 32.871      0 42.472      0      0      0      0      0
 May 1169.8 24.339      0      0      0      0      0 19.704  4.014 32.376      0      0      0 254.29 537.05 33.833 193.92 30.680      0 39.640      0      0      0      0      0
-Jun 1243.9 142.67      0      0      0      0      0 55.364      0 31.331      0      0      0 234.37 494.97 32.742 187.67 28.277      0 36.535      0      0      0      0      0
+Jun 1243.9 142.68      0      0      0      0      0 55.365      0 31.331      0      0      0 234.37 494.97 32.742 187.67 28.277      0 36.535      0      0      0      0      0
 Jul 1700.2 463.72      0      0      0      0      0 135.24      0 32.376      0      0      0 248.23 524.26 33.833 193.92 29.950      0 38.697      0      0      0      0      0
 Aug 1643.5 367.78      0      0      0      0      0 112.93      0 32.376      0      0      0 266.40 562.62 33.833 193.92 32.141      0 41.528      0      0      0      0      0
 Sep 1622.1 301.19      0      0      0      0      0 96.317      0 31.331      0      0      0 287.10 606.34 32.742 187.67 34.639      0 44.755      0      0      0      0      0
@@ -505,7 +505,7 @@ Energy Balance (F, kBtu, + into the zone) for Fri 10-Jul
  21  102 72.4 .0103  113 79.4 80.0 .0077  36 61.5   0.19  2.65  7.42  3.23  0.85  0.15  2.61 0.24 -16.1  -1.7 -17.8 1.00    1.9    8.0
  22 94.1 70.3 .0105  107 78.8 79.5 .0073  35 60.8      0  1.79 10.86  2.94  0.76  0.47  2.02 0.23 -17.6  -1.9 -19.5 1.00    1.9    7.5
  23 87.4 66.9 .0095  101 78.1 78.9 .0071  35 60.2      0  0.89 12.07  2.34  0.60  0.41  1.46 0.21 -16.8  -1.6 -18.4 0.61    1.6    6.2
- 24 83.5 65.3 .0092 96.7 78.0 78.6 .0071  35 60.2      0  0.23  5.65  1.83  0.44 -.075  0.96 0.19  -8.7  -0.9  -9.5 0.33    0.8    2.9
+ 24 83.5 65.3 .0092 96.7 78.0 78.6 .0071  35 60.2      0  0.23  5.66  1.83  0.44 -.075  0.96 0.19  -8.7  -0.9  -9.5 0.33    0.8    2.9
 
  Dy                 99.2 78.4 78.5                 71.46  13.6 -15.2 44.45 11.43  0.98  11.1 0.43  -125 -16.5  -142 0.33   15.1   62.9
 
@@ -761,7 +761,7 @@ Subhourly User-defined Report, Fri 10-Jul
 ! Log for Run 001:
 
 ################
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)   Thu 23-Jul-26  11:35:41 am
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC)   Mon 14-Dec-26   1:53:59 pm
 
 
 ================
@@ -5122,7 +5122,7 @@ ASHWAT Win R1-Scrn  nL=4  tao=51.26 tro=37.20 teo=45.67   tai=68.00 tri=67.55 te
    layer temps=   77.89  64.17  70.49  71.22
    SHGC=0.120  ucg=0.252  cr=0.093  cc=0.159  FP=0.065  FM=0.051  Cx=0.430
       COG tso=77.89 hco=0.659 hro=0.795 qro=0.00   tsi=71.22 hci=0.354 hri=0.854 qri=0.00   qSrf=5.66
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC)
 
 
 
@@ -6691,18 +6691,18 @@ Input for Run 001:
 
 
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC) run(s) done: Thu 23-Jul-26  11:35:44 am
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC) run(s) done: Mon 14-Dec-26   1:54:02 pm
 
 ! Executable:   d:\cse\builds\cse-msvc-64.exe
-!               23-Jul-26  11:02 am   (VS 14.29    5264384 bytes)  (HPWH 1.26.0+HEAD.11240a73.553)
+!               14-Dec-26   1:48 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
 ! Command line: -x!  -t1 ashwat1
-! Input file:   D:\cse\test\ashwat1.cse
-! Report file:  D:\CSE\TEST\ASHWAT1.REP
+! Input file:   D:\cse\test\ASHWAT1.cse
+! Report file:  D:\cse\test\ASHWAT1.rep
 
 ! Timing info --
 
-!                Input:  Time = 0.03     Calls = 2         T/C = 0.0165
-!           AutoSizing:  Time = 0.25     Calls = 1         T/C = 0.2520
-!           Simulation:  Time = 2.52     Calls = 1         T/C = 2.5190
-!              Reports:  Time = 0.01     Calls = 1         T/C = 0.0050
-!                Total:  Time = 2.81     Calls = 1         T/C = 2.8130
+!                Input:  Time = 0.04     Calls = 2         T/C = 0.0175
+!           AutoSizing:  Time = 0.25     Calls = 1         T/C = 0.2530
+!           Simulation:  Time = 2.55     Calls = 1         T/C = 2.5470
+!              Reports:  Time = 0.01     Calls = 1         T/C = 0.0060
+!                Total:  Time = 2.84     Calls = 1         T/C = 2.8440

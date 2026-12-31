@@ -267,7 +267,7 @@ HVAC Cooling Info
 
  Sys # System                    Cap95   SEER  EER95 SEERnfX EERnfX  CdC vfPerTon fanSFPC fanElecC
  ----- ------------------------ ------ ------ ------ ------- ------ ---- -------- ------- --------
-     1 rsys-Central HVAC         83517  14.00  12.20   17.24  14.93    0      350   0.580  4820.79
+     1 rsys-Central HVAC         83517  14.00  12.20   17.24  14.93    0      350   0.580  4820.77
 
 
 
@@ -443,7 +443,7 @@ Energy Balance (F, kBtu, + into the zone) for Fri 10-Jul
 
 ! Log for Run 001:
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC)
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC)
 
 
 
@@ -2026,18 +2026,18 @@ Input for Run 001:
 
 
 
-! CSE 0.927.0+64bit-regression.6c1f03bf.263.dirty for Windows 64-bit (MSVC) run(s) done: Thu 23-Jul-26  11:21:47 am
+! CSE 1.0.1+dirty for Windows 64-bit (MSVC) run(s) done: Mon 14-Dec-26   1:53:04 pm
 
 ! Executable:   d:\cse\builds\cse-msvc-64.exe
-!               23-Jul-26  11:02 am   (VS 14.29    5264384 bytes)  (HPWH 1.26.0+HEAD.11240a73.553)
+!               14-Dec-26   1:48 pm   (VS 14.29    5276160 bytes)  (HPWH 1.26.0+HEAD.1970ca51.589)
 ! Command line: -x!  -t1 ashptest2
-! Input file:   D:\cse\test\ashptest2.cse
-! Report file:  D:\CSE\TEST\ASHPTEST2.REP
+! Input file:   D:\cse\test\ASHPTest2.cse
+! Report file:  D:\cse\test\ASHPTest2.rep
 
 ! Timing info --
 
-!                Input:  Time = 0.03     Calls = 2         T/C = 0.0170
-!           AutoSizing:  Time = 0.67     Calls = 1         T/C = 0.6660
-!           Simulation:  Time = 4.80     Calls = 1         T/C = 4.7980
-!              Reports:  Time = 0.02     Calls = 1         T/C = 0.0180
-!                Total:  Time = 5.52     Calls = 1         T/C = 5.5170
+!                Input:  Time = 0.04     Calls = 2         T/C = 0.0175
+!           AutoSizing:  Time = 0.67     Calls = 1         T/C = 0.6680
+!           Simulation:  Time = 4.69     Calls = 1         T/C = 4.6930
+!              Reports:  Time = 0.02     Calls = 1         T/C = 0.0200
+!                Total:  Time = 5.42     Calls = 1         T/C = 5.4170

@@ -1154,7 +1154,8 @@ void AUSZ::az_cvgTest( void* /*=pO*/)		// autoSizer warmup convergence endtest
 void AUSZ::az_final( 		// final autoSizing stuff: copy members to copies & input record; apply oversize.
 	record* r, 				// record containing this AUSZ
 	record* ir, 			// NULL or input record which will be used to re-Setup for main sim run
-	float fOverSize )		// overSize factor (1.0 = no adjustment)
+	float fOverSize,		// overSize factor (1.0 = no adjustment)
+	float roundToNearest /*=-1.f*/)	// round-to-nearest value (e.g. 1.f); if <=0, do not round
 
 {
 	// called from application code in cnah1.cpp, cnztu.cpp, etc.
@@ -1179,6 +1180,8 @@ void AUSZ::az_final( 		// final autoSizing stuff: copy members to copies & input
 	{
 		az_px[2] = *az_px;			// set x_AsNov (2nd float after x) to x value before oversized
 		*az_px *= fOverSize;		// apply oversize factor in place -- program may use x in place
+		if (roundToNearest > 0.f)
+			roundNearest(*az_px, roundToNearest);
 		az_px[1] = *az_px;			// set x_As (1st float after x) to oversized x value
 
 		if (ir)				// if input record pointer given
